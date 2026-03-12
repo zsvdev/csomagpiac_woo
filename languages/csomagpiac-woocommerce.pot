@@ -1,0 +1,241 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-17 14:01+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: csomagpiac-woocommerce_plugin.php:45
+msgid "Cloning this object is forbidden."
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:50
+msgid "Unserializing instances of this class is forbidden."
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:113
+msgid "Are you sure to delete?"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:341 csomagpiac-woocommerce_plugin.php:347
+msgid "Please select a pick-up point or choose a different shipping method."
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:432 csomagpiac-woocommerce_plugin.php:443
+#: csomagpiac-woocommerce_plugin.php:478
+msgid "Csomagpiac Shipping"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:433
+msgid "Custom Shipping Method for Csomagpiac"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:469 csomagpiac-woocommerce_plugin.php:679
+#: csomagpiac-woocommerce_plugin.php:760
+msgid "Enable"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:476 csomagpiac-woocommerce_plugin.php:686
+#: csomagpiac-woocommerce_plugin.php:767
+msgid "Title"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:482
+msgid "Default parcel weight (kg)"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:488
+msgid "API Token"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:494
+msgid "Developer mode"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:500
+msgid "Default shipping cost"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:503
+msgid ""
+"Default price for Csomagpiac shipping. Applied when has no other condition."
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:507
+msgid "Cost by weight"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:509
+msgid "Cost by weight apply on door to door delivery"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:513
+msgid "Pickup location"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:652 csomagpiac-woocommerce_plugin.php:662
+#: csomagpiac-woocommerce_plugin.php:688
+msgid "Csomagpiac DPD csomagpont"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:653
+msgid "Custom Shipping Method for Csomagpiac DPD csomagpont"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:692 csomagpiac-woocommerce_plugin.php:773
+msgid "Cost"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:734 csomagpiac-woocommerce_plugin.php:744
+#: csomagpiac-woocommerce_plugin.php:769
+msgid "Csomagpiac Sameday easybox"
+msgstr ""
+
+#: csomagpiac-woocommerce_plugin.php:735
+msgid "Custom Shipping Method for Csomagpiac Sameday easybox"
+msgstr ""
+
+#: inc/class-admin.php:23
+msgid "Csomagpiac generate shipping labels"
+msgstr ""
+
+#: inc/class-admin.php:24
+msgid "Csomagpiac print shipping labels"
+msgstr ""
+
+#: inc/class-admin.php:38
+msgid "Generate shipping labels"
+msgstr ""
+
+#: inc/class-admin.php:39
+msgid "Print shipping labels"
+msgstr ""
+
+#: inc/class-admin.php:93
+msgid "No labels to print"
+msgstr ""
+
+#: inc/class-admin.php:193
+msgid "Shipping"
+msgstr ""
+
+#: inc/class-admin.php:242
+msgid "Csomagpiac shipping info"
+msgstr ""
+
+#: inc/class-admin.php:292
+msgid "Selected shipping method"
+msgstr ""
+
+#: inc/class-admin.php:300
+msgid "Selected pickup point"
+msgstr ""
+
+#: inc/class-admin.php:302
+msgid "Change pick-up point"
+msgstr ""
+
+#: inc/class-csp.php:120
+msgid "Missing API token"
+msgstr ""
+
+#: inc/class-csp.php:225
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: inc/class-csp.php:394
+msgid "Label already printed"
+msgstr ""
+
+#: inc/class-csp.php:493
+#, php-format
+msgid "Unable to create shipping label. Error code: %s"
+msgstr ""
+
+#: inc/class-csp.php:519
+#, php-format
+msgid "Unable to download shipping label. Error code: %s"
+msgstr ""
+
+#: inc/class-csp.php:531
+msgid "Label complete. Refresh page to load."
+msgstr ""
+
+#: inc/class-csp.php:532
+#, php-format
+msgid "Pdf label complete: %s"
+msgstr ""
+
+#: inc/class-csp.php:571
+msgid "Label deleted. Refresh page."
+msgstr ""
+
+#: inc/class-helper.php:45 views/checkout/location.php:72
+msgid "Modify"
+msgstr ""
+
+#: inc/class-helper.php:54
+msgid "Get label"
+msgstr ""
+
+#: inc/class-helper.php:84
+msgid "Label"
+msgstr ""
+
+#: inc/class-helper.php:108 inc/class-helper.php:119
+msgid "DPD"
+msgstr ""
+
+#: inc/class-helper.php:109 inc/class-helper.php:120
+msgid "Easybox"
+msgstr ""
+
+#: inc/class-helper.php:110 inc/class-helper.php:121
+msgid "Csomagpiac"
+msgstr ""
+
+#: views/admin/detailed-cost.php:23 views/admin/detailed-cost.php:33
+#: views/admin/detailed-cost.php:51
+msgid "Weight"
+msgstr ""
+
+#: views/admin/detailed-cost.php:24
+msgid "Shipping price"
+msgstr ""
+
+#: views/admin/detailed-cost.php:33 views/admin/detailed-cost.php:51
+msgid "greater than"
+msgstr ""
+
+#: views/admin/detailed-cost.php:34 views/admin/detailed-cost.php:53
+msgid "Price"
+msgstr ""
+
+#: views/admin/detailed-cost.php:43
+msgid "Add new "
+msgstr ""
+
+#: views/admin/pickup-locations-select.php:45
+msgid "Refresh pickup points"
+msgstr ""
+
+#: views/checkout/location.php:13 views/checkout/location.php:15
+msgctxt "frontend"
+msgid "Pickup point"
+msgstr ""
+
+#: views/checkout/location.php:19
+msgid "Select a pick-up point"
+msgstr ""

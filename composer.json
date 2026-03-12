@@ -1,0 +1,13 @@
+{
+    "name": "zsvdev/csomagpiac-woocommerce",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Zsvdev\\CsomagpiacWoocommerce\\": "src/"
+        }
+    },
+    "require": {
+        "setasign/fpdi-fpdf": "2.3",
+        "mpdf/mpdf": "^8.2"
+    }
+}
