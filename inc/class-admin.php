@@ -522,18 +522,35 @@ if (!class_exists('Csp_Adm', false)) :
 			//echo '<p>' . Csp_Helper::pickupSelector($order) . '</p>';
 
 			$isMplAutomataFeladas = $order->get_meta('_csp_mpl_automata_feladas') === 'yes';
-			
-			if (in_array($shippingMethodName, Csomagpiac_shipping::$mplShippingMethods)){ 
+
+			if (in_array($shippingMethodName, Csomagpiac_shipping::$mplShippingMethods)){
 				$info3 = true;
 				?>
 
-				<p><label><input 
-					type="checkbox" 
-					name="csp_mpl_automata_feladas" <?php echo $isMplAutomataFeladas?'checked':'' ?> 
+				<p><label><input
+					type="checkbox"
+					name="csp_mpl_automata_feladas" <?php echo $isMplAutomataFeladas?'checked':'' ?>
 					value="yes"
 					<?php echo $isLabelPrinted ? 'disabled': ''; ?>
 					> <b><?php _e('MPL posting from a vending machine','csp'); ?><span style="color:red">***</span></b></label>
-				</p> 
+				</p>
+
+			<?php
+			}
+
+			$isSamedayAutomataFeladas = $order->get_meta('_csp_sameday_automata_feladas') === 'yes';
+
+			if (in_array($shippingMethodName, Csomagpiac_shipping::$samedayShippingMethods)){
+				$info3 = true;
+				?>
+
+				<p><label><input
+					type="checkbox"
+					name="csp_sameday_automata_feladas" <?php echo $isSamedayAutomataFeladas?'checked':'' ?>
+					value="yes"
+					<?php echo $isLabelPrinted ? 'disabled': ''; ?>
+					> <b><?php _e('Sameday posting from a vending machine','csp'); ?><span style="color:red">***</span></b></label>
+				</p>
 
 			<?php
 			} 
@@ -562,7 +579,7 @@ if (!class_exists('Csp_Adm', false)) :
 
 			<?php 
 			
-			if ((!in_array($shippingMethodName, Csomagpiac_shipping::$shipping_methods_single_package_allowed) && !$isMplAutomataFeladas) ){		
+			if ((!in_array($shippingMethodName, Csomagpiac_shipping::$shipping_methods_single_package_allowed) && !$isMplAutomataFeladas && !$isSamedayAutomataFeladas) ){		
 				
 				$multiPackageEnabled = $order->get_meta('_csp_multi_package_enabled');
 
@@ -708,6 +725,12 @@ if (!class_exists('Csp_Adm', false)) :
 				update_post_meta( $post_id, '_csp_mpl_automata_feladas', 'yes' );
 			}else{
 				delete_post_meta( $post_id, '_csp_mpl_automata_feladas');
+			}
+
+			if ( isset( $_POST['csp_sameday_automata_feladas'] ) && $_POST['csp_sameday_automata_feladas'] === 'yes' ) {
+				update_post_meta( $post_id, '_csp_sameday_automata_feladas', 'yes' );
+			}else{
+				delete_post_meta( $post_id, '_csp_sameday_automata_feladas');
 			}
 
 			if ( isset( $_POST['csp_parcel_cod_override'] ) && trim($_POST['csp_parcel_cod_override']) !== '' ) {

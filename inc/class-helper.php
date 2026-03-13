@@ -60,6 +60,12 @@ if (!class_exists('Csp_Helper', false)) :
 				$order->update_meta_data( '_csp_mpl_automata_feladas', 1 );
 			}
 
+			$isSamedayFeladasAutomataDefault = $settings['sameday_feladas_automata'] ?? 'no';
+
+			if ($isSamedayFeladasAutomataDefault === 'yes'){
+				$order->update_meta_data( '_csp_sameday_automata_feladas', 1 );
+			}
+
 		} 
 
 		public static function calculateShippingCost($p)

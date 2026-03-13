@@ -514,6 +514,12 @@ if (!class_exists('Csp', false)) {
                 $services[] = ['name'=>'mpl_automata_feladas', 'value'=>1];
             }
 
+            $isSamedayAutomataFeladas = false;
+            if(in_array($shippingMethodName, Csomagpiac_shipping::$samedayShippingMethods) && $order->get_meta('_csp_sameday_automata_feladas') === 'yes'){
+                $isSamedayAutomataFeladas = true;
+                $services[] = ['name'=>'sameday_automata_feladas', 'value'=>1];
+            }
+
             $csp_shipping_settings = get_option('woocommerce_csp_shipping_settings');
             $shop_id =  $csp_shipping_settings['shop_id'];
             $customer_pickup_location_id = $csp_shipping_settings['pickup_loc'];

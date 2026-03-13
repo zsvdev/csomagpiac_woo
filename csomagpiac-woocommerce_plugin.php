@@ -113,6 +113,11 @@ class Csomagpiac_shipping
 			'csp_mpl_pdpoint_posta_shipping'
 		];
 
+	public static $samedayShippingMethods = [
+			'csp_sameday_gar_shipping',
+			'csp_sameday_pdpoint_shipping',
+		];
+
 	public static $shipping_methods_single_package_allowed = [
 			'csp_mpl_pdpoint_automata_shipping',
 			'csp_foxpost_pdpoint_shipping',
@@ -120,7 +125,10 @@ class Csomagpiac_shipping
 		];
 
 	public static $mplAutomataFeladasDescription = "Ha be van jelölve alapértelmezetten bekerül minden rendeléshez ami ilyen szállítási móddal jött létre. A rendelés oldalán ezen még van lehetőség változtatni amíg nem készül el a címke.";
-	public static $mplAutomataFeladasHint = "Feladható bármilyen MPL Üzleti csomag az alábbi paraméterekkel: tömege maximum 20 kg ; mérete maximum 50 x 31 x 35 cm, azaz max. L-es; értéke maximum 400.000 Ft; árufizetési összege (utánvétele) maximum 400.000 Ft; 1 db csomagból álló szállítmány"; 
+	public static $mplAutomataFeladasHint = "Feladható bármilyen MPL Üzleti csomag az alábbi paraméterekkel: tömege maximum 20 kg ; mérete maximum 50 x 31 x 35 cm, azaz max. L-es; értéke maximum 400.000 Ft; árufizetési összege (utánvétele) maximum 400.000 Ft; 1 db csomagból álló szállítmány";
+
+	public static $samedayAutomataFeladasDescription = "Ha be van jelölve alapértelmezetten bekerül minden rendeléshez ami ilyen szállítási móddal jött létre. A rendelés oldalán ezen még van lehetőség változtatni amíg nem készül el a címke.";
+	public static $samedayAutomataFeladasHint = "A csomag maximális tömege 20 kg, maximális mérete pedig 39 cm × 44 cm × 47 cm lehet.";
 
 	public static function instance()
 	{
@@ -1597,7 +1605,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 
 				function init_form_fields()
 				{
-			
+
 					$this->form_fields = array(
 						'enabled' => array(
 							'title' => __('Enable', 'csp'),
@@ -1624,7 +1632,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 							'default'   => 0,
 							'desc_tip'	=> __('The cost of cash on delivery if this method has chosen', 'csp'),
 						),
-					
+
 						'free_shipping_coupon' => array(
 							'title' => __('Apply free shipping coupon', 'csp'),
 							'type' => 'checkbox',
@@ -1655,6 +1663,15 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 							'title' => __('Cost by order total', 'csp'),
 							'type' => 'csp_settings_detailed_cost_order_total',
 							'desc_tip'	=> __('Cost by order total', 'csp'),
+						),
+
+						'sameday_feladas_automata' => array(
+							'title' => 'Csomagok feladása automatából',
+							'class'   => 'wc-csp-sameday-settings',
+							'type' => 'checkbox',
+							'default' => 'no',
+							'description' => Csomagpiac_shipping::$samedayAutomataFeladasDescription,
+							'desc_tip' => Csomagpiac_shipping::$samedayAutomataFeladasHint
 						),
 
 					);
@@ -2102,7 +2119,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 			class csp_Shipping_Method_Sameday_Pdpoint extends WC_Shipping_Method
 			{
 				public $partner;
-				
+
 				public function __construct($instance_id = 0)
 				{
 
@@ -2137,7 +2154,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 
 				function init_form_fields()
 				{
-			
+
 					$this->form_fields = array(
 						'enabled' => array(
 							'title' => __('Enable', 'csp'),
@@ -2175,7 +2192,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 							'default'   => '0',
 							'desc_tip'	=> __('The cost of cash on delivery if this method has chosen', 'csp'),
 						),
-					
+
 						'free_shipping_coupon' => array(
 							'title' => __('Apply free shipping coupon', 'csp'),
 							'type' => 'checkbox',
@@ -2211,6 +2228,15 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 						'pdpoints_refresh' => array(
 							'title' => __('Refresh locations', 'csp'),
 							'type' => 'pdpoints_refresh',
+						),
+
+						'sameday_feladas_automata' => array(
+							'title' => 'Csomagok feladása automatából',
+							'class'   => 'wc-csp-sameday-settings',
+							'type' => 'checkbox',
+							'default' => 'no',
+							'description' => Csomagpiac_shipping::$samedayAutomataFeladasDescription,
+							'desc_tip' => Csomagpiac_shipping::$samedayAutomataFeladasHint
 						),
 
 
