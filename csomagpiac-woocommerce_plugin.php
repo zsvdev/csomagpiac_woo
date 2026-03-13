@@ -7,7 +7,7 @@ Author: ZSVDEV
 Author URI: 
 Text Domain: csp-woo
 Domain Path: /languages/
-Version: 1.5.7
+Version: 1.5.8
 WC requires at least: 5.0
 WC tested up to: 9
 */
@@ -28,7 +28,7 @@ class Csomagpiac_shipping
 	public $plugin_url;
 	public static $plugin_path;
 	public static $plugin_basename;
-	public static $version = '1.5.7';
+	public static $version = '1.5.8';
 	public static $multiPackageMaxCount = 5;
 	public $adm;
 
@@ -1620,6 +1620,15 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 							'default' => sprintf(__('Csomagpiac %s házhozszállítás', 'csp'),ucwords($this->partner))
 						),
 
+						'sameday_feladas_automata' => array(
+							'title' => 'Csomagok feladása automatából',
+							'class'   => 'wc-csp-sameday-settings',
+							'type' => 'checkbox',
+							'default' => 'no',
+							'description' => Csomagpiac_shipping::$samedayAutomataFeladasDescription,
+							'desc_tip' => Csomagpiac_shipping::$samedayAutomataFeladasHint
+						),
+
 						'cost' => array(
 							'title' => __('Default cost', 'csp'),
 							'type' => 'number',
@@ -1665,14 +1674,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 							'desc_tip'	=> __('Cost by order total', 'csp'),
 						),
 
-						'sameday_feladas_automata' => array(
-							'title' => 'Csomagok feladása automatából',
-							'class'   => 'wc-csp-sameday-settings',
-							'type' => 'checkbox',
-							'default' => 'no',
-							'description' => Csomagpiac_shipping::$samedayAutomataFeladasDescription,
-							'desc_tip' => Csomagpiac_shipping::$samedayAutomataFeladasHint
-						),
+						
 
 					);
 
@@ -2169,6 +2171,15 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 							'default' => sprintf(__('Csomagpiac %s csomagpont', 'csp'), ucwords($this->partner))
 						),
 
+						'sameday_feladas_automata' => array(
+							'title' => 'Csomagok feladása automatából',
+							'class'   => 'wc-csp-sameday-settings',
+							'type' => 'checkbox',
+							'default' => 'no',
+							'description' => Csomagpiac_shipping::$samedayAutomataFeladasDescription,
+							'desc_tip' => Csomagpiac_shipping::$samedayAutomataFeladasHint
+						),
+
 						'cost' => array(
 							'title' => __('Default cost', 'csp'),
 							'type' => 'number',
@@ -2230,14 +2241,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 							'type' => 'pdpoints_refresh',
 						),
 
-						'sameday_feladas_automata' => array(
-							'title' => 'Csomagok feladása automatából',
-							'class'   => 'wc-csp-sameday-settings',
-							'type' => 'checkbox',
-							'default' => 'no',
-							'description' => Csomagpiac_shipping::$samedayAutomataFeladasDescription,
-							'desc_tip' => Csomagpiac_shipping::$samedayAutomataFeladasHint
-						),
+						
 
 
 					);

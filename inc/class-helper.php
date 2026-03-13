@@ -57,13 +57,13 @@ if (!class_exists('Csp_Helper', false)) :
 			$isMplFeladasAutomataDefault = $settings['mpl_feladas_automata'] ?? 'no';
 
 			if ($isMplFeladasAutomataDefault === 'yes'){
-				$order->update_meta_data( '_csp_mpl_automata_feladas', 1 );
+				$order->update_meta_data( '_csp_mpl_automata_feladas', 'yes' );
 			}
 
 			$isSamedayFeladasAutomataDefault = $settings['sameday_feladas_automata'] ?? 'no';
 
 			if ($isSamedayFeladasAutomataDefault === 'yes'){
-				$order->update_meta_data( '_csp_sameday_automata_feladas', 1 );
+				$order->update_meta_data( '_csp_sameday_automata_feladas', 'yes' );
 			}
 
 		} 

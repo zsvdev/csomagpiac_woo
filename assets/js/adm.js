@@ -251,6 +251,8 @@ jQuery(document).ready(function ($) {
 
     var csp_wc_order_admin = {
         set_pickup_point: $('#csp_pdpoint_sel'),
+        _initialValues: {},
+        _isDirty: false,
 
         init: function () {
 
@@ -261,7 +263,124 @@ jQuery(document).ready(function ($) {
             $(document.body).on('click', '.csp_remove_label', this.removeLabel);
             $(document.body).on('change', '.csp-pickup-selector', this.pickupLocSelected);
             $(document.body).on('click', '.csp_refresh_status', this.refreshStatus);
+            $(document.body).on('click', '.csp_save_shipping_fields', this.saveShippingFields);
 
+            // Track changes in the shipping metabox
+            this.captureInitialValues();
+            var self = this;
+            $('#csp_shipping_metabox').on('change input', 'input, select', function () {
+                self.checkDirty();
+            });
+            // Also listen for select2 changes on pdpoint
+            $(document.body).on('select2:select select2:unselect', '#csp_shipping_metabox .csp_pdpoint_select', function () {
+                self.checkDirty();
+            });
+
+        },
+
+        captureInitialValues: function () {
+            var values = {};
+            $('#csp_shipping_metabox').find('input, select').each(function () {
+                var $el = $(this);
+                var name = $el.attr('name');
+                if (!name) return;
+                if ($el.is(':checkbox')) {
+                    values[name] = $el.is(':checked');
+                } else {
+                    values[name] = $el.val();
+                }
+            });
+            this._initialValues = values;
+            this._isDirty = false;
+        },
+
+        checkDirty: function () {
+            var isDirty = false;
+            var initial = this._initialValues;
+            $('#csp_shipping_metabox').find('input, select').each(function () {
+                var $el = $(this);
+                var name = $el.attr('name');
+                if (!name || !(name in initial)) return;
+                var currentVal;
+                if ($el.is(':checkbox')) {
+                    currentVal = $el.is(':checked');
+                } else {
+                    currentVal = $el.val();
+                }
+                if (String(currentVal) !== String(initial[name])) {
+                    isDirty = true;
+                    return false; // break
+                }
+            });
+            this._isDirty = isDirty;
+            if (isDirty) {
+                $('#csp_shipping_metabox .csp-action-buttons').hide();
+                $('#csp_shipping_metabox .csp_save_shipping_fields').show();
+                $('#csp_shipping_metabox .csp-dirty-warning').show();
+            } else {
+                $('#csp_shipping_metabox .csp-action-buttons').show();
+                $('#csp_shipping_metabox .csp_save_shipping_fields').hide();
+                $('#csp_shipping_metabox .csp-dirty-warning').hide();
+            }
+        },
+
+        saveShippingFields: function (e) {
+            e.preventDefault();
+
+            var current_element = $(e.target);
+            var msg_container = $('#csp_shipping_metabox .csp-save-msg-container');
+            var data = {
+                action: 'csp_save_shipping_metabox',
+                orderid: current_element.data('orderid'),
+                nonce: csp_js_param_obj.ajax_nonce,
+            };
+
+            // Collect all field values from metabox
+            $('#csp_shipping_metabox').find('input, select').each(function () {
+                var $el = $(this);
+                var name = $el.attr('name');
+                if (!name) return;
+                if ($el.is(':checkbox')) {
+                    if ($el.is(':checked')) {
+                        data[name] = $el.val() || 'yes';
+                    }
+                } else {
+                    data[name] = $el.val();
+                }
+            });
+
+            current_element.prop('disabled', true);
+            current_element.addClass('cls--loading');
+
+            $.ajax({
+                url: csp_js_param_obj.ajaxurl,
+                type: 'post',
+                data: data,
+                dataType: 'json',
+                success: function (response) {
+                    current_element.removeClass('cls--loading');
+                    current_element.prop('disabled', false);
+
+                    var msg_class = response.success ? 'notice-success' : 'notice-error';
+                    var msg_html = '<div class="notice ' + msg_class + '">';
+                    var msgs = response.data;
+                    msgs.forEach(function (msg) {
+                        msg_html += '<p>' + msg + '</p>';
+                    });
+                    msg_html += '</div>';
+                    msg_container.html(msg_html);
+
+                    if (response.success) {
+                        // Update initial values to current
+                        csp_wc_order_admin.captureInitialValues();
+                        csp_wc_order_admin.checkDirty();
+
+                        setTimeout(function () {
+                            msg_container.html('');
+                        }, 3000);
+                    }
+                }
+            });
         },
 
         pickupLocSelected:function (e) {

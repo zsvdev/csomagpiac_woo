@@ -24,6 +24,7 @@ if (!class_exists('Csp_Adm', false)) :
 			);*/
 
 			add_action( 'save_post_shop_order', array($this, 'save_csp_custom_order_metabox') );
+			add_action( 'wp_ajax_csp_save_shipping_metabox', array($this, 'ajax_save_csp_shipping_metabox') );
 
 			//Set bulk action values
 			$this->bulk_actions = array(
@@ -641,8 +642,10 @@ if (!class_exists('Csp_Adm', false)) :
 				<?php
 				
 			}else{
-				echo '<p><b style="color:red">Címke lekérés vagy adatküldés előtt a változtatást menteni kell.</b></p>';		
-				echo Csp_Helper::getGetLabelBtn($order) .'<br>'. Csp_Helper::sendDataBtn($order);
+				echo '<p class="csp-dirty-warning" style="display:none"><b style="color:red">Címke lekérés vagy adatküldés előtt a változtatást menteni kell.</b></p>';
+				echo '<div class="csp-action-buttons">' . Csp_Helper::getGetLabelBtn($order) .'<br>'. Csp_Helper::sendDataBtn($order) . '</div>';
+				echo '<button class="button button-primary csp_save_shipping_fields" data-orderid="' . $order->get_id() . '" style="display:none">' . __('Save shipping data', 'csp') . '</button>';
+				echo '<div class="csp-save-msg-container"></div>';
 				
 			}
 
@@ -739,6 +742,98 @@ if (!class_exists('Csp_Adm', false)) :
 				delete_post_meta( $post_id, '_csp_parcel_cod_override');
 			}
 
+		}
+
+		public function ajax_save_csp_shipping_metabox(){
+
+			if ( ! check_ajax_referer('safs343faswr3vrf', 'nonce', false) ) {
+				wp_send_json_error(['Nonce verification failed']);
+			}
+
+			$order_id = isset($_POST['orderid']) ? absint($_POST['orderid']) : 0;
+
+			if ( ! $order_id || ! current_user_can( 'edit_shop_order', $order_id ) ) {
+				wp_send_json_error(['Permission denied']);
+			}
+
+			if ( get_post_meta($order_id, '_csp_shipping_pdf_label', true) ) {
+				wp_send_json_error(['Label already printed, cannot modify']);
+			}
+
+			// Save pdpoint
+			if ( isset( $_POST['csp_pdpoint'] ) && trim($_POST['csp_pdpoint']) !== '' && $_POST['csp_pdpoint'] !== '-' ) {
+				$csp = new Csp();
+				$shipping_items = wc_get_order($order_id)->get_items('shipping');
+				$shippingObject = reset($shipping_items);
+				$shippingMethodName = $shippingObject->get_method_id();
+				$pdpoints = $csp->get_pdpoints($shippingMethodName);
+				$pdpoint_id = sanitize_text_field($_POST['csp_pdpoint']);
+				update_post_meta( $order_id, '_csp_shipping_pdpoint_id', $pdpoint_id );
+				if ( isset($pdpoints[$pdpoint_id]) ) {
+					update_post_meta( $order_id, '_csp_shipping_pdpoint_name', $pdpoints[$pdpoint_id]['name'] );
+					update_post_meta( $order_id, '_csp_shipping_pdpoint_address', $pdpoints[$pdpoint_id]['address'] ?? '' );
+				}
+			}
+
+			// Save pickup location
+			if ( isset( $_POST['csp_pickup_loc_id'] ) && trim($_POST['csp_pickup_loc_id']) !== '' ) {
+				update_post_meta( $order_id, '_csp-pickup-loc-id', sanitize_text_field($_POST['csp_pickup_loc_id']) );
+				$csp = new Csp();
+				$pps = $csp->get_pickup_points_transient();
+				if (isset($pps[$_POST['csp_pickup_loc_id']])){
+					update_post_meta( $order_id, '_csp-pickup-loc-name', $pps[$_POST['csp_pickup_loc_id']] );
+				}
+			}
+
+			// Save COD override
+			if ( isset( $_POST['csp_parcel_cod_override'] ) && trim($_POST['csp_parcel_cod_override']) !== '' ) {
+				update_post_meta( $order_id, '_csp_parcel_cod_override', sanitize_text_field($_POST['csp_parcel_cod_override']) );
+			} else {
+				delete_post_meta( $order_id, '_csp_parcel_cod_override');
+			}
+
+			// Save package weight
+			if ( isset( $_POST['csp_package_weight_1'] ) && trim($_POST['csp_package_weight_1']) !== '' ) {
+				update_post_meta( $order_id, '_csp_package_weight_1', sanitize_text_field($_POST['csp_package_weight_1']) );
+			} else {
+				delete_post_meta( $order_id, '_csp_package_weight_1');
+			}
+
+			// Save multi package
+			if ( isset( $_POST['csp_multi_package_enabled'] ) ) {
+				update_post_meta( $order_id, '_csp_multi_package_enabled', 'yes' );
+			} else {
+				delete_post_meta( $order_id, '_csp_multi_package_enabled');
+			}
+
+			for ( $i = 2; $i <= Csomagpiac_shipping::$multiPackageMaxCount; $i++ ) {
+				if ( isset( $_POST['csp_package_enabled_' . $i] ) ) {
+					update_post_meta( $order_id, '_csp_package_enabled_' . $i, 'yes' );
+				} else {
+					delete_post_meta( $order_id, '_csp_package_enabled_' . $i);
+				}
+				if ( isset( $_POST['csp_package_weight_' . $i] ) && trim($_POST['csp_package_weight_' . $i]) !== '' ) {
+					update_post_meta( $order_id, '_csp_package_weight_' . $i, sanitize_text_field($_POST['csp_package_weight_' . $i]) );
+				} else {
+					delete_post_meta( $order_id, '_csp_package_weight_' . $i);
+				}
+			}
+
+			// Save MPL automata feladas
+			if ( isset( $_POST['csp_mpl_automata_feladas'] ) && $_POST['csp_mpl_automata_feladas'] === 'yes' ) {
+				update_post_meta( $order_id, '_csp_mpl_automata_feladas', 'yes' );
+			} else {
+				delete_post_meta( $order_id, '_csp_mpl_automata_feladas');
+			}
+
+			// Save Sameday automata feladas
+			if ( isset( $_POST['csp_sameday_automata_feladas'] ) && $_POST['csp_sameday_automata_feladas'] === 'yes' ) {
+				update_post_meta( $order_id, '_csp_sameday_automata_feladas', 'yes' );
+			} else {
+				delete_post_meta( $order_id, '_csp_sameday_automata_feladas');
+			}
+
+			wp_send_json_success(['Shipping data saved']);
 		}
 
 	}

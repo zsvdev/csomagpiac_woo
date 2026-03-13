@@ -792,3 +792,11 @@ msgstr "Válasszon kézbesítési pontot"
 
 #~ msgid "Cost"
 #~ msgstr "Szállítási költség"
+
+#: inc/class-admin.php
+msgid "Sameday posting from a vending machine"
+msgstr "Sameday feladás csomagautomatából"
+
+#: inc/class-admin.php
+msgid "Save shipping data"
+msgstr "Szállítási adatok mentése"
