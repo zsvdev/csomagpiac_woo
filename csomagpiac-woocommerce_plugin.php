@@ -7,7 +7,7 @@ Author: ZSVDEV
 Author URI: 
 Text Domain: csp-woo
 Domain Path: /languages/
-Version: 1.5.6
+Version: 1.5.7
 WC requires at least: 5.0
 WC tested up to: 9
 */
@@ -28,7 +28,7 @@ class Csomagpiac_shipping
 	public $plugin_url;
 	public static $plugin_path;
 	public static $plugin_basename;
-	public static $version = '1.5.6';
+	public static $version = '1.5.7';
 	public static $multiPackageMaxCount = 5;
 	public $adm;
 
@@ -162,6 +162,7 @@ class Csomagpiac_shipping
 		require_once(plugin_dir_path(__FILE__) . 'inc/class-helper.php');
 		require_once(plugin_dir_path(__FILE__) . 'inc/class-csp.php');
 		require_once(plugin_dir_path(__FILE__) . 'inc/class-admin.php');
+		require_once(plugin_dir_path(__FILE__) . 'inc/class-blocks-integration.php');
 
 		//Csp_Helper::refreshBaseSettings();
 

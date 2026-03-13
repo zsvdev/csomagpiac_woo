@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Source and build tools (dev only)
+src/
+package.json
+package-lock.json
+webpack.config.js
