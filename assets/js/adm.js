@@ -936,37 +936,34 @@ jQuery(document).ready(function ($) {
         },
 
         submitPrintForm: function (validIds) {
+            var $origForm = $('#posts-filter, #wc-orders-filter').first();
+            var idFieldName = $('input[name="id[]"]').length ? 'id[]' : 'post[]';
+
+            // Build a clean hidden form with only the fields needed for the bulk action
             var $form = $('<form>', {
-                method: 'get',
+                method: $origForm.attr('method') || 'get',
+                action: window.location.pathname,
                 target: '_blank'
             });
 
-            // Detect if HPOS or legacy
-            var $origForm = $('#posts-filter, #wc-orders-filter').first();
-            $form.attr('action', $origForm.attr('action') || window.location.href);
+            // Copy essential hidden fields from original form
+            $origForm.find('input[type="hidden"]').each(function () {
+                var name = $(this).attr('name');
+                if (name) {
+                    $form.append($('<input>', { type: 'hidden', name: name, value: $(this).val() }));
+                }
+            });
 
-            // Determine the field name for order IDs
-            var idFieldName = $('input[name="id[]"]').length ? 'id[]' : 'post[]';
+            // Set the bulk action
+            $form.append($('<input>', { type: 'hidden', name: 'action', value: 'csp_print_labels' }));
 
+            // Add valid order IDs
             $.each(validIds, function (i, id) {
                 $form.append($('<input>', { type: 'hidden', name: idFieldName, value: id }));
             });
 
-            $form.append($('<input>', { type: 'hidden', name: 'action', value: 'csp_print_labels' }));
-            $form.append($('<input>', { type: 'hidden', name: 'action2', value: '-1' }));
-
-            // Copy the WP nonce if present
-            var $nonce = $origForm.find('input[name="_wpnonce"]');
-            if ($nonce.length) {
-                $form.append($('<input>', { type: 'hidden', name: '_wpnonce', value: $nonce.val() }));
-            }
-            var $wpReferer = $origForm.find('input[name="_wp_http_referer"]');
-            if ($wpReferer.length) {
-                $form.append($('<input>', { type: 'hidden', name: '_wp_http_referer', value: $wpReferer.val() }));
-            }
-
             $('body').append($form);
-            $form.submit();
+            $form[0].submit();
             $form.remove();
         }
     };

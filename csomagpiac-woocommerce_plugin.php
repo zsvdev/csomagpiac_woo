@@ -7,7 +7,7 @@ Author: ZSVDEV
 Author URI: 
 Text Domain: csp-woo
 Domain Path: /languages/
-Version: 1.5.9
+Version: 1.5.92
 WC requires at least: 5.0
 WC tested up to: 9
 */
@@ -28,7 +28,7 @@ class Csomagpiac_shipping
 	public $plugin_url;
 	public static $plugin_path;
 	public static $plugin_basename;
-	public static $version = '1.5.9';
+	public static $version = '1.5.92';
 	public static $multiPackageMaxCount = 5;
 	public $adm;
 
