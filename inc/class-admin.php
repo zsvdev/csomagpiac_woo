@@ -300,7 +300,8 @@ if (!class_exists('Csp_Adm', false)) :
 			//$mpdf->Output()
 
 			//return as a download file
-			return $mpdf->Output('labels.pdf', 'D');
+			$mpdf->Output('labels.pdf', 'D');
+			exit;
 
 		}
 
