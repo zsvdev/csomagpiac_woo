@@ -7,7 +7,7 @@ Author: ZSVDEV
 Author URI: 
 Text Domain: csp-woo
 Domain Path: /languages/
-Version: 1.5.8
+Version: 1.5.9
 WC requires at least: 5.0
 WC tested up to: 9
 */
@@ -28,7 +28,7 @@ class Csomagpiac_shipping
 	public $plugin_url;
 	public static $plugin_path;
 	public static $plugin_basename;
-	public static $version = '1.5.8';
+	public static $version = '1.5.9';
 	public static $multiPackageMaxCount = 5;
 	public $adm;
 
@@ -206,6 +206,7 @@ class Csomagpiac_shipping
 		add_action('wp_ajax_nopriv_csp_pdpont_modify', array($this, 'csp_pdpont_modify_with_ajax')); //csp_pdpont_select
 
 		add_action('wp_ajax_csp_refresh_status', array($this, 'csp_refresh_status_ajax_admin'));
+		add_action('wp_ajax_csp_check_order_labels', array($this, 'csp_check_order_labels_ajax'));
 		add_action('csp_wp_cron_daily_status_sync_task', array($this, 'csp_run_shipping_status_sync'));
 		add_action('csp_wp_cron_twice_daily_status_sync_task', array($this, 'csp_run_shipping_status_sync'));
 		
@@ -296,6 +297,15 @@ class Csomagpiac_shipping
 			'ajax_nonce' => wp_create_nonce('safs343faswr3vrf'),
 			'rem_confirm_txt' =>__('Are you sure to delete?', 'csp'),
 			'pickup_loc_txt'=>__('Courier pickup', 'csp'),
+			'bulk_progress_title' => __('Feldolgozás...', 'csp'),
+			'bulk_complete_title' => __('Feldolgozás kész', 'csp'),
+			'bulk_cancel_txt' => __('Mégse', 'csp'),
+			'bulk_close_txt' => __('Bezárás', 'csp'),
+			'bulk_no_labels_txt' => __('Nincs nyomtatható címke', 'csp'),
+			'bulk_skipped_txt' => __('Kihagyva (nincs címke)', 'csp'),
+			'bulk_success_txt' => __('Sikeres', 'csp'),
+			'bulk_error_txt' => __('Hiba', 'csp'),
+			'bulk_checking_txt' => __('Címkék ellenőrzése...', 'csp'),
 			/*'loading' => plugins_url( '/assets/img/ajax-loader.gif',__FILE__ ),*/
 		);
 		wp_localize_script('csp_admin_js', 'csp_js_param_obj', $vp_woo_pont_local);
@@ -540,6 +550,32 @@ class Csomagpiac_shipping
 			}
 		}
 
+	}
+
+	public function csp_check_order_labels_ajax() {
+		if ( ! check_ajax_referer('safs343faswr3vrf', 'nonce', false) ) {
+			wp_send_json_error('Invalid nonce');
+		}
+
+		$order_ids = isset($_POST['order_ids']) ? array_map('absint', $_POST['order_ids']) : [];
+		$basedir = Csp_Helper::getPdfBasedir();
+		$results = [];
+
+		foreach ($order_ids as $order_id) {
+			$order = wc_get_order($order_id);
+			if (!$order) {
+				$results[$order_id] = ['has_label' => false, 'order_number' => '#' . $order_id];
+				continue;
+			}
+			$pdf_label = $order->get_meta('_csp_shipping_pdf_label');
+			$has_label = $pdf_label && file_exists($basedir . $pdf_label);
+			$results[$order_id] = [
+				'has_label' => $has_label,
+				'order_number' => '#' . $order->get_order_number(),
+			];
+		}
+
+		wp_send_json_success($results);
 	}
 
 	public function csp_refresh_pickup_loc_with_ajax()

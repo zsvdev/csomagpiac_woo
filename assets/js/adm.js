@@ -715,6 +715,262 @@ jQuery(document).ready(function ($) {
 
     }
 
+    // Bulk action progress processor
+    var csp_bulk_processor = {
+        cspActions: ['csp_send_data', 'csp_get_labels', 'csp_print_labels'],
+        cancelled: false,
+
+        init: function () {
+            var self = this;
+            $('#doaction, #doaction2').on('click', function (e) {
+                var $btn = $(this);
+                var action = $btn.siblings('select').val();
+                if (self.cspActions.indexOf(action) !== -1) {
+                    e.preventDefault();
+                    var orderIds = [];
+                    $('input[name="id[]"]:checked, input[name="post[]"]:checked').each(function () {
+                        orderIds.push($(this).val());
+                    });
+                    if (orderIds.length === 0) return;
+                    self.startBulkAction(action, orderIds);
+                }
+            });
+        },
+
+        createModal: function (title, totalOrders) {
+            $('#csp-bulk-modal').remove();
+            var html = '<div id="csp-bulk-modal">' +
+                '<div class="csp-bulk-progress-wrap">' +
+                '<progress id="csp-bulk-progress" max="' + totalOrders + '" value="0"></progress>' +
+                '<p id="csp-bulk-status">0 / ' + totalOrders + '</p>' +
+                '</div>' +
+                '<div id="csp-bulk-results" style="display:none; max-height:300px; overflow-y:auto;">' +
+                '<table class="widefat striped"><thead><tr>' +
+                '<th>' + 'Rendelés' + '</th>' +
+                '<th>' + 'Státusz' + '</th>' +
+                '<th>' + 'Üzenet' + '</th>' +
+                '</tr></thead><tbody id="csp-bulk-results-body"></tbody></table>' +
+                '</div>' +
+                '</div>';
+
+            $('body').append(html);
+
+            this.cancelled = false;
+
+            $('#csp-bulk-modal').dialog({
+                title: title,
+                dialogClass: 'wp-dialog csp-bulk-dialog',
+                modal: true,
+                width: 550,
+                closeOnEscape: false,
+                draggable: true,
+                resizable: false,
+                buttons: [{
+                    text: csp_js_param_obj.bulk_cancel_txt,
+                    class: 'button csp-bulk-cancel-btn',
+                    click: function () {
+                        csp_bulk_processor.cancelled = true;
+                        $(this).dialog('option', 'buttons', []);
+                        $('#csp-bulk-status').text('Megszakítva...');
+                    }
+                }]
+            });
+        },
+
+        addResultRow: function (orderId, status, message) {
+            var statusLabel, statusClass;
+            if (status === 'success') {
+                statusLabel = csp_js_param_obj.bulk_success_txt;
+                statusClass = 'csp-result-success';
+            } else if (status === 'error') {
+                statusLabel = csp_js_param_obj.bulk_error_txt;
+                statusClass = 'csp-result-error';
+            } else {
+                statusLabel = csp_js_param_obj.bulk_skipped_txt;
+                statusClass = 'csp-result-skipped';
+            }
+            $('#csp-bulk-results-body').append(
+                '<tr class="' + statusClass + '">' +
+                '<td>#' + orderId + '</td>' +
+                '<td>' + statusLabel + '</td>' +
+                '<td>' + message + '</td>' +
+                '</tr>'
+            );
+        },
+
+        showCompletion: function (stats) {
+            var title = csp_js_param_obj.bulk_complete_title;
+            $('#csp-bulk-modal').dialog('option', 'title', title);
+
+            var summary = stats.success + ' sikeres';
+            if (stats.error > 0) summary += ', ' + stats.error + ' hiba';
+            if (stats.skipped > 0) summary += ', ' + stats.skipped + ' kihagyva';
+            $('#csp-bulk-status').text(summary);
+
+            // Show results table only if there are errors or skipped
+            if (stats.error > 0 || stats.skipped > 0) {
+                $('#csp-bulk-results').show();
+            }
+
+            $('#csp-bulk-modal').dialog('option', 'buttons', [{
+                text: csp_js_param_obj.bulk_close_txt,
+                class: 'button button-primary',
+                click: function () {
+                    $(this).dialog('close');
+                    $(this).remove();
+                    if (stats.success > 0) location.reload();
+                }
+            }]);
+        },
+
+        startBulkAction: function (action, orderIds) {
+            if (action === 'csp_print_labels') {
+                this.startPrintLabels(orderIds);
+                return;
+            }
+
+            var ajaxAction = (action === 'csp_send_data') ? 'csp_send_data' : 'csp_get_label';
+
+            this.createModal(csp_js_param_obj.bulk_progress_title, orderIds.length);
+            this.processSequentially(ajaxAction, orderIds, 0, { success: 0, error: 0, skipped: 0 });
+        },
+
+        processSequentially: function (ajaxAction, orderIds, index, stats) {
+            if (this.cancelled || index >= orderIds.length) {
+                this.showCompletion(stats);
+                return;
+            }
+
+            var orderId = orderIds[index];
+            $('#csp-bulk-status').text((index + 1) + ' / ' + orderIds.length + '  (#' + orderId + ')');
+
+            $.ajax({
+                url: csp_js_param_obj.ajaxurl,
+                type: 'post',
+                data: {
+                    action: ajaxAction,
+                    orderid: orderId,
+                    nonce: csp_js_param_obj.ajax_nonce
+                },
+                dataType: 'json',
+                success: function (response) {
+                    var messages = response.data ? (Array.isArray(response.data) ? response.data.join(', ') : response.data) : '';
+                    if (response.success) {
+                        stats.success++;
+                        csp_bulk_processor.addResultRow(orderId, 'success', messages);
+                    } else {
+                        stats.error++;
+                        csp_bulk_processor.addResultRow(orderId, 'error', messages);
+                    }
+                    $('#csp-bulk-progress').val(index + 1);
+                    csp_bulk_processor.processSequentially(ajaxAction, orderIds, index + 1, stats);
+                },
+                error: function () {
+                    stats.error++;
+                    csp_bulk_processor.addResultRow(orderId, 'error', 'AJAX hiba');
+                    $('#csp-bulk-progress').val(index + 1);
+                    csp_bulk_processor.processSequentially(ajaxAction, orderIds, index + 1, stats);
+                }
+            });
+        },
+
+        startPrintLabels: function (orderIds) {
+            var self = this;
+            this.createModal(csp_js_param_obj.bulk_progress_title, orderIds.length);
+            $('#csp-bulk-status').text(csp_js_param_obj.bulk_checking_txt);
+
+            $.ajax({
+                url: csp_js_param_obj.ajaxurl,
+                type: 'post',
+                data: {
+                    action: 'csp_check_order_labels',
+                    nonce: csp_js_param_obj.ajax_nonce,
+                    order_ids: orderIds
+                },
+                dataType: 'json',
+                success: function (response) {
+                    if (!response.success) {
+                        self.showCompletion({ success: 0, error: orderIds.length, skipped: 0 });
+                        return;
+                    }
+
+                    var validIds = [];
+                    var stats = { success: 0, error: 0, skipped: 0 };
+
+                    $.each(orderIds, function (i, oid) {
+                        var info = response.data[oid];
+                        if (info && info.has_label) {
+                            validIds.push(oid);
+                            stats.success++;
+                            self.addResultRow(oid, 'success', 'Címke kész');
+                        } else {
+                            stats.skipped++;
+                            self.addResultRow(oid, 'skipped', csp_js_param_obj.bulk_skipped_txt);
+                        }
+                    });
+
+                    $('#csp-bulk-progress').val(orderIds.length);
+
+                    if (validIds.length === 0) {
+                        $('#csp-bulk-status').text(csp_js_param_obj.bulk_no_labels_txt);
+                        $('#csp-bulk-results').show();
+                        $('#csp-bulk-modal').dialog('option', 'buttons', [{
+                            text: csp_js_param_obj.bulk_close_txt,
+                            class: 'button button-primary',
+                            click: function () {
+                                $(this).dialog('close');
+                                $(this).remove();
+                            }
+                        }]);
+                        return;
+                    }
+
+                    // Submit valid IDs via hidden form for PDF download
+                    self.submitPrintForm(validIds);
+                    self.showCompletion(stats);
+                },
+                error: function () {
+                    self.showCompletion({ success: 0, error: orderIds.length, skipped: 0 });
+                }
+            });
+        },
+
+        submitPrintForm: function (validIds) {
+            var $form = $('<form>', {
+                method: 'get',
+                target: '_blank'
+            });
+
+            // Detect if HPOS or legacy
+            var $origForm = $('#posts-filter, #wc-orders-filter').first();
+            $form.attr('action', $origForm.attr('action') || window.location.href);
+
+            // Determine the field name for order IDs
+            var idFieldName = $('input[name="id[]"]').length ? 'id[]' : 'post[]';
+
+            $.each(validIds, function (i, id) {
+                $form.append($('<input>', { type: 'hidden', name: idFieldName, value: id }));
+            });
+
+            $form.append($('<input>', { type: 'hidden', name: 'action', value: 'csp_print_labels' }));
+            $form.append($('<input>', { type: 'hidden', name: 'action2', value: '-1' }));
+
+            // Copy the WP nonce if present
+            var $nonce = $origForm.find('input[name="_wpnonce"]');
+            if ($nonce.length) {
+                $form.append($('<input>', { type: 'hidden', name: '_wpnonce', value: $nonce.val() }));
+            }
+            var $wpReferer = $origForm.find('input[name="_wp_http_referer"]');
+            if ($wpReferer.length) {
+                $form.append($('<input>', { type: 'hidden', name: '_wp_http_referer', value: $wpReferer.val() }));
+            }
+
+            $('body').append($form);
+            $form.submit();
+            $form.remove();
+        }
+    };
+
     //Init settings page
     if ($('.wc-csp-settings').length) {
         csp_wc_settings.init();
@@ -745,6 +1001,7 @@ jQuery(document).ready(function ($) {
     if ($('.post-type-shop_order').length || $('.post-type-shop_order').length) {
         
         csp_wc_order_admin.init();
+        csp_bulk_processor.init();
 
         if ($.fn.selectWoo) {
             $('.select2_csp').selectWoo();

@@ -117,3 +117,45 @@ mark.csp-status.csp-status-4{
     display: inline-block;
     padding: 0.5em;
 }
+
+/* Bulk action progress modal */
+.csp-bulk-dialog .ui-dialog-titlebar-close {
+    display: none;
+}
+#csp-bulk-modal progress {
+    width: 100%;
+    height: 22px;
+    margin: 10px 0 5px;
+    appearance: none;
+}
+#csp-bulk-modal progress::-webkit-progress-bar {
+    background: #f0f0f1;
+    border-radius: 3px;
+}
+#csp-bulk-modal progress::-webkit-progress-value {
+    background: #2271b1;
+    border-radius: 3px;
+}
+#csp-bulk-status {
+    text-align: center;
+    font-weight: 600;
+    margin: 5px 0 10px;
+}
+#csp-bulk-results {
+    margin-top: 10px;
+}
+#csp-bulk-results table {
+    width: 100%;
+}
+.csp-result-success td:nth-child(2) {
+    color: #2c4700;
+    font-weight: 600;
+}
+.csp-result-error td:nth-child(2) {
+    color: #9f0e0e;
+    font-weight: 600;
+}
+.csp-result-skipped td:nth-child(2) {
+    color: #996800;
+    font-weight: 600;
+}
