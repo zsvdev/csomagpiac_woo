@@ -7,7 +7,7 @@ Author: ZSVDEV
 Author URI: 
 Text Domain: csp-woo
 Domain Path: /languages/
-Version: 1.5.92
+Version: 1.6.0
 WC requires at least: 5.0
 WC tested up to: 9
 */
@@ -28,7 +28,7 @@ class Csomagpiac_shipping
 	public $plugin_url;
 	public static $plugin_path;
 	public static $plugin_basename;
-	public static $version = '1.5.92';
+	public static $version = '1.6.0';
 	public static $multiPackageMaxCount = 5;
 	public $adm;
 
@@ -306,6 +306,7 @@ class Csomagpiac_shipping
 			'bulk_success_txt' => __('Sikeres', 'csp'),
 			'bulk_error_txt' => __('Hiba', 'csp'),
 			'bulk_checking_txt' => __('Címkék ellenőrzése...', 'csp'),
+			'bulk_print_txt' => __('Címkék nyomtatása', 'csp'),
 			/*'loading' => plugins_url( '/assets/img/ajax-loader.gif',__FILE__ ),*/
 		);
 		wp_localize_script('csp_admin_js', 'csp_js_param_obj', $vp_woo_pont_local);

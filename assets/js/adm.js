@@ -717,7 +717,7 @@ jQuery(document).ready(function ($) {
 
     // Bulk action progress processor
     var csp_bulk_processor = {
-        cspActions: ['csp_send_data', 'csp_get_labels', 'csp_print_labels'],
+        cspActions: ['csp_send_data', 'csp_get_labels', 'csp_print_labels', 'csp_refresh_shipment_statuses'],
         cancelled: false,
 
         init: function () {
@@ -812,15 +812,30 @@ jQuery(document).ready(function ($) {
                 $('#csp-bulk-results').show();
             }
 
-            $('#csp-bulk-modal').dialog('option', 'buttons', [{
+            var buttons = [];
+            var showPrint = this.currentAction === 'csp_get_labels' && stats.successIds && stats.successIds.length > 0;
+
+            if (showPrint) {
+                buttons.push({
+                    text: csp_js_param_obj.bulk_print_txt,
+                    class: 'button button-primary',
+                    click: function () {
+                        csp_bulk_processor.submitPrintForm(stats.successIds);
+                    }
+                });
+            }
+
+            buttons.push({
                 text: csp_js_param_obj.bulk_close_txt,
-                class: 'button button-primary',
+                class: showPrint ? 'button' : 'button button-primary',
                 click: function () {
                     $(this).dialog('close');
                     $(this).remove();
                     if (stats.success > 0) location.reload();
                 }
-            }]);
+            });
+
+            $('#csp-bulk-modal').dialog('option', 'buttons', buttons);
         },
 
         startBulkAction: function (action, orderIds) {
@@ -829,10 +844,13 @@ jQuery(document).ready(function ($) {
                 return;
             }
 
-            var ajaxAction = (action === 'csp_send_data') ? 'csp_send_data' : 'csp_get_label';
+            var ajaxAction = (action === 'csp_send_data') ? 'csp_send_data'
+                : (action === 'csp_refresh_shipment_statuses') ? 'csp_refresh_status'
+                : 'csp_get_label';
 
+            this.currentAction = action;
             this.createModal(csp_js_param_obj.bulk_progress_title, orderIds.length);
-            this.processSequentially(ajaxAction, orderIds, 0, { success: 0, error: 0, skipped: 0 });
+            this.processSequentially(ajaxAction, orderIds, 0, { success: 0, error: 0, skipped: 0, successIds: [] });
         },
 
         processSequentially: function (ajaxAction, orderIds, index, stats) {
@@ -857,6 +875,7 @@ jQuery(document).ready(function ($) {
                     var messages = response.data ? (Array.isArray(response.data) ? response.data.join(', ') : response.data) : '';
                     if (response.success) {
                         stats.success++;
+                        stats.successIds.push(orderId);
                         csp_bulk_processor.addResultRow(orderId, 'success', messages);
                     } else {
                         stats.error++;
