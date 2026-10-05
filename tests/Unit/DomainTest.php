@@ -22,17 +22,53 @@ final class DomainTest extends TestCase {
 	public function test_registry_keeps_the_1x_method_ids_and_has_a_class_for_each(): void {
 		Filters\expectApplied( 'csomagpiac_carriers' )->andReturnFirstArg();
 
-		$carriers = ( new CarrierRegistry() )->all();
+		$registry = new CarrierRegistry();
+		$carriers = $registry->all();
+		$offered  = array( 'csp_dpd_gar_shipping', 'csp_mpl_gar_shipping', 'csp_dpd_pdpoint_shipping', 'csp_foxpost_pdpoint_shipping', 'csp_mpl_pdpoint_shipping', 'csp_mpl_pdpoint_automata_shipping', 'csp_mpl_pdpoint_posta_shipping', 'csp_pannonxp_shipping' );
+		$retired  = array( 'csp_shipping', 'csp_sameday_gar_shipping', 'csp_sameday_pdpoint_shipping' );
 
-		foreach ( array( 'csp_shipping', 'csp_dpd_gar_shipping', 'csp_mpl_gar_shipping', 'csp_sameday_gar_shipping', 'csp_dpd_pdpoint_shipping', 'csp_foxpost_pdpoint_shipping', 'csp_mpl_pdpoint_shipping', 'csp_mpl_pdpoint_automata_shipping', 'csp_mpl_pdpoint_posta_shipping', 'csp_sameday_pdpoint_shipping', 'csp_pannonxp_shipping' ) as $id ) {
+		foreach ( $offered as $id ) {
 			$this->assertArrayHasKey( $id, $carriers );
 			$this->assertArrayHasKey( $id, ShippingMethods::CLASSES );
+			$this->assertArrayHasKey( $id, $registry->offered() );
 		}
+
+		// A kivezetett módokat a régi rendelések miatt felismerjük, de nem választhatók.
+		foreach ( $retired as $id ) {
+			$this->assertTrue( $carriers[ $id ]->is_retired() );
+			$this->assertArrayNotHasKey( $id, ShippingMethods::CLASSES );
+			$this->assertArrayNotHasKey( $id, $registry->offered() );
+			$this->assertArrayNotHasKey( $id, $registry->point_carriers() );
+		}
+
+		$this->assertSame( 'DPD parcel shop', $carriers['csp_dpd_pdpoint_shipping']->label );
 
 		$this->assertSame( array( 10, 11, 12 ), $carriers['csp_foxpost_pdpoint_shipping']->point_types );
 		$this->assertSame( '_csp_mpl_automata_feladas', $carriers['csp_mpl_pdpoint_shipping']->automata_meta_key() );
 		$this->assertSame( 'mpl_feladas_automata', $carriers['csp_mpl_gar_shipping']->automata_setting_key() );
 		$this->assertTrue( $carriers['csp_pannonxp_shipping']->is_large() );
+	}
+
+	public function test_each_mpl_method_describes_its_own_parcel_limits(): void {
+		Filters\expectApplied( 'csomagpiac_carriers' )->andReturnFirstArg();
+
+		$carriers = ( new CarrierRegistry() )->all();
+		$expected = array(
+			'csp_mpl_gar_shipping'              => array( '40 kg', '2,000,000 Ft' ),
+			'csp_mpl_pdpoint_posta_shipping'    => array( '30 kg', '2,000,000 Ft' ),
+			'csp_mpl_pdpoint_shipping'          => array( '20 kg', '2,000,000 Ft' ),
+			'csp_mpl_pdpoint_automata_shipping' => array( '20 kg', '500,000 Ft' ),
+		);
+
+		foreach ( $expected as $id => $fragments ) {
+			$this->assertNotNull( $carriers[ $id ]->automata );
+
+			foreach ( $fragments as $fragment ) {
+				$this->assertStringContainsString( $fragment, (string) $carriers[ $id ]->parcel_rules, $id );
+			}
+		}
+
+		$this->assertNull( $carriers['csp_dpd_gar_shipping']->parcel_rules );
 	}
 
 	public function test_registry_recognises_rate_ids(): void {

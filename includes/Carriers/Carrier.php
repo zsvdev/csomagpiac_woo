@@ -19,7 +19,7 @@ final class Carrier {
 
 	/**
 	 * @param string          $method_id         WooCommerce shipping method ID (visszafelé kompatibilis).
-	 * @param string          $handler           Csomagpiac szállítókód (dpd, mpl, foxpost, sameday, csomagpiac, pannonxp).
+	 * @param string          $handler           Csomagpiac szállítókód (dpd, mpl, foxpost, pannonxp; kivezetett: csomagpiac, sameday).
 	 * @param string          $kind              home | point | large
 	 * @param string          $label             A szállító neve (admin és pénztár).
 	 * @param string          $default_title     A pénztárban megjelenő alapértelmezett név.
@@ -30,6 +30,10 @@ final class Carrier {
 	 * @param bool            $single_package    Csak egy csomag adható fel.
 	 * @param string          $legacy_suffix     Az 1.x súly/kosárérték sáv optionök utótagja (migrációhoz).
 	 * @param string|null     $requires_service  Ennek a szolgáltatásnak engedélyezve kell lennie a fiókban.
+	 * @param bool            $retired           Kivezetett mód: nem választható (zóna, pénztár), de a vele
+	 *                                           leadott régi rendelések küldeményei továbbra is kezelhetők.
+	 * @param string|null     $parcel_rules      A kézbesítési mód csomagkorlátai (súly, méret, érték, utánvét, csomagszám),
+	 *                                           az automata-feladás beállítás leírásában jelenik meg.
 	 */
 	public function __construct(
 		public readonly string $method_id,
@@ -44,7 +48,13 @@ final class Carrier {
 		public readonly bool $single_package = false,
 		public readonly string $legacy_suffix = '',
 		public readonly ?string $requires_service = null,
+		public readonly bool $retired = false,
+		public readonly ?string $parcel_rules = null,
 	) {}
+
+	public function is_retired(): bool {
+		return $this->retired;
+	}
 
 	public function is_point(): bool {
 		return self::KIND_POINT === $this->kind;

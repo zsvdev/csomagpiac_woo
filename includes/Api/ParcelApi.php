@@ -1,6 +1,6 @@
 <?php
 /**
- * Csomag (API 1.0) végpontok: DPD, MPL, Foxpost, Sameday.
+ * Csomag (API 1.0) végpontok: DPD, MPL, Foxpost.
  *
  * @package Csomagpiac\WooCommerce
  */

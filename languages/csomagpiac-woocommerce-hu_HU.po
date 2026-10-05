@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Csomagpiac for WooCommerce 2.0.1\n"
+"Project-Id-Version: Csomagpiac for WooCommerce 2.1.1\n"
 "Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -805,7 +805,7 @@ msgid "— Do not change —"
 msgstr "— Ne változzon —"
 
 #: includes/Admin/ShippingZoneAssets.php:36
-#: includes/Shipping/AbstractCspMethod.php:183
+#: includes/Shipping/AbstractCspMethod.php:181
 msgid "Remove rule"
 msgstr "Szabály törlése"
 
@@ -837,94 +837,93 @@ msgstr "Csomagpiac API hiba (HTTP %d)."
 msgid "The Csomagpiac API token is invalid or has been revoked."
 msgstr "A Csomagpiac API token érvénytelen vagy visszavonták."
 
-#: includes/Carriers/CarrierRegistry.php:87
-#: includes/Carriers/CarrierRegistry.php:158
-#: includes/Carriers/CarrierRegistry.php:159
-msgid "DPD Pickup point"
-msgstr "DPD Pickup pont"
+#: includes/Carriers/CarrierRegistry.php:96
+#: includes/Carriers/CarrierRegistry.php:147
+#: includes/Carriers/CarrierRegistry.php:148 includes/Install/Migrator.php:232
+msgid "DPD parcel shop"
+msgstr "DPD csomagpont"
 
-#: includes/Carriers/CarrierRegistry.php:88
-#: includes/Carriers/CarrierRegistry.php:214
-#: includes/Carriers/CarrierRegistry.php:215
-msgid "Sameday easybox"
-msgstr "Sameday easybox"
-
-#: includes/Carriers/CarrierRegistry.php:89
+#: includes/Carriers/CarrierRegistry.php:97
 msgid "Post office"
 msgstr "Posta"
 
-#: includes/Carriers/CarrierRegistry.php:90
-#: includes/Carriers/CarrierRegistry.php:92
-#: includes/Carriers/CarrierRegistry.php:93
+#: includes/Carriers/CarrierRegistry.php:98
+#: includes/Carriers/CarrierRegistry.php:100
+#: includes/Carriers/CarrierRegistry.php:101
 msgid "PostaPont"
 msgstr "PostaPont"
 
-#: includes/Carriers/CarrierRegistry.php:91
-#: includes/Carriers/CarrierRegistry.php:191
-#: includes/Carriers/CarrierRegistry.php:192
+#: includes/Carriers/CarrierRegistry.php:99
+#: includes/Carriers/CarrierRegistry.php:180
+#: includes/Carriers/CarrierRegistry.php:181
 msgid "MPL parcel locker"
 msgstr "MPL csomagautomata"
 
-#: includes/Carriers/CarrierRegistry.php:94
-#: includes/Carriers/CarrierRegistry.php:170
+#: includes/Carriers/CarrierRegistry.php:102
+#: includes/Carriers/CarrierRegistry.php:159
 msgid "Foxpost parcel locker"
 msgstr "Foxpost csomagautomata"
 
-#: includes/Carriers/CarrierRegistry.php:95
+#: includes/Carriers/CarrierRegistry.php:103
 msgid "Packeta Z-BOX"
 msgstr "Packeta Z-BOX"
 
-#: includes/Carriers/CarrierRegistry.php:96
+#: includes/Carriers/CarrierRegistry.php:104
 msgid "Packeta Z-Point"
 msgstr "Packeta Z-Pont"
 
-#: includes/Carriers/CarrierRegistry.php:109
-msgid "Csomagpiac home delivery"
-msgstr "Csomagpiac házhozszállítás"
-
-#: includes/Carriers/CarrierRegistry.php:110
-msgid "Home delivery"
-msgstr "Házhozszállítás"
-
-#: includes/Carriers/CarrierRegistry.php:116
 #: includes/Carriers/CarrierRegistry.php:117
+#: includes/Carriers/CarrierRegistry.php:118
 msgid "DPD home delivery"
 msgstr "DPD házhozszállítás"
 
-#: includes/Carriers/CarrierRegistry.php:127
 #: includes/Carriers/CarrierRegistry.php:128
+#: includes/Carriers/CarrierRegistry.php:129
 msgid "MPL home delivery"
 msgstr "MPL házhozszállítás"
 
-#: includes/Carriers/CarrierRegistry.php:139
 #: includes/Carriers/CarrierRegistry.php:140
-msgid "Sameday home delivery"
-msgstr "Sameday házhozszállítás"
-
-#: includes/Carriers/CarrierRegistry.php:151
 msgid "Pannon XP large parcel delivery"
 msgstr "Pannon XP nagycsomag-szállítás"
 
-#: includes/Carriers/CarrierRegistry.php:152
+#: includes/Carriers/CarrierRegistry.php:141
 msgid "Pannon XP home delivery"
 msgstr "Pannon XP házhozszállítás"
 
-#: includes/Carriers/CarrierRegistry.php:169
+#: includes/Carriers/CarrierRegistry.php:158
 msgid "Foxpost parcel locker / pickup point"
 msgstr "Foxpost csomagautomata / csomagpont"
 
-#: includes/Carriers/CarrierRegistry.php:180
-#: includes/Carriers/CarrierRegistry.php:181
+#: includes/Carriers/CarrierRegistry.php:169
+#: includes/Carriers/CarrierRegistry.php:170
 msgid "MPL PostaPont"
 msgstr "MPL PostaPont"
 
-#: includes/Carriers/CarrierRegistry.php:203
+#: includes/Carriers/CarrierRegistry.php:192
 msgid "MPL post office (poste restante)"
 msgstr "MPL postán maradó"
 
-#: includes/Carriers/CarrierRegistry.php:204
+#: includes/Carriers/CarrierRegistry.php:193
 msgid "Pick up at the post office"
 msgstr "Átvétel postán"
+
+#: includes/Carriers/CarrierRegistry.php:206
+msgid "Csomagpiac home delivery"
+msgstr "Csomagpiac házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:207
+msgid "Home delivery"
+msgstr "Házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:214
+#: includes/Carriers/CarrierRegistry.php:215
+msgid "Sameday home delivery"
+msgstr "Sameday házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:227
+#: includes/Carriers/CarrierRegistry.php:228
+msgid "Sameday easybox"
+msgstr "Sameday easybox"
 
 #: includes/Checkout/BlocksCheckout.php:57
 msgid "Selected pickup points by shipping method."
@@ -1416,42 +1415,54 @@ msgstr "Díjként hozzáadjuk, ha a vásárló ezzel a szállítási móddal ut�
 msgid "Ship orders with this method from a parcel locker by default"
 msgstr "Az ilyen módú rendeléseket alapértelmezetten csomagautomatából adjuk fel"
 
-#: includes/Shipping/AbstractCspMethod.php:143
-msgid "Any MPL business parcel up to 20 kg, 50 × 31 × 35 cm (size L), value and cash on delivery up to 400,000 Ft, single package. Can be changed per order until the label is created."
-msgstr "Bármely MPL üzleti csomag legfeljebb 20 kg-ig és 50 × 31 × 35 cm-ig (L méret), 400 000 Ft értékig és utánvétig, egy csomagból álló küldemény. Rendelésenként módosítható, amíg nem készül címke."
+#: includes/Carriers/CarrierRegistry.php:135
+msgid "MPL home delivery: up to 40 kg and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, multiple packages allowed."
+msgstr "MPL házhoz kézbesítés: csomagonként legfeljebb 40 kg és 120 × 60 × 60 cm, érték és utánvét legfeljebb 2 000 000 Ft, több csomag is feladható."
 
-#: includes/Shipping/AbstractCspMethod.php:144
-msgid "Maximum 20 kg and 39 × 44 × 47 cm. Can be changed per order until the label is created."
-msgstr "Legfeljebb 20 kg és 39 × 44 × 47 cm. Rendelésenként módosítható, amíg nem készül címke."
+#: includes/Carriers/CarrierRegistry.php:176
+msgid "MPL PostaPont: up to 20 kg and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, no oversized parcels, multiple packages allowed."
+msgstr "MPL PostaPont: csomagonként legfeljebb 20 kg és 120 × 60 × 60 cm, érték és utánvét legfeljebb 2 000 000 Ft, terjedelmes csomag nem küldhető, több csomag is feladható."
+
+#: includes/Carriers/CarrierRegistry.php:189
+msgid "MPL parcel locker: up to 20 kg and 50 × 31 × 35 cm (locker sizes S 31 × 25 × 7, M 50 × 31 × 16, L 50 × 31 × 35 cm), value and cash on delivery up to 500,000 Ft, single package only, no oversized parcels."
+msgstr "MPL csomagautomata: legfeljebb 20 kg és 50 × 31 × 35 cm (rekeszméretek: S 31 × 25 × 7, M 50 × 31 × 16, L 50 × 31 × 35 cm), érték és utánvét legfeljebb 500 000 Ft, csak egy csomagból álló küldemény, terjedelmes nem lehet."
+
+#: includes/Carriers/CarrierRegistry.php:201
+msgid "MPL poste restante: up to 30 kg (20 kg at some post offices) and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, multiple packages allowed."
+msgstr "MPL postán maradó: csomagonként legfeljebb 30 kg (egyes postákon 20 kg) és 120 × 60 × 60 cm, érték és utánvét legfeljebb 2 000 000 Ft, több csomag is feladható."
+
+#: includes/Shipping/AbstractCspMethod.php:142
+msgid "Dropped off at a parcel locker: up to 20 kg and 50 × 31 × 35 cm (size L), single package. Can be changed per order until the label is created."
+msgstr "Csomagautomatából feladva: legfeljebb 20 kg és 50 × 31 × 35 cm (L méret), egy csomagból álló küldemény. Rendelésenként módosítható, amíg nem készül címke."
 
 #. translators: %s: unit
-#: includes/Shipping/AbstractCspMethod.php:173
+#: includes/Shipping/AbstractCspMethod.php:171
 #, php-format
 msgid "Above (%s)"
 msgstr "E felett (%s)"
 
 #. translators: %s: currency
-#: includes/Shipping/AbstractCspMethod.php:174
+#: includes/Shipping/AbstractCspMethod.php:172
 #, php-format
 msgid "Price (%s)"
 msgstr "Ár (%s)"
 
-#: includes/Shipping/AbstractCspMethod.php:188
+#: includes/Shipping/AbstractCspMethod.php:186
 msgid "Add rule"
 msgstr "Szabály hozzáadása"
 
-#: includes/Shipping/AbstractCspMethod.php:338
+#: includes/Shipping/AbstractCspMethod.php:336
 msgid "Delivery to a pickup point or parcel locker. Customers choose the point on a map at checkout."
 msgstr "Szállítás csomagpontra vagy csomagautomatába. A vásárló a pénztárban térképen választja ki a pontot."
 
-#: includes/Shipping/AbstractCspMethod.php:339
+#: includes/Shipping/AbstractCspMethod.php:337
 msgid "Large parcel home delivery (max. 39 kg per box) via Csomagpiac."
 msgstr "Nagycsomag házhozszállítás (dobozonként max. 39 kg) a Csomagpiacon keresztül."
 
-#: includes/Shipping/AbstractCspMethod.php:340
+#: includes/Shipping/AbstractCspMethod.php:338
 msgid "Home delivery via Csomagpiac."
 msgstr "Házhozszállítás a Csomagpiacon keresztül."
 
-#: includes/Shipping/AbstractCspMethod.php:344
+#: includes/Shipping/AbstractCspMethod.php:342
 msgid "This carrier is not enabled in your Csomagpiac account, so the method is hidden at checkout."
 msgstr "Ez a szállító nincs engedélyezve a Csomagpiac fiókodban, ezért a mód nem jelenik meg a pénztárban."

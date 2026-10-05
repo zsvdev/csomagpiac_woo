@@ -53,7 +53,16 @@ final class CarrierRegistry {
 	 * @return array<string, Carrier>
 	 */
 	public function point_carriers(): array {
-		return array_filter( $this->all(), static fn ( Carrier $carrier ) => $carrier->is_point() );
+		return array_filter( $this->offered(), static fn ( Carrier $carrier ) => $carrier->is_point() );
+	}
+
+	/**
+	 * A választható (nem kivezetett) szállítási módok.
+	 *
+	 * @return array<string, Carrier>
+	 */
+	public function offered(): array {
+		return array_filter( $this->all(), static fn ( Carrier $carrier ) => ! $carrier->is_retired() );
 	}
 
 	/**
@@ -84,8 +93,7 @@ final class CarrierRegistry {
 	 */
 	public static function point_type_labels(): array {
 		return array(
-			1  => __( 'DPD Pickup point', 'csomagpiac-woocommerce' ),
-			2  => __( 'Sameday easybox', 'csomagpiac-woocommerce' ),
+			1  => __( 'DPD parcel shop', 'csomagpiac-woocommerce' ),
 			3  => __( 'Post office', 'csomagpiac-woocommerce' ),
 			4  => __( 'PostaPont', 'csomagpiac-woocommerce' ),
 			5  => __( 'MPL parcel locker', 'csomagpiac-woocommerce' ),
@@ -102,13 +110,6 @@ final class CarrierRegistry {
 	 */
 	private function definitions(): array {
 		return array(
-			new Carrier(
-				method_id: 'csp_shipping',
-				handler: 'csomagpiac',
-				kind: Carrier::KIND_HOME,
-				label: __( 'Csomagpiac home delivery', 'csomagpiac-woocommerce' ),
-				default_title: __( 'Home delivery', 'csomagpiac-woocommerce' ),
-			),
 			new Carrier(
 				method_id: 'csp_dpd_gar_shipping',
 				handler: 'dpd',
@@ -131,18 +132,7 @@ final class CarrierRegistry {
 				automata: 'mpl',
 				legacy_suffix: '_mpl_gar',
 				requires_service: 'garantalt_futar',
-			),
-			new Carrier(
-				method_id: 'csp_sameday_gar_shipping',
-				handler: 'sameday',
-				kind: Carrier::KIND_HOME,
-				label: __( 'Sameday home delivery', 'csomagpiac-woocommerce' ),
-				default_title: __( 'Sameday home delivery', 'csomagpiac-woocommerce' ),
-				service: 'garantalt_futar',
-				service_value: 'sameday',
-				automata: 'sameday',
-				legacy_suffix: '_sameday_gar',
-				requires_service: 'garantalt_futar',
+				parcel_rules: __( 'MPL home delivery: up to 40 kg and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, multiple packages allowed.', 'csomagpiac-woocommerce' ),
 			),
 			new Carrier(
 				method_id: 'csp_pannonxp_shipping',
@@ -155,8 +145,8 @@ final class CarrierRegistry {
 				method_id: 'csp_dpd_pdpoint_shipping',
 				handler: 'dpd',
 				kind: Carrier::KIND_POINT,
-				label: __( 'DPD Pickup point', 'csomagpiac-woocommerce' ),
-				default_title: __( 'DPD Pickup point', 'csomagpiac-woocommerce' ),
+				label: __( 'DPD parcel shop', 'csomagpiac-woocommerce' ),
+				default_title: __( 'DPD parcel shop', 'csomagpiac-woocommerce' ),
 				service: 'csomagpontra_szallitas',
 				point_types: array( 1 ),
 				single_package: true,
@@ -183,6 +173,7 @@ final class CarrierRegistry {
 				point_types: array( 4, 6, 7 ),
 				automata: 'mpl',
 				legacy_suffix: '_pdpoints_mpl',
+				parcel_rules: __( 'MPL PostaPont: up to 20 kg and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, no oversized parcels, multiple packages allowed.', 'csomagpiac-woocommerce' ),
 			),
 			new Carrier(
 				method_id: 'csp_mpl_pdpoint_automata_shipping',
@@ -195,6 +186,7 @@ final class CarrierRegistry {
 				automata: 'mpl',
 				single_package: true,
 				legacy_suffix: '_automata_pdpoints_mpl',
+				parcel_rules: __( 'MPL parcel locker: up to 20 kg and 50 × 31 × 35 cm (locker sizes S 31 × 25 × 7, M 50 × 31 × 16, L 50 × 31 × 35 cm), value and cash on delivery up to 500,000 Ft, single package only, no oversized parcels.', 'csomagpiac-woocommerce' ),
 			),
 			new Carrier(
 				method_id: 'csp_mpl_pdpoint_posta_shipping',
@@ -206,6 +198,31 @@ final class CarrierRegistry {
 				point_types: array( 3 ),
 				automata: 'mpl',
 				legacy_suffix: '_posta_pdpoints_mpl',
+				parcel_rules: __( 'MPL poste restante: up to 30 kg (20 kg at some post offices) and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, multiple packages allowed.', 'csomagpiac-woocommerce' ),
+			),
+
+			// Kivezetett módok (2.1.0): nem választhatók, de a velük leadott régi rendelések
+			// küldeményei (címke, követés, státusz, törlés) továbbra is kezelhetők.
+			new Carrier(
+				method_id: 'csp_shipping',
+				handler: 'csomagpiac',
+				kind: Carrier::KIND_HOME,
+				label: __( 'Csomagpiac home delivery', 'csomagpiac-woocommerce' ),
+				default_title: __( 'Home delivery', 'csomagpiac-woocommerce' ),
+				retired: true,
+			),
+			new Carrier(
+				method_id: 'csp_sameday_gar_shipping',
+				handler: 'sameday',
+				kind: Carrier::KIND_HOME,
+				label: __( 'Sameday home delivery', 'csomagpiac-woocommerce' ),
+				default_title: __( 'Sameday home delivery', 'csomagpiac-woocommerce' ),
+				service: 'garantalt_futar',
+				service_value: 'sameday',
+				automata: 'sameday',
+				legacy_suffix: '_sameday_gar',
+				requires_service: 'garantalt_futar',
+				retired: true,
 			),
 			new Carrier(
 				method_id: 'csp_sameday_pdpoint_shipping',
@@ -217,6 +234,7 @@ final class CarrierRegistry {
 				point_types: array( 2 ),
 				automata: 'sameday',
 				legacy_suffix: '_pdpoints_sameday',
+				retired: true,
 			),
 		);
 	}

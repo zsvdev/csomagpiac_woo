@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Csomagpiac for WooCommerce 2.0.1\n"
+"Project-Id-Version: Csomagpiac for WooCommerce 2.1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 16:06+0200\n"
+"POT-Creation-Date: 2026-10-05 17:00+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -860,7 +860,7 @@ msgid "— Do not change —"
 msgstr ""
 
 #: includes/Admin/ShippingZoneAssets.php:36
-#: includes/Shipping/AbstractCspMethod.php:183
+#: includes/Shipping/AbstractCspMethod.php:181
 msgid "Remove rule"
 msgstr ""
 
@@ -892,93 +892,92 @@ msgstr ""
 msgid "The Csomagpiac API token is invalid or has been revoked."
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:87
-#: includes/Carriers/CarrierRegistry.php:158
-#: includes/Carriers/CarrierRegistry.php:159
-msgid "DPD Pickup point"
+#: includes/Carriers/CarrierRegistry.php:96
+#: includes/Carriers/CarrierRegistry.php:147
+#: includes/Carriers/CarrierRegistry.php:148 includes/Install/Migrator.php:232
+msgid "DPD parcel shop"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:88
-#: includes/Carriers/CarrierRegistry.php:214
-#: includes/Carriers/CarrierRegistry.php:215
-msgid "Sameday easybox"
-msgstr ""
-
-#: includes/Carriers/CarrierRegistry.php:89
+#: includes/Carriers/CarrierRegistry.php:97
 msgid "Post office"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:90
-#: includes/Carriers/CarrierRegistry.php:92
-#: includes/Carriers/CarrierRegistry.php:93
+#: includes/Carriers/CarrierRegistry.php:98
+#: includes/Carriers/CarrierRegistry.php:100
+#: includes/Carriers/CarrierRegistry.php:101
 msgid "PostaPont"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:91
-#: includes/Carriers/CarrierRegistry.php:191
-#: includes/Carriers/CarrierRegistry.php:192
+#: includes/Carriers/CarrierRegistry.php:99
+#: includes/Carriers/CarrierRegistry.php:180
+#: includes/Carriers/CarrierRegistry.php:181
 msgid "MPL parcel locker"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:94
-#: includes/Carriers/CarrierRegistry.php:170
+#: includes/Carriers/CarrierRegistry.php:102
+#: includes/Carriers/CarrierRegistry.php:159
 msgid "Foxpost parcel locker"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:95
+#: includes/Carriers/CarrierRegistry.php:103
 msgid "Packeta Z-BOX"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:96
+#: includes/Carriers/CarrierRegistry.php:104
 msgid "Packeta Z-Point"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:109
-msgid "Csomagpiac home delivery"
-msgstr ""
-
-#: includes/Carriers/CarrierRegistry.php:110
-msgid "Home delivery"
-msgstr ""
-
-#: includes/Carriers/CarrierRegistry.php:116
 #: includes/Carriers/CarrierRegistry.php:117
+#: includes/Carriers/CarrierRegistry.php:118
 msgid "DPD home delivery"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:127
 #: includes/Carriers/CarrierRegistry.php:128
+#: includes/Carriers/CarrierRegistry.php:129
 msgid "MPL home delivery"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:139
 #: includes/Carriers/CarrierRegistry.php:140
-msgid "Sameday home delivery"
-msgstr ""
-
-#: includes/Carriers/CarrierRegistry.php:151
 msgid "Pannon XP large parcel delivery"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:152
+#: includes/Carriers/CarrierRegistry.php:141
 msgid "Pannon XP home delivery"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:169
+#: includes/Carriers/CarrierRegistry.php:158
 msgid "Foxpost parcel locker / pickup point"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:180
-#: includes/Carriers/CarrierRegistry.php:181
+#: includes/Carriers/CarrierRegistry.php:169
+#: includes/Carriers/CarrierRegistry.php:170
 msgid "MPL PostaPont"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:203
+#: includes/Carriers/CarrierRegistry.php:192
 msgid "MPL post office (poste restante)"
 msgstr ""
 
-#: includes/Carriers/CarrierRegistry.php:204
+#: includes/Carriers/CarrierRegistry.php:193
 msgid "Pick up at the post office"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:206
+msgid "Csomagpiac home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:207
+msgid "Home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:214
+#: includes/Carriers/CarrierRegistry.php:215
+msgid "Sameday home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:227
+#: includes/Carriers/CarrierRegistry.php:228
+msgid "Sameday easybox"
 msgstr ""
 
 #: includes/Checkout/BlocksCheckout.php:57
@@ -1492,50 +1491,57 @@ msgstr ""
 msgid "Ship orders with this method from a parcel locker by default"
 msgstr ""
 
-#: includes/Shipping/AbstractCspMethod.php:143
-msgid ""
-"Any MPL business parcel up to 20 kg, 50 × 31 × 35 cm (size L), value and "
-"cash on delivery up to 400,000 Ft, single package. Can be changed per order "
-"until the label is created."
+#: includes/Carriers/CarrierRegistry.php:135
+msgid "MPL home delivery: up to 40 kg and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, multiple packages allowed."
 msgstr ""
 
-#: includes/Shipping/AbstractCspMethod.php:144
-msgid ""
-"Maximum 20 kg and 39 × 44 × 47 cm. Can be changed per order until the label "
-"is created."
+#: includes/Carriers/CarrierRegistry.php:176
+msgid "MPL PostaPont: up to 20 kg and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, no oversized parcels, multiple packages allowed."
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:189
+msgid "MPL parcel locker: up to 20 kg and 50 × 31 × 35 cm (locker sizes S 31 × 25 × 7, M 50 × 31 × 16, L 50 × 31 × 35 cm), value and cash on delivery up to 500,000 Ft, single package only, no oversized parcels."
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:201
+msgid "MPL poste restante: up to 30 kg (20 kg at some post offices) and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, multiple packages allowed."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:142
+msgid "Dropped off at a parcel locker: up to 20 kg and 50 × 31 × 35 cm (size L), single package. Can be changed per order until the label is created."
 msgstr ""
 
 #. translators: %s: unit
-#: includes/Shipping/AbstractCspMethod.php:173
+#: includes/Shipping/AbstractCspMethod.php:171
 #, php-format
 msgid "Above (%s)"
 msgstr ""
 
 #. translators: %s: currency
-#: includes/Shipping/AbstractCspMethod.php:174
+#: includes/Shipping/AbstractCspMethod.php:172
 #, php-format
 msgid "Price (%s)"
 msgstr ""
 
-#: includes/Shipping/AbstractCspMethod.php:188
+#: includes/Shipping/AbstractCspMethod.php:186
 msgid "Add rule"
 msgstr ""
 
-#: includes/Shipping/AbstractCspMethod.php:338
+#: includes/Shipping/AbstractCspMethod.php:336
 msgid ""
 "Delivery to a pickup point or parcel locker. Customers choose the point on a "
 "map at checkout."
 msgstr ""
 
-#: includes/Shipping/AbstractCspMethod.php:339
+#: includes/Shipping/AbstractCspMethod.php:337
 msgid "Large parcel home delivery (max. 39 kg per box) via Csomagpiac."
 msgstr ""
 
-#: includes/Shipping/AbstractCspMethod.php:340
+#: includes/Shipping/AbstractCspMethod.php:338
 msgid "Home delivery via Csomagpiac."
 msgstr ""
 
-#: includes/Shipping/AbstractCspMethod.php:344
+#: includes/Shipping/AbstractCspMethod.php:342
 msgid ""
 "This carrier is not enabled in your Csomagpiac account, so the method is "
 "hidden at checkout."

@@ -75,6 +75,10 @@ final class Migrator {
 			$this->schedule_label_migration();
 		}
 
+		if ( '' !== $installed && version_compare( $installed, '2.1.0', '<' ) ) {
+			$this->rename_dpd_point_titles();
+		}
+
 		update_option( self::VERSION_OPTION, Plugin::VERSION );
 		delete_transient( 'csp_migrating' );
 
@@ -208,6 +212,27 @@ final class Migrator {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * 2.1.0: a DPD csomagpontos mód új neve („DPD csomagpont”) a 2.0 alapértelmezett nevét viselő zónákban.
+	 * A kézzel megadott neveket nem írjuk felül.
+	 */
+	public function rename_dpd_point_titles(): void {
+		global $wpdb;
+
+		$old_titles = array( 'DPD Pickup pont', 'DPD Pickup point', '' );
+		$instances  = (array) $wpdb->get_col( $wpdb->prepare( "SELECT instance_id FROM {$wpdb->prefix}woocommerce_shipping_zone_methods WHERE method_id = %s", 'csp_dpd_pdpoint_shipping' ) );
+
+		foreach ( $instances as $instance_id ) {
+			$option   = sprintf( 'woocommerce_csp_dpd_pdpoint_shipping_%d_settings', (int) $instance_id );
+			$settings = get_option( $option );
+
+			if ( is_array( $settings ) && in_array( (string) ( $settings['title'] ?? '' ), $old_titles, true ) ) {
+				$settings['title'] = __( 'DPD parcel shop', 'csomagpiac-woocommerce' );
+				update_option( $option, $settings );
+			}
+		}
 	}
 
 	private function cleanup_legacy(): void {

@@ -6,15 +6,15 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 11.1
-Stable tag: 2.0.1
+Stable tag: 2.1.1
 License: GPLv2 or later
 
-Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost (Packeta), Sameday és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
+Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost (Packeta) és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
 
 == Description ==
 
-* Házhozszállítás (DPD, MPL, Sameday, Csomagpiac) és Pannon XP nagycsomag (dobozonként max. 39 kg).
-* Csomagpontra szállítás (DPD Pickup, Foxpost/Packeta, MPL PostaPont, csomagautomata, posta, Sameday easybox) térképes, kereshető választóval a klasszikus és a blokkos pénztárban, mobilon is.
+* Házhozszállítás (DPD, MPL) és Pannon XP nagycsomag (dobozonként max. 39 kg).
+* Csomagpontra szállítás (DPD csomagpont, Foxpost/Packeta, MPL PostaPont, MPL csomagautomata, postán maradó) térképes, kereshető választóval a klasszikus és a blokkos pénztárban, mobilon is.
 * Zónánkénti árak: alapár, súly és kosárérték szerinti sávok, ingyenes szállítás értékhatár vagy kupon alapján, maximális kosársúly, utánvét díj.
 * Rendelésenként: címke készítése vagy csak adatküldés, több csomag, Pannon XP dobozok szerkesztése, felvételi cím, utánvét felülírása, automatából feladás.
 * Tömeges címkekészítés, adatküldés és nyomtatás (4 címke egy A4-es lapon) folyamatjelzővel.
@@ -44,6 +44,13 @@ A címkék a `wp-content/uploads/csomagpiac-labels` mappába kerülnek véletlen
 `location ~* /wp-content/uploads/(csomagpiac-labels|csp-labels)/ { deny all; }`
 
 == Changelog ==
+
+= 2.1.1 =
+* Javítva: az MPL szállítási módok „Feladás csomagautomatából” beállításánál minden módnál a csomagautomata korlátai (és elavult, 400 000 Ft-os érték- és utánvéthatár) látszottak. Most minden mód a saját szabályait mutatja: házhoz 40 kg, postán maradó 30 kg (egyes postákon 20 kg), PostaPont 20 kg, csomagautomata 20 kg és 50 × 31 × 35 cm; érték és utánvét legfeljebb 2 000 000 Ft, csomagautomatára 500 000 Ft. Automatából feladva legfeljebb 20 kg és 50 × 31 × 35 cm, egy csomag.
+
+= 2.1.0 =
+* Kivezetve: a „Csomagpiac házhozszállítás”, a „Sameday házhozszállítás” és a „Sameday easybox” szállítási mód (a Sameday szállító már nem érhető el). A zónákban és a pénztárban nem jelennek meg; a velük korábban leadott rendelések küldeményei továbbra is kezelhetők (címke, követés, státusz, törlés).
+* Átnevezve: „DPD Pickup pont” → „DPD csomagpont”. A frissítés a zónákban az alapértelmezett nevet automatikusan átírja, az egyedi neveket megtartja.
 
 = 2.0.1 =
 * Javítva: a Pannon XP dobozok súlymezője a rendelés oldalsávjában túl keskeny volt, a többjegyű vagy tizedes súly (pl. 12.5) csonkolva látszott.

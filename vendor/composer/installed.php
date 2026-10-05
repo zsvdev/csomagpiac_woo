@@ -3,7 +3,7 @@
         'name' => 'zsvdev/csomagpiac-woocommerce',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '4a68238a7a457d8fc78e946eed8e6e64261305b9',
+        'reference' => '64de5679302204abb9d0df71c4e34789ae8a3f0d',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'zsvdev/csomagpiac-woocommerce' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '4a68238a7a457d8fc78e946eed8e6e64261305b9',
+            'reference' => '64de5679302204abb9d0df71c4e34789ae8a3f0d',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

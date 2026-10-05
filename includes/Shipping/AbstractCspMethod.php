@@ -139,9 +139,7 @@ abstract class AbstractCspMethod extends \WC_Shipping_Method {
 				'label'       => __( 'Ship orders with this method from a parcel locker by default', 'csomagpiac-woocommerce' ),
 				'type'        => 'checkbox',
 				'default'     => 'no',
-				'description' => 'mpl' === $this->carrier->automata
-					? __( 'Any MPL business parcel up to 20 kg, 50 × 31 × 35 cm (size L), value and cash on delivery up to 400,000 Ft, single package. Can be changed per order until the label is created.', 'csomagpiac-woocommerce' )
-					: __( 'Maximum 20 kg and 39 × 44 × 47 cm. Can be changed per order until the label is created.', 'csomagpiac-woocommerce' ),
+				'description' => trim( $this->carrier->parcel_rules . ' ' . __( 'Dropped off at a parcel locker: up to 20 kg and 50 × 31 × 35 cm (size L), single package. Can be changed per order until the label is created.', 'csomagpiac-woocommerce' ) ),
 			);
 		}
 
