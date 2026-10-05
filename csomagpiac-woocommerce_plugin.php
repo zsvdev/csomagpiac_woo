@@ -3,7 +3,7 @@
  * Plugin Name:          Csomagpiac for WooCommerce
  * Plugin URI:           https://csomagpiac.hu
  * Description:          Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost, Sameday és Pannon XP, térképes csomagpontválasztóval, címkenyomtatással és követéssel.
- * Version:              2.0.0
+ * Version:              2.0.1
  * Author:               ZSVDEV
  * Text Domain:          csomagpiac-woocommerce
  * Domain Path:          /languages
@@ -11,7 +11,7 @@
  * Requires PHP:         8.1
  * Requires Plugins:     woocommerce
  * WC requires at least: 8.5
- * WC tested up to:      10.4
+ * WC tested up to:      11.1
  * License:              GPL-2.0-or-later
  *
  * @package Csomagpiac\WooCommerce
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CSP_WOO_VERSION', '2.0.0' );
+define( 'CSP_WOO_VERSION', '2.0.1' );
 define( 'CSP_WOO_PLUGIN_FILE', __FILE__ );
 
 // Ez a fájl régi PHP-n is értelmezhető marad, így túl régi környezetben értesítést adunk fatális hiba helyett.

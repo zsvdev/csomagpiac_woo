@@ -5,8 +5,8 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 8.5
-WC tested up to: 10.4
-Stable tag: 2.0.0
+WC tested up to: 11.1
+Stable tag: 2.0.1
 License: GPLv2 or later
 
 Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost (Packeta), Sameday és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
@@ -44,6 +44,9 @@ A címkék a `wp-content/uploads/csomagpiac-labels` mappába kerülnek véletlen
 `location ~* /wp-content/uploads/(csomagpiac-labels|csp-labels)/ { deny all; }`
 
 == Changelog ==
+
+= 2.0.1 =
+* Javítva: a Pannon XP dobozok súlymezője a rendelés oldalsávjában túl keskeny volt, a többjegyű vagy tizedes súly (pl. 12.5) csonkolva látszott.
 
 = 2.0.0 =
 * Teljesen újraírt, moduláris kód (PHP 8.1+), egyetlen helyen leírt szállítói adatokkal.

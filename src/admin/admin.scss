@@ -218,6 +218,12 @@ $info: #2271b1;
 	width: 100%;
 	margin-bottom: 6px;
 	border-collapse: collapse;
+	// Fix oszlopok: a keskeny oldalsávban is kiférjen a tizedes súly (pl. 12.5).
+	table-layout: fixed;
+
+	th:first-child {
+		width: 28%;
+	}
 
 	th {
 		padding: 0 2px 4px;
