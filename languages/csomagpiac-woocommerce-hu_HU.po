@@ -1,0 +1,1457 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Csomagpiac for WooCommerce 2.0.0\n"
+"Language: hu_HU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: csomagpiac-woocommerce\n"
+
+#. translators: %s: current PHP version
+#: csomagpiac-woocommerce_plugin.php:34
+#, php-format
+msgid "Csomagpiac for WooCommerce requires PHP 8.1 or newer. Your server runs PHP %s."
+msgstr "A Csomagpiac for WooCommerce bővítményhez PHP 8.1 vagy újabb szükséges. A szerveren PHP %s fut."
+
+#. translators: %s: list of carriers
+#: includes/Admin/AdminAjax.php:45
+#, php-format
+msgid "Connected. Enabled carriers: %s"
+msgstr "Kapcsolódva. Engedélyezett szállítók: %s"
+
+#. translators: %s: number of pickup points
+#: includes/Admin/AdminAjax.php:69
+#, php-format
+msgid "%s pickup points synced."
+msgstr "%s csomagpont szinkronizálva."
+
+#: includes/Admin/AdminAjax.php:85
+msgid "Order not found."
+msgstr "A rendelés nem található."
+
+#: includes/Admin/AdminAjax.php:115 includes/Orders/ShipmentService.php:104
+msgid "Unexpected error. Details are in the Csomagpiac log."
+msgstr "Váratlan hiba történt. A részletek a Csomagpiac naplóban találhatók."
+
+#: includes/Admin/AdminAjax.php:154
+msgid "Saved."
+msgstr "Mentve."
+
+#: includes/Admin/AdminAjax.php:190
+msgid "Unknown action."
+msgstr "Ismeretlen művelet."
+
+#: includes/Admin/AdminAjax.php:198 includes/Checkout/ClassicCheckout.php:99
+msgid "Your session has expired. Please reload the page."
+msgstr "A munkamenet lejárt. Kérjük, töltsd újra az oldalt."
+
+#: includes/Admin/AdminAjax.php:202 includes/Admin/LogPage.php:125
+msgid "You are not allowed to do this."
+msgstr "Ehhez nincs jogosultságod."
+
+#: includes/Admin/LogPage.php:48 includes/Admin/SettingsTab.php:40
+#: includes/Admin/SettingsTab.php:50
+msgid "Log"
+msgstr "Napló"
+
+#: includes/Admin/LogPage.php:52
+msgid "Logging is turned off in WooCommerce (WooCommerce → Status → Logs → Settings), so no entries are recorded."
+msgstr "A naplózás ki van kapcsolva a WooCommerce-ben (WooCommerce → Állapot → Naplók → Beállítások), ezért nem készülnek bejegyzések."
+
+#. translators: %d: number of errors
+#: includes/Admin/LogPage.php:57
+#, php-format
+msgid "%d error or warning in the last 7 days"
+msgid_plural "%d errors or warnings in the last 7 days"
+msgstr[0] "%d hiba vagy figyelmeztetés az elmúlt 7 napban"
+msgstr[1] "%d hiba vagy figyelmeztetés az elmúlt 7 napban"
+
+#: includes/Admin/LogPage.php:60
+msgid "No errors in the last 7 days"
+msgstr "Nem volt hiba az elmúlt 7 napban"
+
+#. translators: %d: number of days
+#: includes/Admin/LogPage.php:68
+#, php-format
+msgid "Entries are kept for %d days (WooCommerce log retention). Send the downloaded file to Csomagpiac support when reporting a problem; the API token is never included."
+msgstr "A bejegyzéseket %d napig őrizzük meg (a WooCommerce napló megőrzési ideje szerint). Hibabejelentéskor küldd el a letöltött fájlt a Csomagpiac ügyfélszolgálatának; az API token sosem kerül bele."
+
+#: includes/Admin/LogPage.php:75
+msgid "Download log"
+msgstr "Napló letöltése"
+
+#: includes/Admin/LogPage.php:76
+msgid "Delete all Csomagpiac log entries?"
+msgstr "Törlöd az összes Csomagpiac naplóbejegyzést?"
+
+#: includes/Admin/LogPage.php:76
+msgid "Clear log"
+msgstr "Napló törlése"
+
+#: includes/Admin/LogPage.php:78
+msgid "Open in WooCommerce logs"
+msgstr "Megnyitás a WooCommerce naplóban"
+
+#: includes/Admin/LogPage.php:83
+msgid "Latest entries"
+msgstr "Legutóbbi bejegyzések"
+
+#: includes/Admin/LogPage.php:87
+msgid "The log is empty."
+msgstr "A napló üres."
+
+#: includes/Admin/OrderMetabox.php:66
+msgid "Delete this shipment from Csomagpiac? The label becomes invalid."
+msgstr "Törlöd ezt a küldeményt a Csomagpiacból? A címke érvénytelenné válik."
+
+#: includes/Admin/OrderMetabox.php:67 includes/Admin/SettingsPage.php:61
+msgid "Working…"
+msgstr "Folyamatban…"
+
+#: includes/Admin/OrderMetabox.php:68 includes/Admin/SettingsPage.php:62
+msgid "Something went wrong. Please try again."
+msgstr "Hiba történt. Kérjük, próbáld újra."
+
+#: includes/Admin/OrderMetabox.php:69 includes/Admin/OrdersList.php:61
+#: includes/Admin/OrdersList.php:66
+msgid "Csomagpiac"
+msgstr "Csomagpiac"
+
+#: includes/Admin/OrderMetabox.php:70
+msgid "Creating labels"
+msgstr "Címkék készítése"
+
+#: includes/Admin/OrderMetabox.php:71
+msgid "Sending shipment data"
+msgstr "Küldeményadatok küldése"
+
+#: includes/Admin/OrderMetabox.php:72
+msgid "Refreshing shipment statuses"
+msgstr "Küldeménystátuszok frissítése"
+
+#: includes/Admin/OrderMetabox.php:73
+msgid "Done"
+msgstr "Kész"
+
+#: includes/Admin/OrderMetabox.php:74
+msgid "Stop"
+msgstr "Leállítás"
+
+#: includes/Admin/OrderMetabox.php:75 includes/Checkout/PickerAssets.php:54
+msgid "Close"
+msgstr "Bezárás"
+
+#: includes/Admin/OrderMetabox.php:76
+msgid "Print labels"
+msgstr "Címkék nyomtatása"
+
+#: includes/Admin/OrderMetabox.php:77
+msgid "OK"
+msgstr "Sikeres"
+
+#: includes/Admin/OrderMetabox.php:78
+msgid "Failed"
+msgstr "Sikertelen"
+
+#. translators: 1: processed count, 2: total
+#: includes/Admin/OrderMetabox.php:80
+#, php-format
+msgid "%1$d / %2$d processed"
+msgstr "%1$d / %2$d feldolgozva"
+
+#. translators: 1: successful count, 2: failed count
+#: includes/Admin/OrderMetabox.php:82
+#, php-format
+msgid "%1$d successful, %2$d failed."
+msgstr "%1$d sikeres, %2$d sikertelen."
+
+#: includes/Admin/OrderMetabox.php:83
+msgid "Order"
+msgstr "Rendelés"
+
+#: includes/Admin/OrderMetabox.php:84
+msgid "No events yet."
+msgstr "Még nincs esemény."
+
+#: includes/Admin/OrderMetabox.php:85
+msgid "A shipment can contain at most 99 boxes."
+msgstr "Egy küldemény legfeljebb 99 dobozból állhat."
+
+#: includes/Admin/OrderMetabox.php:95
+msgid "Csomagpiac shipping"
+msgstr "Csomagpiac szállítás"
+
+#: includes/Admin/OrderMetabox.php:124
+msgid "This order does not use a Csomagpiac shipping method."
+msgstr "Ez a rendelés nem Csomagpiac szállítási móddal készült."
+
+#: includes/Admin/OrderMetabox.php:156 includes/Admin/OrdersList.php:115
+msgid "Sent"
+msgstr "Elküldve"
+
+#: includes/Admin/OrderMetabox.php:158
+msgid "Not sent yet"
+msgstr "Még nincs feladva"
+
+#: includes/Admin/OrderMetabox.php:172 includes/Checkout/ClassicCheckout.php:74
+#: includes/Checkout/OrderDisplay.php:48 includes/Checkout/OrderDisplay.php:72
+#: includes/Checkout/OrderDisplay.php:89 includes/Checkout/PickerAssets.php:46
+msgid "Pickup point"
+msgstr "Átvételi pont"
+
+#: includes/Admin/OrderMetabox.php:179
+msgid "No pickup point selected."
+msgstr "Nincs kiválasztott átvételi pont."
+
+#: includes/Admin/OrderMetabox.php:182 includes/Checkout/PickerAssets.php:48
+msgid "Change"
+msgstr "Módosítás"
+
+#: includes/Admin/OrderMetabox.php:182
+msgid "Choose on map"
+msgstr "Kiválasztás térképen"
+
+#: includes/Admin/OrderMetabox.php:198
+msgid "Pickup address"
+msgstr "Felvételi cím"
+
+#: includes/Admin/OrderMetabox.php:208
+msgid "Cash on delivery (Ft)"
+msgstr "Utánvét (Ft)"
+
+#: includes/Admin/OrderMetabox.php:209 includes/Admin/SettingsTab.php:194
+msgid "None"
+msgstr "Nincs"
+
+#: includes/Admin/OrderMetabox.php:210
+msgid "Leave empty to use the order total for cash on delivery payments."
+msgstr "Üresen hagyva utánvétes fizetésnél a rendelés végösszege."
+
+#: includes/Admin/OrderMetabox.php:217
+#: includes/Shipping/AbstractCspMethod.php:138
+msgid "Drop off at a parcel locker"
+msgstr "Feladás csomagautomatából"
+
+#: includes/Admin/OrderMetabox.php:219
+msgid "Single package only."
+msgstr "Csak egy csomag adható fel."
+
+#: includes/Admin/OrderMetabox.php:233 includes/Admin/OrderMetabox.php:348
+#: includes/Admin/OrdersList.php:128
+msgid "Create label"
+msgstr "Címke készítése"
+
+#: includes/Admin/OrderMetabox.php:234 includes/Admin/OrdersList.php:156
+msgid "Send data only"
+msgstr "Csak adatküldés"
+
+#: includes/Admin/OrderMetabox.php:236
+msgid "Changes in this box are saved automatically when you create the label or send the data."
+msgstr "A dobozban végzett módosítások a címkekészítéskor vagy adatküldéskor automatikusan mentődnek."
+
+#: includes/Admin/OrderMetabox.php:247
+msgid "Packages (kg)"
+msgstr "Csomagok (kg)"
+
+#. translators: %d: package number
+#: includes/Admin/OrderMetabox.php:251
+#, php-format
+msgid "Package #%d weight"
+msgstr "%d. csomag súlya"
+
+#: includes/Admin/OrderMetabox.php:253
+msgid "Remove package"
+msgstr "Csomag törlése"
+
+#: includes/Admin/OrderMetabox.php:259
+msgid "+ Add package"
+msgstr "+ Csomag hozzáadása"
+
+#: includes/Admin/OrderMetabox.php:261
+msgid "This shipping method allows a single package."
+msgstr "Ennél a szállítási módnál csak egy csomag adható fel."
+
+#: includes/Admin/OrderMetabox.php:273
+msgid "Boxes"
+msgstr "Dobozok"
+
+#: includes/Admin/OrderMetabox.php:277
+msgid "kg"
+msgstr "kg"
+
+#: includes/Admin/OrderMetabox.php:278
+msgid "L"
+msgstr "H"
+
+#: includes/Admin/OrderMetabox.php:279
+msgid "W"
+msgstr "Sz"
+
+#: includes/Admin/OrderMetabox.php:280
+msgid "H"
+msgstr "M"
+
+#: includes/Admin/OrderMetabox.php:287
+msgid "Weight (kg)"
+msgstr "Súly (kg)"
+
+#: includes/Admin/OrderMetabox.php:288
+msgid "Length (cm)"
+msgstr "Hosszúság (cm)"
+
+#: includes/Admin/OrderMetabox.php:289
+msgid "Width (cm)"
+msgstr "Szélesség (cm)"
+
+#: includes/Admin/OrderMetabox.php:290
+msgid "Height (cm)"
+msgstr "Magasság (cm)"
+
+#: includes/Admin/OrderMetabox.php:291
+msgid "Remove box"
+msgstr "Doboz törlése"
+
+#: includes/Admin/OrderMetabox.php:296
+msgid "+ Add box"
+msgstr "+ Doboz hozzáadása"
+
+#. translators: %s: max weight
+#: includes/Admin/OrderMetabox.php:302
+#, php-format
+msgid "Dimensions in cm. Max. %s kg per box."
+msgstr "Méretek cm-ben. Dobozonként legfeljebb %s kg."
+
+#: includes/Admin/OrderMetabox.php:317
+msgid "Tracking number"
+msgstr "Követési szám"
+
+#. translators: %s: Csomagpiac identifier
+#: includes/Admin/OrderMetabox.php:320
+#, php-format
+msgid "Csomagpiac ID: %s"
+msgstr "Csomagpiac azonosító: %s"
+
+#. translators: %s: date
+#: includes/Admin/OrderMetabox.php:323
+#, php-format
+msgid "Status updated: %s"
+msgstr "Státusz frissítve: %s"
+
+#: includes/Admin/OrderMetabox.php:344 includes/Admin/OrdersList.php:122
+msgid "Print label"
+msgstr "Címke nyomtatása"
+
+#: includes/Admin/OrderMetabox.php:346
+msgid "Hand over & create label"
+msgstr "Átadás a szállítónak és címke"
+
+#: includes/Admin/OrderMetabox.php:350 includes/Admin/OrdersList.php:135
+msgid "Refresh status"
+msgstr "Státusz frissítése"
+
+#: includes/Admin/OrderMetabox.php:354
+msgid "Show history"
+msgstr "Előzmények"
+
+#: includes/Admin/OrderMetabox.php:357
+msgid "Delete shipment"
+msgstr "Küldemény törlése"
+
+#: includes/Admin/OrdersList.php:146
+msgid "No pickup point"
+msgstr "Nincs átvételi pont"
+
+#: includes/Admin/OrdersList.php:152
+msgid "Label"
+msgstr "Címke"
+
+#: includes/Admin/OrdersList.php:157
+msgid "Data"
+msgstr "Adat"
+
+#: includes/Admin/OrdersList.php:173
+msgid "Csomagpiac: create labels"
+msgstr "Csomagpiac: címkék készítése"
+
+#: includes/Admin/OrdersList.php:174
+msgid "Csomagpiac: print labels"
+msgstr "Csomagpiac: címkék nyomtatása"
+
+#: includes/Admin/OrdersList.php:175
+msgid "Csomagpiac: send data only"
+msgstr "Csomagpiac: csak adatküldés"
+
+#: includes/Admin/OrdersList.php:176
+msgid "Csomagpiac: refresh statuses"
+msgstr "Csomagpiac: státuszok frissítése"
+
+#. translators: 1: successful count, 2: failed count
+#: includes/Admin/OrdersList.php:226
+#, php-format
+msgid "Csomagpiac: %1$d successful, %2$d failed."
+msgstr "Csomagpiac: %1$d sikeres, %2$d sikertelen."
+
+#: includes/Admin/SettingsPage.php:108
+msgid "The Csomagpiac log has been cleared."
+msgstr "A Csomagpiac napló törölve."
+
+#: includes/Admin/SettingsPage.php:123
+msgid "Csomagpiac for WooCommerce:"
+msgstr "Csomagpiac for WooCommerce:"
+
+#: includes/Admin/SettingsPage.php:124
+msgid "add your API token to start shipping."
+msgstr "add meg az API tokent a szállítás indításához."
+
+#: includes/Admin/SettingsPage.php:126
+msgid "Set up"
+msgstr "Beállítás"
+
+#: includes/Admin/SettingsTab.php:36
+msgid "General"
+msgstr "Általános"
+
+#: includes/Admin/SettingsTab.php:37
+msgid "Pickup points & map"
+msgstr "Csomagpontok és térkép"
+
+#: includes/Admin/SettingsTab.php:38
+msgid "Pannon XP"
+msgstr "Pannon XP"
+
+#: includes/Admin/SettingsTab.php:39
+msgid "Tracking & statuses"
+msgstr "Követés és státuszok"
+
+#: includes/Admin/SettingsTab.php:52
+msgid "Errors and important events of the plugin (API errors, label creation, synchronisation, failed checkouts) are logged here."
+msgstr "A bővítmény hibái és fontos eseményei (API hibák, címkekészítés, szinkronizálás, sikertelen rendelésleadás) ide kerülnek."
+
+#: includes/Admin/SettingsTab.php:60
+msgid "Detailed logging"
+msgstr "Részletes naplózás"
+
+#: includes/Admin/SettingsTab.php:61
+msgid "Also log every API request and response (for troubleshooting; the API token is never logged, but shipment data including the recipient's contact details is). Turn it off when no longer needed."
+msgstr "Minden API kérés és válasz naplózása (hibakereséshez; az API token sosem kerül a naplóba, a küldemény adatai viszont – a címzett elérhetőségeivel együtt – igen). Ha már nincs rá szükség, kapcsold ki."
+
+#: includes/Admin/SettingsTab.php:82
+msgid "Connection"
+msgstr "Kapcsolat"
+
+#. translators: %s: link to the Csomagpiac customer portal
+#: includes/Admin/SettingsTab.php:86
+#, php-format
+msgid "Generate an API token in the Csomagpiac customer portal (%s) and paste it here."
+msgstr "Hozz létre API tokent a Csomagpiac ügyfélfelületén (%s), és másold be ide."
+
+#: includes/Admin/SettingsTab.php:92
+msgid "API token"
+msgstr "API token"
+
+#: includes/Admin/SettingsTab.php:100 includes/Admin/SettingsTab.php:468
+msgid "Test mode"
+msgstr "Teszt mód"
+
+#: includes/Admin/SettingsTab.php:101
+msgid "Connect to the Csomagpiac demo system (demo.csomagpiac.hu)"
+msgstr "Kapcsolódás a Csomagpiac demó rendszeréhez (demo.csomagpiac.hu)"
+
+#: includes/Admin/SettingsTab.php:115
+msgid "Shipping"
+msgstr "Szállítás"
+
+#: includes/Admin/SettingsTab.php:120
+msgid "Default pickup address"
+msgstr "Alapértelmezett felvételi cím"
+
+#: includes/Admin/SettingsTab.php:121
+msgid "Where the courier collects the parcels. Can be changed per order."
+msgstr "Ahonnan a futár elviszi a csomagokat. Rendelésenként módosítható."
+
+#: includes/Admin/SettingsTab.php:128
+msgid "Default from the Csomagpiac account"
+msgstr "A Csomagpiac fiók alapértelmezése"
+
+#: includes/Admin/SettingsTab.php:131
+msgid "Default parcel weight (kg)"
+msgstr "Alapértelmezett csomagsúly (kg)"
+
+#: includes/Admin/SettingsTab.php:132
+msgid "Used when the products have no weight."
+msgstr "Akkor használjuk, ha a termékeknek nincs súlya."
+
+#: includes/Admin/SettingsTab.php:143
+msgid "Shop ID"
+msgstr "Bolt azonosító"
+
+#: includes/Admin/SettingsTab.php:144
+msgid "Any name. Needed when several shops use the same Csomagpiac account: it keeps their order numbers apart."
+msgstr "Tetszőleges név. Akkor kell, ha több webshop használja ugyanazt a Csomagpiac fiókot: így a rendelésszámaik nem keverednek."
+
+#: includes/Admin/SettingsTab.php:151
+msgid "Customer note"
+msgstr "Vásárlói megjegyzés"
+
+#: includes/Admin/SettingsTab.php:152
+msgid "Do not send the customer's order note to the courier"
+msgstr "A vásárló rendelési megjegyzését ne küldjük el a futárnak"
+
+#: includes/Admin/SettingsTab.php:158
+msgid "Label format"
+msgstr "Címkeformátum"
+
+#: includes/Admin/SettingsTab.php:163
+msgid "A6 – for label printers"
+msgstr "A6 – címkenyomtatóhoz"
+
+#: includes/Admin/SettingsTab.php:164
+msgid "A4 page"
+msgstr "A4-es oldal"
+
+#: includes/Admin/SettingsTab.php:168
+msgid "Bulk printing"
+msgstr "Tömeges nyomtatás"
+
+#: includes/Admin/SettingsTab.php:173
+msgid "4 labels on one A4 sheet"
+msgstr "4 címke egy A4-es lapon"
+
+#: includes/Admin/SettingsTab.php:174
+msgid "One label per page"
+msgstr "Címkénként külön oldal"
+
+#: includes/Admin/SettingsTab.php:182
+msgid "Prices"
+msgstr "Árak"
+
+#: includes/Admin/SettingsTab.php:184
+msgid "The prices of the shipping methods are set per shipping zone (WooCommerce → Settings → Shipping)."
+msgstr "A szállítási módok árait szállítási zónánként lehet megadni (WooCommerce → Beállítások → Szállítás)."
+
+#: includes/Admin/SettingsTab.php:188
+msgid "Tax status"
+msgstr "Adózás"
+
+#: includes/Admin/SettingsTab.php:193
+msgid "Taxable"
+msgstr "Adóköteles"
+
+#: includes/Admin/SettingsTab.php:198
+msgid "Prices include tax"
+msgstr "Az árak bruttók"
+
+#: includes/Admin/SettingsTab.php:199
+msgid "The shipping prices and cash on delivery fees entered are gross amounts"
+msgstr "A megadott szállítási díjak és utánvét díjak az adót is tartalmazzák"
+
+#: includes/Admin/SettingsTab.php:205
+msgid "Cash on delivery payment methods"
+msgstr "Utánvétes fizetési módok"
+
+#: includes/Admin/SettingsTab.php:206
+msgid "The cash on delivery fee is added and the order total is collected by the courier for these payment methods."
+msgstr "Ezeknél a fizetési módoknál felszámítjuk az utánvét díjat, és a futár beszedi a rendelés végösszegét."
+
+#: includes/Admin/SettingsTab.php:220
+msgid "Uninstall"
+msgstr "Eltávolítás"
+
+#: includes/Admin/SettingsTab.php:225
+msgid "Remove data"
+msgstr "Adatok törlése"
+
+#: includes/Admin/SettingsTab.php:226
+msgid "Delete the settings, pickup points and labels when the plugin is deleted (order data is kept)"
+msgstr "A bővítmény törlésekor a beállítások, csomagpontok és címkék is törlődjenek (a rendelések adatai megmaradnak)"
+
+#: includes/Admin/SettingsTab.php:246
+msgid "Pickup points"
+msgstr "Csomagpontok"
+
+#: includes/Admin/SettingsTab.php:248
+msgid "The pickup points of the carriers enabled in your account are downloaded daily and stored in your shop, so the checkout map is fast and never exposes your API token."
+msgstr "A fiókodban engedélyezett szállítók csomagpontjait naponta letöltjük és a webshopban tároljuk, így a pénztári térkép gyors, és az API token sosem kerül a böngészőbe."
+
+#: includes/Admin/SettingsTab.php:260
+msgid "Map"
+msgstr "Térkép"
+
+#: includes/Admin/SettingsTab.php:262
+msgid "By default the map uses OpenStreetMap tiles. For a busy shop, use a tile provider that allows commercial use (e.g. MapTiler, Stadia Maps) and enter its tile URL here. Map tiles are loaded from the provider by the customer's browser – mention it in your privacy policy."
+msgstr "A térkép alapértelmezésként az OpenStreetMap csempéit használja. Nagy forgalmú webshopnál válassz kereskedelmi használatot engedő szolgáltatót (pl. MapTiler, Stadia Maps), és add meg itt a csempe URL-jét. A csempéket a vásárló böngészője tölti le a szolgáltatótól – ezt tüntesd fel az adatkezelési tájékoztatóban."
+
+#: includes/Admin/SettingsTab.php:266
+msgid "Tile URL"
+msgstr "Csempe URL"
+
+#: includes/Admin/SettingsTab.php:274
+msgid "Attribution"
+msgstr "Forrásmegjelölés"
+
+#: includes/Admin/SettingsTab.php:275
+msgid "Shown in the corner of the map, as required by the tile provider. HTML links are allowed."
+msgstr "A térkép sarkában jelenik meg, a csempeszolgáltató előírása szerint. HTML hivatkozás megengedett."
+
+#: includes/Admin/SettingsTab.php:302
+msgid "Box"
+msgstr "Doboz"
+
+#: includes/Admin/SettingsTab.php:307
+msgid "Pannon XP large parcels"
+msgstr "Pannon XP nagycsomag"
+
+#: includes/Admin/SettingsTab.php:309
+msgid "Pannon XP delivers boxes up to 39 kg to the door, the next working day. Each order is sent as one box by default (split into several boxes if it is heavier); the boxes can be edited on the order screen before the label is created."
+msgstr "A Pannon XP legfeljebb 39 kg-os dobozokat szállít házhoz, a következő munkanapon. Alapértelmezésként minden rendelés egy dobozként megy (ha nehezebb, több dobozra bontva); a dobozok a rendelés oldalán a címke elkészítése előtt szerkeszthetők."
+
+#: includes/Admin/SettingsTab.php:317
+msgid "Item category"
+msgstr "Tételkategória"
+
+#: includes/Admin/SettingsTab.php:324
+msgid "Default box length (cm)"
+msgstr "Alapértelmezett doboz hosszúság (cm)"
+
+#: includes/Admin/SettingsTab.php:325
+msgid "Used when the products have no dimensions."
+msgstr "Akkor használjuk, ha a termékeknek nincsenek méretei."
+
+#: includes/Admin/SettingsTab.php:333
+msgid "Default box width (cm)"
+msgstr "Alapértelmezett doboz szélesség (cm)"
+
+#: includes/Admin/SettingsTab.php:340
+msgid "Default box height (cm)"
+msgstr "Alapértelmezett doboz magasság (cm)"
+
+#: includes/Admin/SettingsTab.php:347
+msgid "Minimum box weight (kg)"
+msgstr "Minimális dobozsúly (kg)"
+
+#: includes/Admin/SettingsTab.php:348
+msgid "The box weight never goes below this value (packaging included)."
+msgstr "A doboz súlya ennél kevesebb nem lehet (a csomagolással együtt)."
+
+#: includes/Admin/SettingsTab.php:356
+msgid "SMS notification"
+msgstr "SMS értesítés"
+
+#: includes/Admin/SettingsTab.php:357
+msgid "Pannon XP sends an SMS to the recipient before delivery"
+msgstr "A Pannon XP kiszállítás előtt SMS-t küld a címzettnek"
+
+#: includes/Admin/SettingsTab.php:375
+msgid "Tracking in emails"
+msgstr "Követés az e-mailekben"
+
+#: includes/Admin/SettingsTab.php:380
+msgid "Emails"
+msgstr "E-mailek"
+
+#: includes/Admin/SettingsTab.php:381
+msgid "The tracking text is added to these WooCommerce emails once the shipment exists."
+msgstr "A követési szöveg ezekbe a WooCommerce e-mailekbe kerül, ha már van küldemény."
+
+#: includes/Admin/SettingsTab.php:391
+msgid "Tracking text"
+msgstr "Követési szöveg"
+
+#: includes/Admin/SettingsTab.php:392
+msgid "Use {trackinglink} where the tracking link should appear."
+msgstr "A {trackinglink} helyére kerül a követési hivatkozás."
+
+#: includes/Admin/SettingsTab.php:403
+msgid "Shipment status sync"
+msgstr "Küldeménystátusz szinkron"
+
+#: includes/Admin/SettingsTab.php:405
+msgid "The shipment statuses of the last 60 days are refreshed automatically, and the order status can follow them."
+msgstr "Az elmúlt 60 nap küldeményeinek státusza automatikusan frissül, és a rendelés státusza is követheti őket."
+
+#: includes/Admin/SettingsTab.php:409
+msgid "Automatic sync"
+msgstr "Automatikus szinkron"
+
+#: includes/Admin/SettingsTab.php:414
+msgid "Disabled"
+msgstr "Kikapcsolva"
+
+#: includes/Admin/SettingsTab.php:415
+msgid "Once a day"
+msgstr "Naponta egyszer"
+
+#: includes/Admin/SettingsTab.php:416
+msgid "Twice a day"
+msgstr "Naponta kétszer"
+
+#: includes/Admin/SettingsTab.php:417
+msgid "Every hour"
+msgstr "Óránként"
+
+#: includes/Admin/SettingsTab.php:421
+msgid "Skip orders with status"
+msgstr "Kihagyott rendelésstátuszok"
+
+#: includes/Admin/SettingsTab.php:422
+msgid "Orders with these statuses are not synced."
+msgstr "Az ilyen státuszú rendeléseket nem szinkronizáljuk."
+
+#: includes/Admin/SettingsTab.php:432
+msgid "Order status by shipment status"
+msgstr "Rendelésstátusz a küldemény státusza alapján"
+
+#: includes/Admin/SettingsTab.php:453 includes/Admin/SettingsTab.php:511
+msgid "Status"
+msgstr "Állapot"
+
+#: includes/Admin/SettingsTab.php:457
+msgid "Not connected"
+msgstr "Nincs kapcsolat"
+
+#: includes/Admin/SettingsTab.php:458
+msgid "Save your API token to connect."
+msgstr "A kapcsolódáshoz mentsd el az API tokent."
+
+#: includes/Admin/SettingsTab.php:460
+msgid "Connection failed"
+msgstr "Sikertelen kapcsolódás"
+
+#: includes/Admin/SettingsTab.php:466
+msgid "Connected"
+msgstr "Kapcsolódva"
+
+#: includes/Admin/SettingsTab.php:472
+msgid "Enabled carriers:"
+msgstr "Engedélyezett szállítók:"
+
+#. translators: %s: date and time
+#: includes/Admin/SettingsTab.php:480
+#, php-format
+msgid "Account data refreshed: %s"
+msgstr "Fiókadatok frissítve: %s"
+
+#. translators: %s: error
+#: includes/Admin/SettingsTab.php:486 includes/Admin/SettingsTab.php:540
+#, php-format
+msgid "Last error: %s"
+msgstr "Utolsó hiba: %s"
+
+#: includes/Admin/SettingsTab.php:492
+msgid "Test connection & refresh account data"
+msgstr "Kapcsolat ellenőrzése és fiókadatok frissítése"
+
+#. translators: %s: number of pickup points
+#: includes/Admin/SettingsTab.php:517
+#, php-format
+msgid "%s pickup point"
+msgid_plural "%s pickup points"
+msgstr[0] "%s csomagpont"
+msgstr[1] "%s csomagpont"
+
+#: includes/Admin/SettingsTab.php:520
+msgid "No pickup points yet"
+msgstr "Még nincsenek csomagpontok"
+
+#. translators: %s: date and time
+#: includes/Admin/SettingsTab.php:535
+#, php-format
+msgid "Last sync: %s"
+msgstr "Utolsó szinkron: %s"
+
+#: includes/Admin/SettingsTab.php:536
+msgid "Not synced yet."
+msgstr "Még nem volt szinkron."
+
+#: includes/Admin/SettingsTab.php:544
+msgid "Sync pickup points now"
+msgstr "Csomagpontok szinkronizálása most"
+
+#: includes/Admin/SettingsTab.php:561
+msgid "Availability"
+msgstr "Elérhetőség"
+
+#: includes/Admin/SettingsTab.php:565
+msgid "Enabled in your account"
+msgstr "Engedélyezve a fiókodban"
+
+#. translators: 1: max weight, 2: max length, 3: max width, 4: max height, 5: max cash on delivery
+#: includes/Admin/SettingsTab.php:571
+#, php-format
+msgid "Limits per box: %1$s kg, %2$s × %3$s × %4$s cm. Cash on delivery up to %5$s Ft."
+msgstr "Dobozonkénti korlátok: %1$s kg, %2$s × %3$s × %4$s cm. Utánvét legfeljebb %5$s Ft."
+
+#. translators: %s: link to shipping zones
+#: includes/Admin/SettingsTab.php:585
+#, php-format
+msgid "Add the \"Csomagpiac – Pannon XP\" method to a shipping zone in %s."
+msgstr "Add hozzá a „Csomagpiac – Pannon XP” módot egy szállítási zónához itt: %s."
+
+#: includes/Admin/SettingsTab.php:586
+msgid "WooCommerce → Settings → Shipping"
+msgstr "WooCommerce → Beállítások → Szállítás"
+
+#: includes/Admin/SettingsTab.php:591
+msgid "Not enabled in your account"
+msgstr "Nincs engedélyezve a fiókodban"
+
+#: includes/Admin/SettingsTab.php:592
+msgid "Ask Csomagpiac to enable large parcel (Pannon XP) shipping for your account, then refresh the account data on the General tab."
+msgstr "Kérd a Csomagpiactól a nagycsomag (Pannon XP) szállítás engedélyezését, majd frissítsd a fiókadatokat az Általános fülön."
+
+#: includes/Admin/SettingsTab.php:617
+msgid "— Do not change —"
+msgstr "— Ne változzon —"
+
+#: includes/Admin/ShippingZoneAssets.php:36
+#: includes/Shipping/AbstractCspMethod.php:183
+msgid "Remove rule"
+msgstr "Szabály törlése"
+
+#: includes/Api/Client.php:82
+msgid "The label could not be downloaded."
+msgstr "A címkét nem sikerült letölteni."
+
+#: includes/Api/Client.php:107
+msgid "Unexpected response from Csomagpiac."
+msgstr "Váratlan válasz érkezett a Csomagpiactól."
+
+#: includes/Api/Client.php:120
+msgid "The Csomagpiac API token is not set."
+msgstr "Nincs megadva a Csomagpiac API token."
+
+#. translators: %s: error message
+#: includes/Api/Client.php:153
+#, php-format
+msgid "Could not connect to Csomagpiac: %s"
+msgstr "Nem sikerült kapcsolódni a Csomagpiachoz: %s"
+
+#. translators: %d: HTTP status code
+#: includes/Api/Client.php:178
+#, php-format
+msgid "Csomagpiac API error (HTTP %d)."
+msgstr "Csomagpiac API hiba (HTTP %d)."
+
+#: includes/Api/Client.php:188
+msgid "The Csomagpiac API token is invalid or has been revoked."
+msgstr "A Csomagpiac API token érvénytelen vagy visszavonták."
+
+#: includes/Carriers/CarrierRegistry.php:87
+#: includes/Carriers/CarrierRegistry.php:158
+#: includes/Carriers/CarrierRegistry.php:159
+msgid "DPD Pickup point"
+msgstr "DPD Pickup pont"
+
+#: includes/Carriers/CarrierRegistry.php:88
+#: includes/Carriers/CarrierRegistry.php:214
+#: includes/Carriers/CarrierRegistry.php:215
+msgid "Sameday easybox"
+msgstr "Sameday easybox"
+
+#: includes/Carriers/CarrierRegistry.php:89
+msgid "Post office"
+msgstr "Posta"
+
+#: includes/Carriers/CarrierRegistry.php:90
+#: includes/Carriers/CarrierRegistry.php:92
+#: includes/Carriers/CarrierRegistry.php:93
+msgid "PostaPont"
+msgstr "PostaPont"
+
+#: includes/Carriers/CarrierRegistry.php:91
+#: includes/Carriers/CarrierRegistry.php:191
+#: includes/Carriers/CarrierRegistry.php:192
+msgid "MPL parcel locker"
+msgstr "MPL csomagautomata"
+
+#: includes/Carriers/CarrierRegistry.php:94
+#: includes/Carriers/CarrierRegistry.php:170
+msgid "Foxpost parcel locker"
+msgstr "Foxpost csomagautomata"
+
+#: includes/Carriers/CarrierRegistry.php:95
+msgid "Packeta Z-BOX"
+msgstr "Packeta Z-BOX"
+
+#: includes/Carriers/CarrierRegistry.php:96
+msgid "Packeta Z-Point"
+msgstr "Packeta Z-Pont"
+
+#: includes/Carriers/CarrierRegistry.php:109
+msgid "Csomagpiac home delivery"
+msgstr "Csomagpiac házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:110
+msgid "Home delivery"
+msgstr "Házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:116
+#: includes/Carriers/CarrierRegistry.php:117
+msgid "DPD home delivery"
+msgstr "DPD házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:127
+#: includes/Carriers/CarrierRegistry.php:128
+msgid "MPL home delivery"
+msgstr "MPL házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:139
+#: includes/Carriers/CarrierRegistry.php:140
+msgid "Sameday home delivery"
+msgstr "Sameday házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:151
+msgid "Pannon XP large parcel delivery"
+msgstr "Pannon XP nagycsomag-szállítás"
+
+#: includes/Carriers/CarrierRegistry.php:152
+msgid "Pannon XP home delivery"
+msgstr "Pannon XP házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php:169
+msgid "Foxpost parcel locker / pickup point"
+msgstr "Foxpost csomagautomata / csomagpont"
+
+#: includes/Carriers/CarrierRegistry.php:180
+#: includes/Carriers/CarrierRegistry.php:181
+msgid "MPL PostaPont"
+msgstr "MPL PostaPont"
+
+#: includes/Carriers/CarrierRegistry.php:203
+msgid "MPL post office (poste restante)"
+msgstr "MPL postán maradó"
+
+#: includes/Carriers/CarrierRegistry.php:204
+msgid "Pick up at the post office"
+msgstr "Átvétel postán"
+
+#: includes/Checkout/BlocksCheckout.php:57
+msgid "Selected pickup points by shipping method."
+msgstr "A kiválasztott átvételi pontok szállítási módonként."
+
+#: includes/Checkout/BlocksCheckout.php:92
+#: includes/Checkout/ClassicCheckout.php:106
+msgid "Invalid shipping method."
+msgstr "Érvénytelen szállítási mód."
+
+#: includes/Checkout/BlocksCheckout.php:101
+#: includes/Checkout/ClassicCheckout.php:112
+#: includes/Orders/ShipmentService.php:460
+msgid "This pickup point is not available for the selected shipping method."
+msgstr "Ez az átvételi pont nem választható a kiválasztott szállítási módhoz."
+
+#: includes/Checkout/ClassicCheckout.php:88
+msgid "Loading the pickup point selector…"
+msgstr "Az átvételipont-választó betöltése…"
+
+#: includes/Checkout/PickerAssets.php:45
+msgid "Choose a pickup point"
+msgstr "Válassz átvételi pontot"
+
+#: includes/Checkout/PickerAssets.php:47
+msgid "Choose a pickup point on the map"
+msgstr "Átvételi pont kiválasztása térképen"
+
+#: includes/Checkout/PickerAssets.php:49
+msgid "Please choose a pickup point for the selected shipping method."
+msgstr "Kérjük, válassz átvételi pontot a kiválasztott szállítási módhoz."
+
+#: includes/Checkout/PickerAssets.php:50
+msgid "Postcode, city or address"
+msgstr "Irányítószám, település vagy cím"
+
+#: includes/Checkout/PickerAssets.php:51
+msgid "Search pickup points"
+msgstr "Átvételi pontok keresése"
+
+#: includes/Checkout/PickerAssets.php:52
+msgid "My location"
+msgstr "Saját helyzetem"
+
+#: includes/Checkout/PickerAssets.php:53
+msgid "Your location could not be determined. Search by postcode or city instead."
+msgstr "A helyzetedet nem sikerült meghatározni. Keress inkább irányítószámra vagy településre."
+
+#: includes/Checkout/PickerAssets.php:55
+msgid "Loading pickup points…"
+msgstr "Átvételi pontok betöltése…"
+
+#: includes/Checkout/PickerAssets.php:56
+msgid "The pickup points could not be loaded. Please try again."
+msgstr "Az átvételi pontokat nem sikerült betölteni. Kérjük, próbáld újra."
+
+#: includes/Checkout/PickerAssets.php:57
+msgid "No pickup points are available for this shipping method yet."
+msgstr "Ehhez a szállítási módhoz még nincsenek elérhető átvételi pontok."
+
+#: includes/Checkout/PickerAssets.php:58
+msgid "No pickup point matches your search."
+msgstr "Nincs a keresésnek megfelelő átvételi pont."
+
+#: includes/Checkout/PickerAssets.php:59
+msgid "No pickup points in this area. Zoom out or search."
+msgstr "Ezen a területen nincs átvételi pont. Kicsinyíts, vagy keress."
+
+#. translators: %d: number of results
+#: includes/Checkout/PickerAssets.php:61
+#, php-format
+msgid "%d results"
+msgstr "%d találat"
+
+#. translators: %d: number of pickup points
+#: includes/Checkout/PickerAssets.php:63
+#, php-format
+msgid "%d pickup points in this area"
+msgstr "%d átvételi pont a térkép ezen részén"
+
+#. translators: %d: number of listed items
+#: includes/Checkout/PickerAssets.php:65
+#, php-format
+msgid "(first %d shown)"
+msgstr "(az első %d látható)"
+
+#: includes/Checkout/PickerAssets.php:66
+msgid "Choose"
+msgstr "Kiválasztom"
+
+#. translators: %s: pickup point name
+#: includes/Checkout/PickerAssets.php:68
+#, php-format
+msgid "Choose %s"
+msgstr "%s kiválasztása"
+
+#: includes/Checkout/PickerAssets.php:69
+msgid "Choose this point"
+msgstr "Ezt választom"
+
+#. translators: %s: pickup point name
+#: includes/Checkout/PickerAssets.php:71
+#, php-format
+msgid "Show %s on the map"
+msgstr "%s megjelenítése a térképen"
+
+#: includes/Checkout/PickerAssets.php:72
+msgid "Selected"
+msgstr "Kiválasztva"
+
+#: includes/Checkout/PickerAssets.php:73
+msgid "Saving…"
+msgstr "Mentés…"
+
+#: includes/Checkout/PickerAssets.php:74
+msgid "The pickup point could not be saved. Please try again."
+msgstr "Az átvételi pontot nem sikerült menteni. Kérjük, próbáld újra."
+
+#: includes/Checkout/PickerAssets.php:75
+msgid "Opening hours"
+msgstr "Nyitvatartás"
+
+#: includes/Checkout/PickerAssets.php:76
+msgid "closed"
+msgstr "zárva"
+
+#: includes/Checkout/PickerAssets.php:78
+msgid "Monday"
+msgstr "Hétfő"
+
+#: includes/Checkout/PickerAssets.php:79
+msgid "Tuesday"
+msgstr "Kedd"
+
+#: includes/Checkout/PickerAssets.php:80
+msgid "Wednesday"
+msgstr "Szerda"
+
+#: includes/Checkout/PickerAssets.php:81
+msgid "Thursday"
+msgstr "Csütörtök"
+
+#: includes/Checkout/PickerAssets.php:82
+msgid "Friday"
+msgstr "Péntek"
+
+#: includes/Checkout/PickerAssets.php:83
+msgid "Saturday"
+msgstr "Szombat"
+
+#: includes/Checkout/PickerAssets.php:84
+msgid "Sunday"
+msgstr "Vasárnap"
+
+#: includes/Checkout/SelectedPoint.php:116
+msgid "Please choose a pickup point for the selected shipping method, or choose a different shipping method."
+msgstr "Kérjük, válassz átvételi pontot a kiválasztott szállítási módhoz, vagy válassz másik szállítási módot."
+
+#: includes/Labels/LabelStorage.php:67
+msgid "The label could not be saved. Check that the uploads folder is writable."
+msgstr "A címkét nem sikerült menteni. Ellenőrizd, hogy a feltöltések mappája írható-e."
+
+#: includes/Labels/LabelStorage.php:149
+msgid "You are not allowed to download shipping labels."
+msgstr "Nincs jogosultságod szállítási címkék letöltéséhez."
+
+#: includes/Labels/LabelStorage.php:169
+msgid "No printable label was found for the selected orders."
+msgstr "A kijelölt rendelésekhez nincs nyomtatható címke."
+
+#: includes/Labels/LabelStorage.php:179
+msgid "The labels could not be merged into one PDF."
+msgstr "A címkéket nem sikerült egy PDF-be összefűzni."
+
+#: includes/Orders/LargePayloadBuilder.php:80
+msgid "Add at least one box."
+msgstr "Adj meg legalább egy dobozt."
+
+#. translators: %d: maximum number of boxes
+#: includes/Orders/LargePayloadBuilder.php:144
+#, php-format
+msgid "A shipment can contain at most %d boxes."
+msgstr "Egy küldemény legfeljebb %d dobozból állhat."
+
+#. translators: %d: box number
+#: includes/Orders/LargePayloadBuilder.php:159
+#, php-format
+msgid "Box #%d: weight and all dimensions are required."
+msgstr "%d. doboz: a súly és mindhárom méret megadása kötelező."
+
+#. translators: 1: box number, 2: limit, 3: unit
+#: includes/Orders/LargePayloadBuilder.php:166
+#, php-format
+msgid "Box #%1$d exceeds the carrier limit (%2$s %3$s)."
+msgstr "A(z) %1$d. doboz túllépi a szállító korlátját (%2$s %3$s)."
+
+#. translators: %s: order number
+#: includes/Orders/LargePayloadBuilder.php:180
+#, php-format
+msgid "Order #%s"
+msgstr "%s. számú rendelés"
+
+#: includes/Orders/ParcelPayloadBuilder.php:39
+msgid "No pickup point is selected for this order."
+msgstr "Ehhez a rendeléshez nincs kiválasztva átvételi pont."
+
+#: includes/Orders/ShipmentService.php:77
+msgid "This order has no Csomagpiac shipping method."
+msgstr "Ennek a rendelésnek nincs Csomagpiac szállítási módja."
+
+#: includes/Orders/ShipmentService.php:83
+msgid "The label has already been created for this order."
+msgstr "Ehhez a rendeléshez már elkészült a címke."
+
+#. translators: %s: error message
+#: includes/Orders/ShipmentService.php:93
+#: includes/Orders/ShipmentService.php:258
+#, php-format
+msgid "Csomagpiac: the shipment could not be created. %s"
+msgstr "Csomagpiac: a küldeményt nem sikerült létrehozni. %s"
+
+#: includes/Orders/ShipmentService.php:154
+#: includes/Orders/ShipmentService.php:283
+msgid "Csomagpiac did not return a shipment identifier."
+msgstr "A Csomagpiac nem adott vissza küldeményazonosítót."
+
+#. translators: %s: shipment identifier
+#: includes/Orders/ShipmentService.php:172
+#, php-format
+msgid "Csomagpiac: shipment data sent (%s)."
+msgstr "Csomagpiac: küldeményadatok elküldve (%s)."
+
+#: includes/Orders/ShipmentService.php:176
+msgid "The shipment data has been sent to Csomagpiac."
+msgstr "A küldemény adatai elküldve a Csomagpiacnak."
+
+#: includes/Orders/ShipmentService.php:195
+msgid "The shipment data has already been sent."
+msgstr "A küldemény adatai már el lettek küldve."
+
+#: includes/Orders/ShipmentService.php:208
+msgid "Csomagpiac: this order had already been recorded; the existing shipment was linked."
+msgstr "Csomagpiac: ez a rendelés már rögzítve volt, a meglévő küldeményt kapcsoltuk hozzá."
+
+#. translators: %s: error message
+#: includes/Orders/ShipmentService.php:215
+#, php-format
+msgid "The shipment was recorded, but Pannon XP did not accept it yet: %s You can retry with \"Create label\"."
+msgstr "A küldemény rögzítve, de a Pannon XP még nem fogadta be: %s A „Címke készítése” gombbal újrapróbálhatod."
+
+#. translators: %s: shipment identifier
+#: includes/Orders/ShipmentService.php:223
+#, php-format
+msgid "Csomagpiac: Pannon XP shipment recorded (%s)."
+msgstr "Csomagpiac: Pannon XP küldemény rögzítve (%s)."
+
+#: includes/Orders/ShipmentService.php:226
+msgid "The shipment has been recorded in Csomagpiac. Create the label to hand it over to Pannon XP."
+msgstr "A küldemény rögzítve a Csomagpiacban. A címke elkészítésével adod át a Pannon XP-nek."
+
+#: includes/Orders/ShipmentService.php:243
+msgid "There is no recorded Pannon XP shipment for this order."
+msgstr "Ehhez a rendeléshez nincs rögzített Pannon XP küldemény."
+
+#. translators: %s: error message
+#: includes/Orders/ShipmentService.php:314
+#, php-format
+msgid "Csomagpiac: the shipment was recorded, but the label could not be downloaded. %s"
+msgstr "Csomagpiac: a küldemény rögzítve, de a címkét nem sikerült letölteni. %s"
+
+#. translators: %s: error message
+#: includes/Orders/ShipmentService.php:319
+#, php-format
+msgid "The shipment was recorded, but the label could not be downloaded: %s Try \"Create label\" again later."
+msgstr "A küldemény rögzítve, de a címkét nem sikerült letölteni: %s Később próbáld újra a „Címke készítése” gombbal."
+
+#. translators: %s: tracking number
+#: includes/Orders/ShipmentService.php:327
+#, php-format
+msgid "Csomagpiac: label created (%s)."
+msgstr "Csomagpiac: címke elkészült (%s)."
+
+#: includes/Orders/ShipmentService.php:332
+msgid "The label is ready."
+msgstr "A címke elkészült."
+
+#: includes/Orders/ShipmentService.php:344
+#: includes/Orders/ShipmentService.php:366
+msgid "There is no shipment for this order."
+msgstr "Ehhez a rendeléshez nincs küldemény."
+
+#. translators: %s: shipment identifier
+#: includes/Orders/ShipmentService.php:390
+#, php-format
+msgid "Csomagpiac: shipment %s deleted."
+msgstr "Csomagpiac: %s küldemény törölve."
+
+#: includes/Orders/ShipmentService.php:395
+msgid "The shipment has been deleted."
+msgstr "A küldemény törölve."
+
+#: includes/Orders/ShipmentService.php:450
+msgid "This order is not shipped to a pickup point."
+msgstr "Ez a rendelés nem átvételi pontra megy."
+
+#: includes/Orders/ShipmentService.php:454
+msgid "The pickup point cannot be changed after the shipment has been sent."
+msgstr "A küldemény feladása után az átvételi pont már nem módosítható."
+
+#. translators: %s: pickup point name
+#: includes/Orders/ShipmentService.php:466
+#, php-format
+msgid "Csomagpiac: pickup point changed to %s."
+msgstr "Csomagpiac: az átvételi pont módosítva: %s."
+
+#: includes/Orders/ShipmentService.php:469
+msgid "The pickup point has been changed."
+msgstr "Az átvételi pont módosítva."
+
+#: includes/Orders/ShipmentStatus.php:51 includes/Orders/ShipmentStatus.php:53
+msgid "Data sent"
+msgstr "Adat elküldve"
+
+#: includes/Orders/ShipmentStatus.php:52
+msgid "Label printed"
+msgstr "Nyomtatva"
+
+#: includes/Orders/ShipmentStatus.php:54
+msgid "In transit"
+msgstr "Szállítás alatt"
+
+#: includes/Orders/ShipmentStatus.php:55
+msgid "Delivered"
+msgstr "Kézbesítve"
+
+#: includes/Orders/ShipmentStatus.php:56
+msgid "Processed"
+msgstr "Feldolgozva"
+
+#: includes/Orders/ShipmentStatus.php:57
+msgid "Returned"
+msgstr "Visszakézbesítve"
+
+#: includes/Orders/ShipmentStatus.php:58
+msgid "Cancelled"
+msgstr "Sztornózva"
+
+#: includes/Orders/ShipmentStatus.php:59
+msgid "Invoiced"
+msgstr "Számlázva"
+
+#: includes/Orders/ShipmentStatus.php:60
+msgid "Closed"
+msgstr "Lezárva"
+
+#: includes/Orders/ShipmentStatus.php:61
+msgid "Marked for deletion"
+msgstr "Törlésre jelölve"
+
+#. translators: %d: status ID
+#: includes/Orders/ShipmentStatus.php:68
+#, php-format
+msgid "Unknown (%d)"
+msgstr "Ismeretlen (%d)"
+
+#: includes/Orders/StatusSync.php:158
+msgid "None of the selected orders has a Csomagpiac shipment."
+msgstr "A kijelölt rendelések egyikének sincs Csomagpiac küldeménye."
+
+#. translators: %d: number of updated shipments
+#: includes/Orders/StatusSync.php:191
+#, php-format
+msgid "%d shipment status checked."
+msgid_plural "%d shipment statuses checked."
+msgstr[0] "%d küldeménystátusz ellenőrizve."
+msgstr[1] "%d küldeménystátusz ellenőrizve."
+
+#. translators: %s: shipment status
+#: includes/Orders/StatusSync.php:273
+#, php-format
+msgid "Csomagpiac: order status updated by shipment status \"%s\"."
+msgstr "Csomagpiac: a rendelés státusza frissítve a küldemény „%s” státusza alapján."
+
+#: includes/Plugin.php:133
+msgid "Csomagpiac for WooCommerce requires WooCommerce to be installed and active."
+msgstr "A Csomagpiac for WooCommerce bővítményhez telepített és bekapcsolt WooCommerce szükséges."
+
+#: includes/Plugin.php:145
+msgid "Settings"
+msgstr "Beállítások"
+
+#: includes/Shipping/AbstractCspMethod.php:53
+msgid "Title"
+msgstr "Megnevezés"
+
+#: includes/Shipping/AbstractCspMethod.php:55
+msgid "The name of the shipping method shown to the customer at checkout."
+msgstr "A szállítási mód neve, ahogy a vásárló a pénztárban látja."
+
+#: includes/Shipping/AbstractCspMethod.php:60
+msgid "Base cost"
+msgstr "Alapár"
+
+#: includes/Shipping/AbstractCspMethod.php:63
+msgid "Applied when no weight or cart total rule matches."
+msgstr "Akkor érvényes, ha egyik súly- vagy kosárérték-szabály sem illeszkedik."
+
+#: includes/Shipping/AbstractCspMethod.php:68
+msgid "Calculate cost by"
+msgstr "Díjszámítás alapja"
+
+#: includes/Shipping/AbstractCspMethod.php:73
+msgid "Base cost only"
+msgstr "Csak alapár"
+
+#: includes/Shipping/AbstractCspMethod.php:74
+msgid "Cart weight"
+msgstr "Kosár súlya"
+
+#: includes/Shipping/AbstractCspMethod.php:75
+msgid "Cart total"
+msgstr "Kosár értéke"
+
+#: includes/Shipping/AbstractCspMethod.php:76
+msgid "Weight and cart total – the lower price wins"
+msgstr "Súly és kosárérték – az alacsonyabb ár érvényes"
+
+#: includes/Shipping/AbstractCspMethod.php:77
+msgid "Weight and cart total – the higher price wins"
+msgstr "Súly és kosárérték – a magasabb ár érvényes"
+
+#: includes/Shipping/AbstractCspMethod.php:81
+msgid "Price by weight"
+msgstr "Ár súly szerint"
+
+#: includes/Shipping/AbstractCspMethod.php:86
+msgid "Above the given weight the given price applies. The rule with the highest matching limit wins."
+msgstr "A megadott súly felett a megadott ár érvényes. Több illeszkedő szabálynál a legmagasabb határú számít."
+
+#: includes/Shipping/AbstractCspMethod.php:90
+msgid "Price by cart total"
+msgstr "Ár kosárérték szerint"
+
+#: includes/Shipping/AbstractCspMethod.php:95
+msgid "Above the given cart total (gross, after discounts) the given price applies."
+msgstr "A megadott kosárérték felett (bruttó, kedvezmények után) a megadott ár érvényes."
+
+#: includes/Shipping/AbstractCspMethod.php:99
+msgid "Free shipping above"
+msgstr "Ingyenes szállítás e fölött"
+
+#: includes/Shipping/AbstractCspMethod.php:101
+msgid "Off"
+msgstr "Kikapcsolva"
+
+#: includes/Shipping/AbstractCspMethod.php:102
+msgid "Shipping is free when the cart total reaches this amount. Leave empty to disable."
+msgstr "A szállítás ingyenes, ha a kosár értéke eléri ezt az összeget. Üresen hagyva kikapcsolva."
+
+#: includes/Shipping/AbstractCspMethod.php:107
+msgid "Free shipping coupons"
+msgstr "Ingyenes szállítás kupon"
+
+#: includes/Shipping/AbstractCspMethod.php:108
+msgid "Coupons that grant free shipping make this method free"
+msgstr "Az ingyenes szállítást adó kuponok ezt a módot is ingyenessé teszik"
+
+#: includes/Shipping/AbstractCspMethod.php:113
+msgid "Maximum cart weight"
+msgstr "Maximális kosársúly"
+
+#: includes/Shipping/AbstractCspMethod.php:115
+msgid "No limit"
+msgstr "Nincs korlát"
+
+#: includes/Shipping/AbstractCspMethod.php:116
+msgid "Hide this method when the cart is heavier. Leave empty for no limit."
+msgstr "Nehezebb kosárnál a mód nem jelenik meg. Üresen hagyva nincs korlát."
+
+#: includes/Shipping/AbstractCspMethod.php:125 includes/Shipping/CodFee.php:52
+msgid "Cash on delivery fee"
+msgstr "Utánvét díja"
+
+#: includes/Shipping/AbstractCspMethod.php:128
+msgid "Added as a fee when the customer pays on delivery with this shipping method."
+msgstr "Díjként hozzáadjuk, ha a vásárló ezzel a szállítási móddal utánvéttel fizet."
+
+#: includes/Shipping/AbstractCspMethod.php:139
+msgid "Ship orders with this method from a parcel locker by default"
+msgstr "Az ilyen módú rendeléseket alapértelmezetten csomagautomatából adjuk fel"
+
+#: includes/Shipping/AbstractCspMethod.php:143
+msgid "Any MPL business parcel up to 20 kg, 50 × 31 × 35 cm (size L), value and cash on delivery up to 400,000 Ft, single package. Can be changed per order until the label is created."
+msgstr "Bármely MPL üzleti csomag legfeljebb 20 kg-ig és 50 × 31 × 35 cm-ig (L méret), 400 000 Ft értékig és utánvétig, egy csomagból álló küldemény. Rendelésenként módosítható, amíg nem készül címke."
+
+#: includes/Shipping/AbstractCspMethod.php:144
+msgid "Maximum 20 kg and 39 × 44 × 47 cm. Can be changed per order until the label is created."
+msgstr "Legfeljebb 20 kg és 39 × 44 × 47 cm. Rendelésenként módosítható, amíg nem készül címke."
+
+#. translators: %s: unit
+#: includes/Shipping/AbstractCspMethod.php:173
+#, php-format
+msgid "Above (%s)"
+msgstr "E felett (%s)"
+
+#. translators: %s: currency
+#: includes/Shipping/AbstractCspMethod.php:174
+#, php-format
+msgid "Price (%s)"
+msgstr "Ár (%s)"
+
+#: includes/Shipping/AbstractCspMethod.php:188
+msgid "Add rule"
+msgstr "Szabály hozzáadása"
+
+#: includes/Shipping/AbstractCspMethod.php:338
+msgid "Delivery to a pickup point or parcel locker. Customers choose the point on a map at checkout."
+msgstr "Szállítás csomagpontra vagy csomagautomatába. A vásárló a pénztárban térképen választja ki a pontot."
+
+#: includes/Shipping/AbstractCspMethod.php:339
+msgid "Large parcel home delivery (max. 39 kg per box) via Csomagpiac."
+msgstr "Nagycsomag házhozszállítás (dobozonként max. 39 kg) a Csomagpiacon keresztül."
+
+#: includes/Shipping/AbstractCspMethod.php:340
+msgid "Home delivery via Csomagpiac."
+msgstr "Házhozszállítás a Csomagpiacon keresztül."
+
+#: includes/Shipping/AbstractCspMethod.php:344
+msgid "This carrier is not enabled in your Csomagpiac account, so the method is hidden at checkout."
+msgstr "Ez a szállító nincs engedélyezve a Csomagpiac fiókodban, ezért a mód nem jelenik meg a pénztárban."

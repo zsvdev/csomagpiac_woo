@@ -1,8 +1,7 @@
-# Dependencies
+# Függőségek (a vendor/ a futáshoz kell, ezért verziózott: `composer install --no-dev` után commitolj)
 node_modules/
 
-# Source and build tools (dev only)
-src/
-package.json
-package-lock.json
-webpack.config.js
+# Fejlesztői kimenetek
+.phpunit.cache/
+.phpunit.result.cache
+*.zip

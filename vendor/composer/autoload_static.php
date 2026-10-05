@@ -4,85 +4,145 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitff859f3db0a58d8fbe7638a2871c75ea
+class ComposerStaticInitb4599c66118716f774b57beb7711bb48
 {
-    public static $files = array (
-        '6124b4c8570aa390c21fafd04a26c69f' => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php',
-        'db356362850385d08a5381de2638b5fd' => __DIR__ . '/..' . '/mpdf/mpdf/src/functions.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
-        's' => 
+        's' =>
         array (
             'setasign\\Fpdi\\' => 14,
         ),
-        'Z' => 
+        'C' =>
         array (
-            'Zsvdev\\CsomagpiacWoocommerce\\' => 29,
-        ),
-        'P' => 
-        array (
-            'Psr\\Log\\' => 8,
-            'Psr\\Http\\Message\\' => 17,
-        ),
-        'M' => 
-        array (
-            'Mpdf\\PsrLogAwareTrait\\' => 22,
-            'Mpdf\\PsrHttpMessageShim\\' => 24,
-            'Mpdf\\' => 5,
-        ),
-        'D' => 
-        array (
-            'DeepCopy\\' => 9,
+            'Csomagpiac\\WooCommerce\\' => 23,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'setasign\\Fpdi\\' => 
+        'setasign\\Fpdi\\' =>
         array (
             0 => __DIR__ . '/..' . '/setasign/fpdi/src',
         ),
-        'Zsvdev\\CsomagpiacWoocommerce\\' => 
+        'Csomagpiac\\WooCommerce\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/src',
-        ),
-        'Psr\\Log\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/psr/log/src',
-        ),
-        'Psr\\Http\\Message\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/psr/http-message/src',
-        ),
-        'Mpdf\\PsrLogAwareTrait\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/mpdf/psr-log-aware-trait/src',
-        ),
-        'Mpdf\\PsrHttpMessageShim\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/mpdf/psr-http-message-shim/src',
-        ),
-        'Mpdf\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/mpdf/mpdf/src',
-        ),
-        'DeepCopy\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
+            0 => __DIR__ . '/../..' . '/includes',
         ),
     );
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Csomagpiac\\WooCommerce\\Admin\\AdminAjax' => __DIR__ . '/../..' . '/includes/Admin/AdminAjax.php',
+        'Csomagpiac\\WooCommerce\\Admin\\LogPage' => __DIR__ . '/../..' . '/includes/Admin/LogPage.php',
+        'Csomagpiac\\WooCommerce\\Admin\\OrderMetabox' => __DIR__ . '/../..' . '/includes/Admin/OrderMetabox.php',
+        'Csomagpiac\\WooCommerce\\Admin\\OrdersList' => __DIR__ . '/../..' . '/includes/Admin/OrdersList.php',
+        'Csomagpiac\\WooCommerce\\Admin\\SettingsPage' => __DIR__ . '/../..' . '/includes/Admin/SettingsPage.php',
+        'Csomagpiac\\WooCommerce\\Admin\\SettingsTab' => __DIR__ . '/../..' . '/includes/Admin/SettingsTab.php',
+        'Csomagpiac\\WooCommerce\\Admin\\ShippingZoneAssets' => __DIR__ . '/../..' . '/includes/Admin/ShippingZoneAssets.php',
+        'Csomagpiac\\WooCommerce\\Api\\AccountCache' => __DIR__ . '/../..' . '/includes/Api/AccountCache.php',
+        'Csomagpiac\\WooCommerce\\Api\\ApiException' => __DIR__ . '/../..' . '/includes/Api/ApiException.php',
+        'Csomagpiac\\WooCommerce\\Api\\Client' => __DIR__ . '/../..' . '/includes/Api/Client.php',
+        'Csomagpiac\\WooCommerce\\Api\\LargeShipmentApi' => __DIR__ . '/../..' . '/includes/Api/LargeShipmentApi.php',
+        'Csomagpiac\\WooCommerce\\Api\\ParcelApi' => __DIR__ . '/../..' . '/includes/Api/ParcelApi.php',
+        'Csomagpiac\\WooCommerce\\Carriers\\Carrier' => __DIR__ . '/../..' . '/includes/Carriers/Carrier.php',
+        'Csomagpiac\\WooCommerce\\Carriers\\CarrierRegistry' => __DIR__ . '/../..' . '/includes/Carriers/CarrierRegistry.php',
+        'Csomagpiac\\WooCommerce\\Checkout\\BlocksCheckout' => __DIR__ . '/../..' . '/includes/Checkout/BlocksCheckout.php',
+        'Csomagpiac\\WooCommerce\\Checkout\\BlocksIntegration' => __DIR__ . '/../..' . '/includes/Checkout/BlocksIntegration.php',
+        'Csomagpiac\\WooCommerce\\Checkout\\ClassicCheckout' => __DIR__ . '/../..' . '/includes/Checkout/ClassicCheckout.php',
+        'Csomagpiac\\WooCommerce\\Checkout\\OrderDisplay' => __DIR__ . '/../..' . '/includes/Checkout/OrderDisplay.php',
+        'Csomagpiac\\WooCommerce\\Checkout\\PickerAssets' => __DIR__ . '/../..' . '/includes/Checkout/PickerAssets.php',
+        'Csomagpiac\\WooCommerce\\Checkout\\SelectedPoint' => __DIR__ . '/../..' . '/includes/Checkout/SelectedPoint.php',
+        'Csomagpiac\\WooCommerce\\Emails\\TrackingEmail' => __DIR__ . '/../..' . '/includes/Emails/TrackingEmail.php',
+        'Csomagpiac\\WooCommerce\\Install\\Migrator' => __DIR__ . '/../..' . '/includes/Install/Migrator.php',
+        'Csomagpiac\\WooCommerce\\Labels\\LabelMerger' => __DIR__ . '/../..' . '/includes/Labels/LabelMerger.php',
+        'Csomagpiac\\WooCommerce\\Labels\\LabelStorage' => __DIR__ . '/../..' . '/includes/Labels/LabelStorage.php',
+        'Csomagpiac\\WooCommerce\\Logging\\LogStore' => __DIR__ . '/../..' . '/includes/Logging/LogStore.php',
+        'Csomagpiac\\WooCommerce\\Logging\\Logger' => __DIR__ . '/../..' . '/includes/Logging/Logger.php',
+        'Csomagpiac\\WooCommerce\\Orders\\LargePayloadBuilder' => __DIR__ . '/../..' . '/includes/Orders/LargePayloadBuilder.php',
+        'Csomagpiac\\WooCommerce\\Orders\\OrderData' => __DIR__ . '/../..' . '/includes/Orders/OrderData.php',
+        'Csomagpiac\\WooCommerce\\Orders\\OrderShipment' => __DIR__ . '/../..' . '/includes/Orders/OrderShipment.php',
+        'Csomagpiac\\WooCommerce\\Orders\\ParcelPayloadBuilder' => __DIR__ . '/../..' . '/includes/Orders/ParcelPayloadBuilder.php',
+        'Csomagpiac\\WooCommerce\\Orders\\ShipmentService' => __DIR__ . '/../..' . '/includes/Orders/ShipmentService.php',
+        'Csomagpiac\\WooCommerce\\Orders\\ShipmentStatus' => __DIR__ . '/../..' . '/includes/Orders/ShipmentStatus.php',
+        'Csomagpiac\\WooCommerce\\Orders\\StatusSync' => __DIR__ . '/../..' . '/includes/Orders/StatusSync.php',
+        'Csomagpiac\\WooCommerce\\Plugin' => __DIR__ . '/../..' . '/includes/Plugin.php',
+        'Csomagpiac\\WooCommerce\\Points\\PointsRepository' => __DIR__ . '/../..' . '/includes/Points/PointsRepository.php',
+        'Csomagpiac\\WooCommerce\\Points\\PointsRestController' => __DIR__ . '/../..' . '/includes/Points/PointsRestController.php',
+        'Csomagpiac\\WooCommerce\\Points\\PointsSync' => __DIR__ . '/../..' . '/includes/Points/PointsSync.php',
+        'Csomagpiac\\WooCommerce\\Settings\\Settings' => __DIR__ . '/../..' . '/includes/Settings/Settings.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\AbstractCspMethod' => __DIR__ . '/../..' . '/includes/Shipping/AbstractCspMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\CodFee' => __DIR__ . '/../..' . '/includes/Shipping/CodFee.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\CostCalculator' => __DIR__ . '/../..' . '/includes/Shipping/CostCalculator.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\CsomagpiacHomeMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/CsomagpiacHomeMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\DpdHomeMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/DpdHomeMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\DpdPointMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/DpdPointMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\FoxpostPointMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/FoxpostPointMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\MplHomeMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/MplHomeMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\MplLockerMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/MplLockerMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\MplPointMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/MplPointMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\MplPostOfficeMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/MplPostOfficeMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\PannonXpMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/PannonXpMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\SamedayHomeMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/SamedayHomeMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\Methods\\SamedayPointMethod' => __DIR__ . '/../..' . '/includes/Shipping/Methods/SamedayPointMethod.php',
+        'Csomagpiac\\WooCommerce\\Shipping\\ShippingMethods' => __DIR__ . '/../..' . '/includes/Shipping/ShippingMethods.php',
         'FPDF' => __DIR__ . '/..' . '/setasign/fpdf/fpdf.php',
+        'setasign\\Fpdi\\FpdfTpl' => __DIR__ . '/..' . '/setasign/fpdi/src/FpdfTpl.php',
+        'setasign\\Fpdi\\FpdfTplTrait' => __DIR__ . '/..' . '/setasign/fpdi/src/FpdfTplTrait.php',
+        'setasign\\Fpdi\\FpdfTrait' => __DIR__ . '/..' . '/setasign/fpdi/src/FpdfTrait.php',
+        'setasign\\Fpdi\\Fpdi' => __DIR__ . '/..' . '/setasign/fpdi/src/Fpdi.php',
+        'setasign\\Fpdi\\FpdiException' => __DIR__ . '/..' . '/setasign/fpdi/src/FpdiException.php',
+        'setasign\\Fpdi\\FpdiTrait' => __DIR__ . '/..' . '/setasign/fpdi/src/FpdiTrait.php',
+        'setasign\\Fpdi\\GraphicsState' => __DIR__ . '/..' . '/setasign/fpdi/src/GraphicsState.php',
+        'setasign\\Fpdi\\Math\\Matrix' => __DIR__ . '/..' . '/setasign/fpdi/src/Math/Matrix.php',
+        'setasign\\Fpdi\\Math\\Vector' => __DIR__ . '/..' . '/setasign/fpdi/src/Math/Vector.php',
+        'setasign\\Fpdi\\PdfParser\\CrossReference\\AbstractReader' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/CrossReference/AbstractReader.php',
+        'setasign\\Fpdi\\PdfParser\\CrossReference\\CrossReference' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/CrossReference/CrossReference.php',
+        'setasign\\Fpdi\\PdfParser\\CrossReference\\CrossReferenceException' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/CrossReference/CrossReferenceException.php',
+        'setasign\\Fpdi\\PdfParser\\CrossReference\\FixedReader' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/CrossReference/FixedReader.php',
+        'setasign\\Fpdi\\PdfParser\\CrossReference\\LineReader' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/CrossReference/LineReader.php',
+        'setasign\\Fpdi\\PdfParser\\CrossReference\\ReaderInterface' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/CrossReference/ReaderInterface.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\Ascii85' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/Ascii85.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\Ascii85Exception' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\AsciiHex' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\FilterException' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/FilterException.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\FilterInterface' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/FilterInterface.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\Flate' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/Flate.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\FlateException' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/FlateException.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\Lzw' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/Lzw.php',
+        'setasign\\Fpdi\\PdfParser\\Filter\\LzwException' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Filter/LzwException.php',
+        'setasign\\Fpdi\\PdfParser\\PdfParser' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/PdfParser.php',
+        'setasign\\Fpdi\\PdfParser\\PdfParserException' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/PdfParserException.php',
+        'setasign\\Fpdi\\PdfParser\\StreamReader' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/StreamReader.php',
+        'setasign\\Fpdi\\PdfParser\\Tokenizer' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Tokenizer.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfArray' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfArray.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfBoolean' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfDictionary' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfHexString' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfHexString.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfIndirectObject' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfIndirectObjectReference' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfName' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfName.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfNull' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfNull.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfNumeric' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfStream' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfStream.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfString' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfString.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfToken' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfToken.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfType' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfType.php',
+        'setasign\\Fpdi\\PdfParser\\Type\\PdfTypeException' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php',
+        'setasign\\Fpdi\\PdfReader\\DataStructure\\Rectangle' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfReader/DataStructure/Rectangle.php',
+        'setasign\\Fpdi\\PdfReader\\Page' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfReader/Page.php',
+        'setasign\\Fpdi\\PdfReader\\PageBoundaries' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfReader/PageBoundaries.php',
+        'setasign\\Fpdi\\PdfReader\\PdfReader' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfReader/PdfReader.php',
+        'setasign\\Fpdi\\PdfReader\\PdfReaderException' => __DIR__ . '/..' . '/setasign/fpdi/src/PdfReader/PdfReaderException.php',
+        'setasign\\Fpdi\\TcpdfFpdi' => __DIR__ . '/..' . '/setasign/fpdi/src/TcpdfFpdi.php',
+        'setasign\\Fpdi\\Tcpdf\\Fpdi' => __DIR__ . '/..' . '/setasign/fpdi/src/Tcpdf/Fpdi.php',
+        'setasign\\Fpdi\\Tfpdf\\FpdfTpl' => __DIR__ . '/..' . '/setasign/fpdi/src/Tfpdf/FpdfTpl.php',
+        'setasign\\Fpdi\\Tfpdf\\Fpdi' => __DIR__ . '/..' . '/setasign/fpdi/src/Tfpdf/Fpdi.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitff859f3db0a58d8fbe7638a2871c75ea::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitff859f3db0a58d8fbe7638a2871c75ea::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitff859f3db0a58d8fbe7638a2871c75ea::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitb4599c66118716f774b57beb7711bb48::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitb4599c66118716f774b57beb7711bb48::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitb4599c66118716f774b57beb7711bb48::$classMap;
 
         }, null, ClassLoader::class);
     }

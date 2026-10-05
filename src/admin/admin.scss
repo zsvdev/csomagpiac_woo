@@ -1,0 +1,506 @@
+// Csomagpiac admin felület (rendelés doboz, lista oszlop, beállítások, zóna díjszabály).
+
+$accent: #fba817;
+$ink: #1d2327;
+$muted: #646970;
+$line: #dcdcde;
+$success: #00a32a;
+$danger: #d63638;
+$info: #2271b1;
+
+// Státusz jelvények.
+.csp-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+	white-space: nowrap;
+	background: #f0f0f1;
+	color: $ink;
+
+	&--success {
+		background: #edfaef;
+		color: #00701c;
+	}
+
+	&--danger {
+		background: #fcf0f1;
+		color: #a00;
+	}
+
+	&--info {
+		background: #f0f6fc;
+		color: #135e96;
+	}
+
+	&--pending {
+		background: #fcf5e6;
+		color: #8a5a00;
+	}
+
+	&--neutral {
+		background: #f0f0f1;
+		color: $muted;
+	}
+}
+
+.csp-muted,
+.csp-hint {
+	color: $muted;
+}
+
+.csp-hint {
+	display: block;
+	margin-top: 4px;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.csp-text-danger {
+	color: $danger;
+}
+
+// Rendelés szerkesztő doboz.
+.csp-panel {
+	position: relative;
+
+	&.is-busy {
+		opacity: 0.6;
+		pointer-events: none;
+	}
+
+	&__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px;
+		margin: 4px 0 12px;
+	}
+
+	&__carrier {
+		font-weight: 600;
+		font-size: 14px;
+	}
+
+	&__section {
+		padding: 10px 0;
+		border-top: 1px solid $line;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		padding-top: 12px;
+		border-top: 1px solid $line;
+
+		.button {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+		}
+
+		.dashicons {
+			font-size: 16px;
+			width: 16px;
+			height: 16px;
+		}
+	}
+
+	&__links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 6px;
+		margin-top: 10px;
+	}
+
+	&__message {
+		margin-top: 10px;
+
+		&:empty {
+			display: none;
+		}
+
+		&.is-error {
+			padding: 8px 10px;
+			border-left: 4px solid $danger;
+			background: #fcf0f1;
+		}
+
+		&.is-success {
+			padding: 8px 10px;
+			border-left: 4px solid $success;
+			background: #edfaef;
+		}
+	}
+
+	&__history {
+		margin-top: 10px;
+	}
+}
+
+.csp-label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+	color: $ink;
+}
+
+.csp-field {
+	margin: 0 0 12px;
+}
+
+.csp-input {
+	width: 100%;
+	max-width: 100%;
+}
+
+.csp-check {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+}
+
+.csp-point-summary {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 6px;
+	line-height: 1.4;
+
+	span {
+		color: $muted;
+	}
+}
+
+.csp-tracking {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	font-weight: 600;
+	font-size: 14px;
+	text-decoration: none;
+
+	.dashicons {
+		font-size: 14px;
+		width: 14px;
+		height: 14px;
+	}
+}
+
+.csp-packages__list {
+	margin: 0 0 6px;
+	padding: 0;
+	list-style: none;
+	counter-reset: csp-package;
+}
+
+.csp-packages__row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 4px;
+	counter-increment: csp-package;
+
+	&::before {
+		content: "#" counter(csp-package);
+		min-width: 22px;
+		color: $muted;
+	}
+}
+
+.csp-boxes__table {
+	width: 100%;
+	margin-bottom: 6px;
+	border-collapse: collapse;
+
+	th {
+		padding: 0 2px 4px;
+		font-weight: 600;
+		text-align: left;
+		color: $muted;
+	}
+
+	td {
+		padding: 2px;
+	}
+
+	input {
+		width: 100%;
+		min-width: 0;
+		padding: 0 4px;
+	}
+
+	td:last-child,
+	th:last-child {
+		width: 22px;
+	}
+}
+
+.csp-remove-row {
+	color: $danger;
+	text-decoration: none;
+}
+
+.csp-history {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 12px;
+
+	li {
+		margin-bottom: 4px;
+	}
+
+	time {
+		color: $muted;
+	}
+}
+
+// Rendelés lista oszlop.
+.column-csp_shipping {
+	width: 200px;
+}
+
+.csp-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	line-height: 1.3;
+
+	&.is-busy {
+		opacity: 0.5;
+	}
+
+	&__carrier {
+		font-size: 12px;
+		color: $muted;
+	}
+
+	&__tracking {
+		font-weight: 600;
+	}
+
+	&__point {
+		max-width: 190px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px;
+	}
+
+	&__message {
+		font-size: 12px;
+
+		&.is-error {
+			color: $danger;
+		}
+
+		&:empty {
+			display: none;
+		}
+	}
+}
+
+.csp-icon-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 1px solid $line;
+	border-radius: 4px;
+	background: #fff;
+	color: $info;
+	cursor: pointer;
+	text-decoration: none;
+
+	&:hover {
+		border-color: $info;
+	}
+
+	.dashicons {
+		font-size: 16px;
+		width: 16px;
+		height: 16px;
+	}
+}
+
+// Tömeges művelet folyamatjelző.
+.csp-bulk {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgb(0 0 0 / 45%);
+
+	&__dialog {
+		width: min(560px, calc(100vw - 32px));
+		max-height: calc(100vh - 64px);
+		display: flex;
+		flex-direction: column;
+		padding: 20px 24px;
+		border-radius: 8px;
+		background: #fff;
+		box-shadow: 0 16px 48px rgb(0 0 0 / 25%);
+
+		h2 {
+			margin: 0 0 12px;
+		}
+	}
+
+	&__bar {
+		height: 8px;
+		border-radius: 999px;
+		background: #f0f0f1;
+		overflow: hidden;
+
+		span {
+			display: block;
+			width: 0;
+			height: 100%;
+			background: $accent;
+			transition: width 0.2s ease;
+		}
+	}
+
+	&__progress {
+		margin: 8px 0;
+		color: $muted;
+	}
+
+	&__log {
+		flex: 1;
+		margin: 0 0 12px;
+		padding: 0;
+		overflow-y: auto;
+		list-style: none;
+		font-size: 12px;
+
+		li {
+			padding: 4px 0;
+			border-bottom: 1px solid #f0f0f1;
+		}
+
+		.is-error {
+			color: $danger;
+		}
+	}
+
+	&__actions {
+		text-align: right;
+	}
+}
+
+// Beállítások oldal.
+.csp-status-card {
+	max-width: 640px;
+	padding: 12px 16px;
+	border: 1px solid $line;
+	border-radius: 6px;
+	background: #fff;
+
+	p {
+		margin: 6px 0;
+	}
+}
+
+.csp-point-counts {
+	margin: 6px 0;
+	columns: 2;
+	font-size: 12px;
+	color: $muted;
+}
+
+.csp-js-result {
+	margin-left: 8px;
+
+	&.is-success {
+		color: #00701c;
+	}
+
+	&.is-error {
+		color: $danger;
+	}
+}
+
+.csp-log {
+	max-width: 960px;
+
+	.button {
+		margin-right: 6px;
+	}
+
+	&__recent {
+		margin-top: 12px;
+
+		summary {
+			cursor: pointer;
+			font-weight: 600;
+		}
+
+		pre {
+			max-height: 420px;
+			margin: 8px 0 0;
+			padding: 10px 12px;
+			overflow: auto;
+			border-radius: 4px;
+			background: #1d2327;
+			color: #f0f0f1;
+			font-size: 12px;
+			line-height: 1.5;
+			white-space: pre-wrap;
+			word-break: break-word;
+		}
+	}
+}
+
+.csp-mapping-table td {
+	padding: 4px 8px 4px 0;
+}
+
+// Zóna díjszabály táblázat.
+.csp-cost-rules {
+	max-width: 440px;
+
+	&__table {
+		margin-bottom: 8px;
+
+		th,
+		td {
+			padding: 6px 8px;
+			vertical-align: middle;
+		}
+
+		input {
+			width: 100%;
+		}
+	}
+
+	&__actions {
+		width: 24px;
+		text-align: center;
+	}
+
+	&__remove {
+		color: $danger;
+	}
+}
+
+tr[hidden] {
+	display: none;
+}

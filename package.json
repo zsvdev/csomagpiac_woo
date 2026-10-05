@@ -1,0 +1,30 @@
+{
+  "name": "csomagpiac-woocommerce",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "lint:js": "wp-scripts lint-js src",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+    "plugin-zip": "wp-scripts plugin-zip"
+  },
+  "devDependencies": {
+    "@woocommerce/dependency-extraction-webpack-plugin": "^2.0.0",
+    "@wordpress/scripts": "^30.0.0"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3"
+  },
+  "description": "Csomagpiac for WooCommerce",
+  "files": [
+    "csomagpiac-woocommerce_plugin.php",
+    "uninstall.php",
+    "readme.txt",
+    "includes",
+    "build",
+    "languages",
+    "vendor"
+  ]
+}

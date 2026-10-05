@@ -1,241 +1,1542 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# This file is distributed under the same license as the Csomagpiac for WooCommerce package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Csomagpiac for WooCommerce 2.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-04-17 14:01+0200\n"
+"POT-Creation-Date: 2026-10-05 13:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: csomagpiac-woocommerce_plugin.php:45
-msgid "Cloning this object is forbidden."
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:50
-msgid "Unserializing instances of this class is forbidden."
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:113
-msgid "Are you sure to delete?"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:341 csomagpiac-woocommerce_plugin.php:347
-msgid "Please select a pick-up point or choose a different shipping method."
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:432 csomagpiac-woocommerce_plugin.php:443
-#: csomagpiac-woocommerce_plugin.php:478
-msgid "Csomagpiac Shipping"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:433
-msgid "Custom Shipping Method for Csomagpiac"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:469 csomagpiac-woocommerce_plugin.php:679
-#: csomagpiac-woocommerce_plugin.php:760
-msgid "Enable"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:476 csomagpiac-woocommerce_plugin.php:686
-#: csomagpiac-woocommerce_plugin.php:767
-msgid "Title"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:482
-msgid "Default parcel weight (kg)"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:488
-msgid "API Token"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:494
-msgid "Developer mode"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:500
-msgid "Default shipping cost"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:503
+#. translators: %s: current PHP version
+#: csomagpiac-woocommerce_plugin.php:34
+#, php-format
 msgid ""
-"Default price for Csomagpiac shipping. Applied when has no other condition."
+"Csomagpiac for WooCommerce requires PHP 8.1 or newer. Your server runs PHP "
+"%s."
 msgstr ""
 
-#: csomagpiac-woocommerce_plugin.php:507
-msgid "Cost by weight"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:509
-msgid "Cost by weight apply on door to door delivery"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:513
-msgid "Pickup location"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:652 csomagpiac-woocommerce_plugin.php:662
-#: csomagpiac-woocommerce_plugin.php:688
-msgid "Csomagpiac DPD csomagpont"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:653
-msgid "Custom Shipping Method for Csomagpiac DPD csomagpont"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:692 csomagpiac-woocommerce_plugin.php:773
-msgid "Cost"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:734 csomagpiac-woocommerce_plugin.php:744
-#: csomagpiac-woocommerce_plugin.php:769
-msgid "Csomagpiac Sameday easybox"
-msgstr ""
-
-#: csomagpiac-woocommerce_plugin.php:735
-msgid "Custom Shipping Method for Csomagpiac Sameday easybox"
-msgstr ""
-
-#: inc/class-admin.php:23
-msgid "Csomagpiac generate shipping labels"
-msgstr ""
-
-#: inc/class-admin.php:24
-msgid "Csomagpiac print shipping labels"
-msgstr ""
-
-#: inc/class-admin.php:38
-msgid "Generate shipping labels"
-msgstr ""
-
-#: inc/class-admin.php:39
-msgid "Print shipping labels"
-msgstr ""
-
-#: inc/class-admin.php:93
-msgid "No labels to print"
-msgstr ""
-
-#: inc/class-admin.php:193
-msgid "Shipping"
-msgstr ""
-
-#: inc/class-admin.php:242
-msgid "Csomagpiac shipping info"
-msgstr ""
-
-#: inc/class-admin.php:292
-msgid "Selected shipping method"
-msgstr ""
-
-#: inc/class-admin.php:300
-msgid "Selected pickup point"
-msgstr ""
-
-#: inc/class-admin.php:302
-msgid "Change pick-up point"
-msgstr ""
-
-#: inc/class-csp.php:120
-msgid "Missing API token"
-msgstr ""
-
-#: inc/class-csp.php:225
-msgid "You do not have sufficient permissions to access this page."
-msgstr ""
-
-#: inc/class-csp.php:394
-msgid "Label already printed"
-msgstr ""
-
-#: inc/class-csp.php:493
+#. translators: %s: list of carriers
+#: includes/Admin/AdminAjax.php:45
 #, php-format
-msgid "Unable to create shipping label. Error code: %s"
+msgid "Connected. Enabled carriers: %s"
 msgstr ""
 
-#: inc/class-csp.php:519
+#. translators: %s: number of pickup points
+#: includes/Admin/AdminAjax.php:69
 #, php-format
-msgid "Unable to download shipping label. Error code: %s"
+msgid "%s pickup points synced."
 msgstr ""
 
-#: inc/class-csp.php:531
-msgid "Label complete. Refresh page to load."
+#: includes/Admin/AdminAjax.php:85
+msgid "Order not found."
 msgstr ""
 
-#: inc/class-csp.php:532
+#: includes/Admin/AdminAjax.php:115 includes/Orders/ShipmentService.php:104
+msgid "Unexpected error. Details are in the Csomagpiac log."
+msgstr ""
+
+#: includes/Admin/AdminAjax.php:154
+msgid "Saved."
+msgstr ""
+
+#: includes/Admin/AdminAjax.php:190
+msgid "Unknown action."
+msgstr ""
+
+#: includes/Admin/AdminAjax.php:198 includes/Checkout/ClassicCheckout.php:99
+msgid "Your session has expired. Please reload the page."
+msgstr ""
+
+#: includes/Admin/AdminAjax.php:202 includes/Admin/LogPage.php:125
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/Admin/LogPage.php:48 includes/Admin/SettingsTab.php:40
+#: includes/Admin/SettingsTab.php:50
+msgid "Log"
+msgstr ""
+
+#: includes/Admin/LogPage.php:52
+msgid ""
+"Logging is turned off in WooCommerce (WooCommerce → Status → Logs → "
+"Settings), so no entries are recorded."
+msgstr ""
+
+#. translators: %d: number of errors
+#: includes/Admin/LogPage.php:57
 #, php-format
-msgid "Pdf label complete: %s"
+msgid "%d error or warning in the last 7 days"
+msgid_plural "%d errors or warnings in the last 7 days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/LogPage.php:60
+msgid "No errors in the last 7 days"
 msgstr ""
 
-#: inc/class-csp.php:571
-msgid "Label deleted. Refresh page."
+#. translators: %d: number of days
+#: includes/Admin/LogPage.php:68
+#, php-format
+msgid ""
+"Entries are kept for %d days (WooCommerce log retention). Send the "
+"downloaded file to Csomagpiac support when reporting a problem; the API "
+"token is never included."
 msgstr ""
 
-#: inc/class-helper.php:45 views/checkout/location.php:72
-msgid "Modify"
+#: includes/Admin/LogPage.php:75
+msgid "Download log"
 msgstr ""
 
-#: inc/class-helper.php:54
-msgid "Get label"
+#: includes/Admin/LogPage.php:76
+msgid "Delete all Csomagpiac log entries?"
 msgstr ""
 
-#: inc/class-helper.php:84
-msgid "Label"
+#: includes/Admin/LogPage.php:76
+msgid "Clear log"
 msgstr ""
 
-#: inc/class-helper.php:108 inc/class-helper.php:119
-msgid "DPD"
+#: includes/Admin/LogPage.php:78
+msgid "Open in WooCommerce logs"
 msgstr ""
 
-#: inc/class-helper.php:109 inc/class-helper.php:120
-msgid "Easybox"
+#: includes/Admin/LogPage.php:83
+msgid "Latest entries"
 msgstr ""
 
-#: inc/class-helper.php:110 inc/class-helper.php:121
+#: includes/Admin/LogPage.php:87
+msgid "The log is empty."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:66
+msgid "Delete this shipment from Csomagpiac? The label becomes invalid."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:67 includes/Admin/SettingsPage.php:61
+msgid "Working…"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:68 includes/Admin/SettingsPage.php:62
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:69 includes/Admin/OrdersList.php:61
+#: includes/Admin/OrdersList.php:66
 msgid "Csomagpiac"
 msgstr ""
 
-#: views/admin/detailed-cost.php:23 views/admin/detailed-cost.php:33
-#: views/admin/detailed-cost.php:51
-msgid "Weight"
+#: includes/Admin/OrderMetabox.php:70
+msgid "Creating labels"
 msgstr ""
 
-#: views/admin/detailed-cost.php:24
-msgid "Shipping price"
+#: includes/Admin/OrderMetabox.php:71
+msgid "Sending shipment data"
 msgstr ""
 
-#: views/admin/detailed-cost.php:33 views/admin/detailed-cost.php:51
-msgid "greater than"
+#: includes/Admin/OrderMetabox.php:72
+msgid "Refreshing shipment statuses"
 msgstr ""
 
-#: views/admin/detailed-cost.php:34 views/admin/detailed-cost.php:53
-msgid "Price"
+#: includes/Admin/OrderMetabox.php:73
+msgid "Done"
 msgstr ""
 
-#: views/admin/detailed-cost.php:43
-msgid "Add new "
+#: includes/Admin/OrderMetabox.php:74
+msgid "Stop"
 msgstr ""
 
-#: views/admin/pickup-locations-select.php:45
-msgid "Refresh pickup points"
+#: includes/Admin/OrderMetabox.php:75 includes/Checkout/PickerAssets.php:54
+msgid "Close"
 msgstr ""
 
-#: views/checkout/location.php:13 views/checkout/location.php:15
-msgctxt "frontend"
+#: includes/Admin/OrderMetabox.php:76
+msgid "Print labels"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:77
+msgid "OK"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:78
+msgid "Failed"
+msgstr ""
+
+#. translators: 1: processed count, 2: total
+#: includes/Admin/OrderMetabox.php:80
+#, php-format
+msgid "%1$d / %2$d processed"
+msgstr ""
+
+#. translators: 1: successful count, 2: failed count
+#: includes/Admin/OrderMetabox.php:82
+#, php-format
+msgid "%1$d successful, %2$d failed."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:83
+msgid "Order"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:84
+msgid "No events yet."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:85
+msgid "A shipment can contain at most 99 boxes."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:95
+msgid "Csomagpiac shipping"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:124
+msgid "This order does not use a Csomagpiac shipping method."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:156 includes/Admin/OrdersList.php:115
+msgid "Sent"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:158
+msgid "Not sent yet"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:172 includes/Checkout/ClassicCheckout.php:74
+#: includes/Checkout/OrderDisplay.php:48 includes/Checkout/OrderDisplay.php:72
+#: includes/Checkout/OrderDisplay.php:89 includes/Checkout/PickerAssets.php:46
 msgid "Pickup point"
 msgstr ""
 
-#: views/checkout/location.php:19
-msgid "Select a pick-up point"
+#: includes/Admin/OrderMetabox.php:179
+msgid "No pickup point selected."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:182 includes/Checkout/PickerAssets.php:48
+msgid "Change"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:182
+msgid "Choose on map"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:198
+msgid "Pickup address"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:208
+msgid "Cash on delivery (Ft)"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:209 includes/Admin/SettingsTab.php:194
+msgid "None"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:210
+msgid "Leave empty to use the order total for cash on delivery payments."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:217
+#: includes/Shipping/AbstractCspMethod.php:138
+msgid "Drop off at a parcel locker"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:219
+msgid "Single package only."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:233 includes/Admin/OrderMetabox.php:348
+#: includes/Admin/OrdersList.php:128
+msgid "Create label"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:234 includes/Admin/OrdersList.php:156
+msgid "Send data only"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:236
+msgid ""
+"Changes in this box are saved automatically when you create the label or "
+"send the data."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:247
+msgid "Packages (kg)"
+msgstr ""
+
+#. translators: %d: package number
+#: includes/Admin/OrderMetabox.php:251
+#, php-format
+msgid "Package #%d weight"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:253
+msgid "Remove package"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:259
+msgid "+ Add package"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:261
+msgid "This shipping method allows a single package."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:273
+msgid "Boxes"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:277
+msgid "kg"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:278
+msgid "L"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:279
+msgid "W"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:280
+msgid "H"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:287
+msgid "Weight (kg)"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:288
+msgid "Length (cm)"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:289
+msgid "Width (cm)"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:290
+msgid "Height (cm)"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:291
+msgid "Remove box"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:296
+msgid "+ Add box"
+msgstr ""
+
+#. translators: %s: max weight
+#: includes/Admin/OrderMetabox.php:302
+#, php-format
+msgid "Dimensions in cm. Max. %s kg per box."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:317
+msgid "Tracking number"
+msgstr ""
+
+#. translators: %s: Csomagpiac identifier
+#: includes/Admin/OrderMetabox.php:320
+#, php-format
+msgid "Csomagpiac ID: %s"
+msgstr ""
+
+#. translators: %s: date
+#: includes/Admin/OrderMetabox.php:323
+#, php-format
+msgid "Status updated: %s"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:344 includes/Admin/OrdersList.php:122
+msgid "Print label"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:346
+msgid "Hand over & create label"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:350 includes/Admin/OrdersList.php:135
+msgid "Refresh status"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:354
+msgid "Show history"
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php:357
+msgid "Delete shipment"
+msgstr ""
+
+#: includes/Admin/OrdersList.php:146
+msgid "No pickup point"
+msgstr ""
+
+#: includes/Admin/OrdersList.php:152
+msgid "Label"
+msgstr ""
+
+#: includes/Admin/OrdersList.php:157
+msgid "Data"
+msgstr ""
+
+#: includes/Admin/OrdersList.php:173
+msgid "Csomagpiac: create labels"
+msgstr ""
+
+#: includes/Admin/OrdersList.php:174
+msgid "Csomagpiac: print labels"
+msgstr ""
+
+#: includes/Admin/OrdersList.php:175
+msgid "Csomagpiac: send data only"
+msgstr ""
+
+#: includes/Admin/OrdersList.php:176
+msgid "Csomagpiac: refresh statuses"
+msgstr ""
+
+#. translators: 1: successful count, 2: failed count
+#: includes/Admin/OrdersList.php:226
+#, php-format
+msgid "Csomagpiac: %1$d successful, %2$d failed."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:108
+msgid "The Csomagpiac log has been cleared."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:123
+msgid "Csomagpiac for WooCommerce:"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:124
+msgid "add your API token to start shipping."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:126
+msgid "Set up"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:36
+msgid "General"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:37
+msgid "Pickup points & map"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:38
+msgid "Pannon XP"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:39
+msgid "Tracking & statuses"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:52
+msgid ""
+"Errors and important events of the plugin (API errors, label creation, "
+"synchronisation, failed checkouts) are logged here."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:60
+msgid "Detailed logging"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:61
+msgid ""
+"Also log every API request and response (for troubleshooting; the API token "
+"is never logged, but shipment data including the recipient's contact details "
+"is). Turn it off when no longer needed."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:82
+msgid "Connection"
+msgstr ""
+
+#. translators: %s: link to the Csomagpiac customer portal
+#: includes/Admin/SettingsTab.php:86
+#, php-format
+msgid ""
+"Generate an API token in the Csomagpiac customer portal (%s) and paste it "
+"here."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:92
+msgid "API token"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:100 includes/Admin/SettingsTab.php:468
+msgid "Test mode"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:101
+msgid "Connect to the Csomagpiac demo system (demo.csomagpiac.hu)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:115
+msgid "Shipping"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:120
+msgid "Default pickup address"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:121
+msgid "Where the courier collects the parcels. Can be changed per order."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:128
+msgid "Default from the Csomagpiac account"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:131
+msgid "Default parcel weight (kg)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:132
+msgid "Used when the products have no weight."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:143
+msgid "Shop ID"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:144
+msgid ""
+"Any name. Needed when several shops use the same Csomagpiac account: it "
+"keeps their order numbers apart."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:151
+msgid "Customer note"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:152
+msgid "Do not send the customer's order note to the courier"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:158
+msgid "Label format"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:163
+msgid "A6 – for label printers"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:164
+msgid "A4 page"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:168
+msgid "Bulk printing"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:173
+msgid "4 labels on one A4 sheet"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:174
+msgid "One label per page"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:182
+msgid "Prices"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:184
+msgid ""
+"The prices of the shipping methods are set per shipping zone (WooCommerce → "
+"Settings → Shipping)."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:188
+msgid "Tax status"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:193
+msgid "Taxable"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:198
+msgid "Prices include tax"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:199
+msgid "The shipping prices and cash on delivery fees entered are gross amounts"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:205
+msgid "Cash on delivery payment methods"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:206
+msgid ""
+"The cash on delivery fee is added and the order total is collected by the "
+"courier for these payment methods."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:220
+msgid "Uninstall"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:225
+msgid "Remove data"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:226
+msgid ""
+"Delete the settings, pickup points and labels when the plugin is deleted "
+"(order data is kept)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:246
+msgid "Pickup points"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:248
+msgid ""
+"The pickup points of the carriers enabled in your account are downloaded "
+"daily and stored in your shop, so the checkout map is fast and never exposes "
+"your API token."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:260
+msgid "Map"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:262
+msgid ""
+"By default the map uses OpenStreetMap tiles. For a busy shop, use a tile "
+"provider that allows commercial use (e.g. MapTiler, Stadia Maps) and enter "
+"its tile URL here. Map tiles are loaded from the provider by the customer's "
+"browser – mention it in your privacy policy."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:266
+msgid "Tile URL"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:274
+msgid "Attribution"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:275
+msgid ""
+"Shown in the corner of the map, as required by the tile provider. HTML links "
+"are allowed."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:302
+msgid "Box"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:307
+msgid "Pannon XP large parcels"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:309
+msgid ""
+"Pannon XP delivers boxes up to 39 kg to the door, the next working day. Each "
+"order is sent as one box by default (split into several boxes if it is "
+"heavier); the boxes can be edited on the order screen before the label is "
+"created."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:317
+msgid "Item category"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:324
+msgid "Default box length (cm)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:325
+msgid "Used when the products have no dimensions."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:333
+msgid "Default box width (cm)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:340
+msgid "Default box height (cm)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:347
+msgid "Minimum box weight (kg)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:348
+msgid "The box weight never goes below this value (packaging included)."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:356
+msgid "SMS notification"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:357
+msgid "Pannon XP sends an SMS to the recipient before delivery"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:375
+msgid "Tracking in emails"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:380
+msgid "Emails"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:381
+msgid ""
+"The tracking text is added to these WooCommerce emails once the shipment "
+"exists."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:391
+msgid "Tracking text"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:392
+msgid "Use {trackinglink} where the tracking link should appear."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:403
+msgid "Shipment status sync"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:405
+msgid ""
+"The shipment statuses of the last 60 days are refreshed automatically, and "
+"the order status can follow them."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:409
+msgid "Automatic sync"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:414
+msgid "Disabled"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:415
+msgid "Once a day"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:416
+msgid "Twice a day"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:417
+msgid "Every hour"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:421
+msgid "Skip orders with status"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:422
+msgid "Orders with these statuses are not synced."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:432
+msgid "Order status by shipment status"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:453 includes/Admin/SettingsTab.php:511
+msgid "Status"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:457
+msgid "Not connected"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:458
+msgid "Save your API token to connect."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:460
+msgid "Connection failed"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:466
+msgid "Connected"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:472
+msgid "Enabled carriers:"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/Admin/SettingsTab.php:480
+#, php-format
+msgid "Account data refreshed: %s"
+msgstr ""
+
+#. translators: %s: error
+#: includes/Admin/SettingsTab.php:486 includes/Admin/SettingsTab.php:540
+#, php-format
+msgid "Last error: %s"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:492
+msgid "Test connection & refresh account data"
+msgstr ""
+
+#. translators: %s: number of pickup points
+#: includes/Admin/SettingsTab.php:517
+#, php-format
+msgid "%s pickup point"
+msgid_plural "%s pickup points"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/SettingsTab.php:520
+msgid "No pickup points yet"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/Admin/SettingsTab.php:535
+#, php-format
+msgid "Last sync: %s"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:536
+msgid "Not synced yet."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:544
+msgid "Sync pickup points now"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:561
+msgid "Availability"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:565
+msgid "Enabled in your account"
+msgstr ""
+
+#. translators: 1: max weight, 2: max length, 3: max width, 4: max height, 5: max cash on delivery
+#: includes/Admin/SettingsTab.php:571
+#, php-format
+msgid ""
+"Limits per box: %1$s kg, %2$s × %3$s × %4$s cm. Cash on delivery up to %5$s "
+"Ft."
+msgstr ""
+
+#. translators: %s: link to shipping zones
+#: includes/Admin/SettingsTab.php:585
+#, php-format
+msgid "Add the \"Csomagpiac – Pannon XP\" method to a shipping zone in %s."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:586
+msgid "WooCommerce → Settings → Shipping"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:591
+msgid "Not enabled in your account"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:592
+msgid ""
+"Ask Csomagpiac to enable large parcel (Pannon XP) shipping for your account, "
+"then refresh the account data on the General tab."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php:617
+msgid "— Do not change —"
+msgstr ""
+
+#: includes/Admin/ShippingZoneAssets.php:36
+#: includes/Shipping/AbstractCspMethod.php:183
+msgid "Remove rule"
+msgstr ""
+
+#: includes/Api/Client.php:82
+msgid "The label could not be downloaded."
+msgstr ""
+
+#: includes/Api/Client.php:107
+msgid "Unexpected response from Csomagpiac."
+msgstr ""
+
+#: includes/Api/Client.php:120
+msgid "The Csomagpiac API token is not set."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Api/Client.php:153
+#, php-format
+msgid "Could not connect to Csomagpiac: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/Api/Client.php:178
+#, php-format
+msgid "Csomagpiac API error (HTTP %d)."
+msgstr ""
+
+#: includes/Api/Client.php:188
+msgid "The Csomagpiac API token is invalid or has been revoked."
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:87
+#: includes/Carriers/CarrierRegistry.php:158
+#: includes/Carriers/CarrierRegistry.php:159
+msgid "DPD Pickup point"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:88
+#: includes/Carriers/CarrierRegistry.php:214
+#: includes/Carriers/CarrierRegistry.php:215
+msgid "Sameday easybox"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:89
+msgid "Post office"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:90
+#: includes/Carriers/CarrierRegistry.php:92
+#: includes/Carriers/CarrierRegistry.php:93
+msgid "PostaPont"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:91
+#: includes/Carriers/CarrierRegistry.php:191
+#: includes/Carriers/CarrierRegistry.php:192
+msgid "MPL parcel locker"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:94
+#: includes/Carriers/CarrierRegistry.php:170
+msgid "Foxpost parcel locker"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:95
+msgid "Packeta Z-BOX"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:96
+msgid "Packeta Z-Point"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:109
+msgid "Csomagpiac home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:110
+msgid "Home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:116
+#: includes/Carriers/CarrierRegistry.php:117
+msgid "DPD home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:127
+#: includes/Carriers/CarrierRegistry.php:128
+msgid "MPL home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:139
+#: includes/Carriers/CarrierRegistry.php:140
+msgid "Sameday home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:151
+msgid "Pannon XP large parcel delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:152
+msgid "Pannon XP home delivery"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:169
+msgid "Foxpost parcel locker / pickup point"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:180
+#: includes/Carriers/CarrierRegistry.php:181
+msgid "MPL PostaPont"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:203
+msgid "MPL post office (poste restante)"
+msgstr ""
+
+#: includes/Carriers/CarrierRegistry.php:204
+msgid "Pick up at the post office"
+msgstr ""
+
+#: includes/Checkout/BlocksCheckout.php:57
+msgid "Selected pickup points by shipping method."
+msgstr ""
+
+#: includes/Checkout/BlocksCheckout.php:92
+#: includes/Checkout/ClassicCheckout.php:106
+msgid "Invalid shipping method."
+msgstr ""
+
+#: includes/Checkout/BlocksCheckout.php:101
+#: includes/Checkout/ClassicCheckout.php:112
+#: includes/Orders/ShipmentService.php:460
+msgid "This pickup point is not available for the selected shipping method."
+msgstr ""
+
+#: includes/Checkout/ClassicCheckout.php:88
+msgid "Loading the pickup point selector…"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:45
+msgid "Choose a pickup point"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:47
+msgid "Choose a pickup point on the map"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:49
+msgid "Please choose a pickup point for the selected shipping method."
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:50
+msgid "Postcode, city or address"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:51
+msgid "Search pickup points"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:52
+msgid "My location"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:53
+msgid ""
+"Your location could not be determined. Search by postcode or city instead."
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:55
+msgid "Loading pickup points…"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:56
+msgid "The pickup points could not be loaded. Please try again."
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:57
+msgid "No pickup points are available for this shipping method yet."
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:58
+msgid "No pickup point matches your search."
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:59
+msgid "No pickup points in this area. Zoom out or search."
+msgstr ""
+
+#. translators: %d: number of results
+#: includes/Checkout/PickerAssets.php:61
+#, php-format
+msgid "%d results"
+msgstr ""
+
+#. translators: %d: number of pickup points
+#: includes/Checkout/PickerAssets.php:63
+#, php-format
+msgid "%d pickup points in this area"
+msgstr ""
+
+#. translators: %d: number of listed items
+#: includes/Checkout/PickerAssets.php:65
+#, php-format
+msgid "(first %d shown)"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:66
+msgid "Choose"
+msgstr ""
+
+#. translators: %s: pickup point name
+#: includes/Checkout/PickerAssets.php:68
+#, php-format
+msgid "Choose %s"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:69
+msgid "Choose this point"
+msgstr ""
+
+#. translators: %s: pickup point name
+#: includes/Checkout/PickerAssets.php:71
+#, php-format
+msgid "Show %s on the map"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:72
+msgid "Selected"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:73
+msgid "Saving…"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:74
+msgid "The pickup point could not be saved. Please try again."
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:75
+msgid "Opening hours"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:76
+msgid "closed"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:78
+msgid "Monday"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:79
+msgid "Tuesday"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:80
+msgid "Wednesday"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:81
+msgid "Thursday"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:82
+msgid "Friday"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:83
+msgid "Saturday"
+msgstr ""
+
+#: includes/Checkout/PickerAssets.php:84
+msgid "Sunday"
+msgstr ""
+
+#: includes/Checkout/SelectedPoint.php:116
+msgid ""
+"Please choose a pickup point for the selected shipping method, or choose a "
+"different shipping method."
+msgstr ""
+
+#: includes/Labels/LabelStorage.php:67
+msgid ""
+"The label could not be saved. Check that the uploads folder is writable."
+msgstr ""
+
+#: includes/Labels/LabelStorage.php:149
+msgid "You are not allowed to download shipping labels."
+msgstr ""
+
+#: includes/Labels/LabelStorage.php:169
+msgid "No printable label was found for the selected orders."
+msgstr ""
+
+#: includes/Labels/LabelStorage.php:179
+msgid "The labels could not be merged into one PDF."
+msgstr ""
+
+#: includes/Orders/LargePayloadBuilder.php:80
+msgid "Add at least one box."
+msgstr ""
+
+#. translators: %d: maximum number of boxes
+#: includes/Orders/LargePayloadBuilder.php:144
+#, php-format
+msgid "A shipment can contain at most %d boxes."
+msgstr ""
+
+#. translators: %d: box number
+#: includes/Orders/LargePayloadBuilder.php:159
+#, php-format
+msgid "Box #%d: weight and all dimensions are required."
+msgstr ""
+
+#. translators: 1: box number, 2: limit, 3: unit
+#: includes/Orders/LargePayloadBuilder.php:166
+#, php-format
+msgid "Box #%1$d exceeds the carrier limit (%2$s %3$s)."
+msgstr ""
+
+#. translators: %s: order number
+#: includes/Orders/LargePayloadBuilder.php:180
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: includes/Orders/ParcelPayloadBuilder.php:39
+msgid "No pickup point is selected for this order."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:77
+msgid "This order has no Csomagpiac shipping method."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:83
+msgid "The label has already been created for this order."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Orders/ShipmentService.php:93
+#: includes/Orders/ShipmentService.php:258
+#, php-format
+msgid "Csomagpiac: the shipment could not be created. %s"
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:154
+#: includes/Orders/ShipmentService.php:283
+msgid "Csomagpiac did not return a shipment identifier."
+msgstr ""
+
+#. translators: %s: shipment identifier
+#: includes/Orders/ShipmentService.php:172
+#, php-format
+msgid "Csomagpiac: shipment data sent (%s)."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:176
+msgid "The shipment data has been sent to Csomagpiac."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:195
+msgid "The shipment data has already been sent."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:208
+msgid ""
+"Csomagpiac: this order had already been recorded; the existing shipment was "
+"linked."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Orders/ShipmentService.php:215
+#, php-format
+msgid ""
+"The shipment was recorded, but Pannon XP did not accept it yet: %s You can "
+"retry with \"Create label\"."
+msgstr ""
+
+#. translators: %s: shipment identifier
+#: includes/Orders/ShipmentService.php:223
+#, php-format
+msgid "Csomagpiac: Pannon XP shipment recorded (%s)."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:226
+msgid ""
+"The shipment has been recorded in Csomagpiac. Create the label to hand it "
+"over to Pannon XP."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:243
+msgid "There is no recorded Pannon XP shipment for this order."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Orders/ShipmentService.php:314
+#, php-format
+msgid ""
+"Csomagpiac: the shipment was recorded, but the label could not be "
+"downloaded. %s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Orders/ShipmentService.php:319
+#, php-format
+msgid ""
+"The shipment was recorded, but the label could not be downloaded: %s Try "
+"\"Create label\" again later."
+msgstr ""
+
+#. translators: %s: tracking number
+#: includes/Orders/ShipmentService.php:327
+#, php-format
+msgid "Csomagpiac: label created (%s)."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:332
+msgid "The label is ready."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:344
+#: includes/Orders/ShipmentService.php:366
+msgid "There is no shipment for this order."
+msgstr ""
+
+#. translators: %s: shipment identifier
+#: includes/Orders/ShipmentService.php:390
+#, php-format
+msgid "Csomagpiac: shipment %s deleted."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:395
+msgid "The shipment has been deleted."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:450
+msgid "This order is not shipped to a pickup point."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:454
+msgid "The pickup point cannot be changed after the shipment has been sent."
+msgstr ""
+
+#. translators: %s: pickup point name
+#: includes/Orders/ShipmentService.php:466
+#, php-format
+msgid "Csomagpiac: pickup point changed to %s."
+msgstr ""
+
+#: includes/Orders/ShipmentService.php:469
+msgid "The pickup point has been changed."
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:51 includes/Orders/ShipmentStatus.php:53
+msgid "Data sent"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:52
+msgid "Label printed"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:54
+msgid "In transit"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:55
+msgid "Delivered"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:56
+msgid "Processed"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:57
+msgid "Returned"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:58
+msgid "Cancelled"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:59
+msgid "Invoiced"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:60
+msgid "Closed"
+msgstr ""
+
+#: includes/Orders/ShipmentStatus.php:61
+msgid "Marked for deletion"
+msgstr ""
+
+#. translators: %d: status ID
+#: includes/Orders/ShipmentStatus.php:68
+#, php-format
+msgid "Unknown (%d)"
+msgstr ""
+
+#: includes/Orders/StatusSync.php:158
+msgid "None of the selected orders has a Csomagpiac shipment."
+msgstr ""
+
+#. translators: %d: number of updated shipments
+#: includes/Orders/StatusSync.php:191
+#, php-format
+msgid "%d shipment status checked."
+msgid_plural "%d shipment statuses checked."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: shipment status
+#: includes/Orders/StatusSync.php:273
+#, php-format
+msgid "Csomagpiac: order status updated by shipment status \"%s\"."
+msgstr ""
+
+#: includes/Plugin.php:133
+msgid ""
+"Csomagpiac for WooCommerce requires WooCommerce to be installed and active."
+msgstr ""
+
+#: includes/Plugin.php:145
+msgid "Settings"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:53
+msgid "Title"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:55
+msgid "The name of the shipping method shown to the customer at checkout."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:60
+msgid "Base cost"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:63
+msgid "Applied when no weight or cart total rule matches."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:68
+msgid "Calculate cost by"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:73
+msgid "Base cost only"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:74
+msgid "Cart weight"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:75
+msgid "Cart total"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:76
+msgid "Weight and cart total – the lower price wins"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:77
+msgid "Weight and cart total – the higher price wins"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:81
+msgid "Price by weight"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:86
+msgid ""
+"Above the given weight the given price applies. The rule with the highest "
+"matching limit wins."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:90
+msgid "Price by cart total"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:95
+msgid ""
+"Above the given cart total (gross, after discounts) the given price applies."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:99
+msgid "Free shipping above"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:101
+msgid "Off"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:102
+msgid ""
+"Shipping is free when the cart total reaches this amount. Leave empty to "
+"disable."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:107
+msgid "Free shipping coupons"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:108
+msgid "Coupons that grant free shipping make this method free"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:113
+msgid "Maximum cart weight"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:115
+msgid "No limit"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:116
+msgid "Hide this method when the cart is heavier. Leave empty for no limit."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:125 includes/Shipping/CodFee.php:52
+msgid "Cash on delivery fee"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:128
+msgid ""
+"Added as a fee when the customer pays on delivery with this shipping method."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:139
+msgid "Ship orders with this method from a parcel locker by default"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:143
+msgid ""
+"Any MPL business parcel up to 20 kg, 50 × 31 × 35 cm (size L), value and "
+"cash on delivery up to 400,000 Ft, single package. Can be changed per order "
+"until the label is created."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:144
+msgid ""
+"Maximum 20 kg and 39 × 44 × 47 cm. Can be changed per order until the label "
+"is created."
+msgstr ""
+
+#. translators: %s: unit
+#: includes/Shipping/AbstractCspMethod.php:173
+#, php-format
+msgid "Above (%s)"
+msgstr ""
+
+#. translators: %s: currency
+#: includes/Shipping/AbstractCspMethod.php:174
+#, php-format
+msgid "Price (%s)"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:188
+msgid "Add rule"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:338
+msgid ""
+"Delivery to a pickup point or parcel locker. Customers choose the point on a "
+"map at checkout."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:339
+msgid "Large parcel home delivery (max. 39 kg per box) via Csomagpiac."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:340
+msgid "Home delivery via Csomagpiac."
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php:344
+msgid ""
+"This carrier is not enabled in your Csomagpiac account, so the method is "
+"hidden at checkout."
 msgstr ""
