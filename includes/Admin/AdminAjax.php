@@ -24,6 +24,7 @@ final class AdminAjax {
 	public function register(): void {
 		add_action( 'wp_ajax_csp_refresh_account', array( $this, 'refresh_account' ) );
 		add_action( 'wp_ajax_csp_sync_points', array( $this, 'sync_points' ) );
+		add_action( 'wp_ajax_csp_sync_statuses', array( $this, 'sync_statuses' ) );
 		add_action( 'wp_ajax_csp_shipment', array( $this, 'shipment' ) );
 	}
 
@@ -70,6 +71,32 @@ final class AdminAjax {
 				'reload'  => true,
 			)
 		);
+	}
+
+	public function sync_statuses(): void {
+		$this->authorize( self::SETTINGS_NONCE, 'manage_woocommerce' );
+
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		}
+
+		try {
+			$result = $this->plugin->status_sync()->run_now();
+		} catch ( \Throwable $e ) {
+			$this->plugin->logger()->exception( $e, 'Manual status sync' );
+			wp_send_json_error( array( 'message' => $e->getMessage() ) );
+		}
+
+		$payload = array(
+			'message' => $result['message'],
+			'reload'  => true,
+		);
+
+		if ( $result['success'] ) {
+			wp_send_json_success( $payload );
+		}
+
+		wp_send_json_error( $payload );
 	}
 
 	/**

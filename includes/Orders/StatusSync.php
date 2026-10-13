@@ -91,35 +91,71 @@ final class StatusSync {
 	/**
 	 * A szinkronizálandó (még le nem zárt küldeményű) rendelések.
 	 *
+	 * A `meta_query`-t a régi (posts táblás) rendeléstároló figyelmen kívül hagyja, ezért a küldemény
+	 * azonosítóra a mindkét tároló által ismert meta_key / meta_compare szűr, a lezárt állapotokra pedig PHP.
+	 *
 	 * @return array<int, int>
 	 */
 	public function pending_order_ids(): array {
 		$excluded = array_map( static fn ( $status ) => (string) $status, $this->settings->get_array( 'status_sync_excluded' ) );
 		$statuses = array_diff( array_keys( wc_get_order_statuses() ), $excluded );
 
-		return array_map(
-			'intval',
-			(array) wc_get_orders(
-				array(
-					'limit'        => -1,
-					'return'       => 'ids',
-					'status'       => array_values( $statuses ),
-					'date_created' => '>' . ( time() - self::MAX_AGE_DAYS * DAY_IN_SECONDS ),
-					'meta_query'   => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_query
-						'relation' => 'AND',
-						array(
-							'key'     => OrderShipment::META_IDENT,
-							'compare' => 'EXISTS',
-						),
-						array(
-							'key'     => OrderShipment::META_STATUS,
-							'value'   => array_map( 'strval', ShipmentStatus::FINAL ),
-							'compare' => 'NOT IN',
-						),
-					),
-				)
+		if ( ! $statuses ) {
+			return array();
+		}
+
+		$ids = (array) wc_get_orders(
+			array(
+				'type'         => 'shop_order',
+				'limit'        => -1,
+				'return'       => 'ids',
+				'status'       => array_values( $statuses ),
+				'date_created' => '>' . ( time() - self::MAX_AGE_DAYS * DAY_IN_SECONDS ),
+				'meta_key'     => OrderShipment::META_IDENT, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'   => '', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'meta_compare' => '!=',
 			)
 		);
+
+		$pending = array();
+
+		foreach ( $ids as $order_id ) {
+			$order = wc_get_order( $order_id );
+
+			if ( $order instanceof \WC_Order && OrderShipment::of( $order )->exists() && ! ShipmentStatus::is_final( OrderShipment::of( $order )->status() ) ) {
+				$pending[] = (int) $order_id;
+			}
+		}
+
+		return $pending;
+	}
+
+	/**
+	 * Kézi indítás a beállítások oldalról: az ütemezett futással azonos kört járja be.
+	 *
+	 * @return array{success: bool, message: string, updated: int, checked: int}
+	 */
+	public function run_now(): array {
+		$ids = $this->pending_order_ids();
+
+		if ( ! $ids ) {
+			update_option( 'csp_status_sync_last_run', time(), false );
+
+			return array(
+				'success' => true,
+				'message' => __( 'There are no open shipments to sync.', 'csomagpiac-woocommerce' ),
+				'updated' => 0,
+				'checked' => 0,
+			);
+		}
+
+		$result = $this->sync( $ids );
+		\Csomagpiac\WooCommerce\Plugin::instance()->logger()->log_level(
+			$result['success'] ? 'info' : 'error',
+			sprintf( 'Manual status sync: %d orders checked – %s', count( $ids ), $result['message'] )
+		);
+
+		return $result + array( 'checked' => count( $ids ) );
 	}
 
 	/**

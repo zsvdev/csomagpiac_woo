@@ -40,7 +40,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Plugin {
 
-	public const VERSION = '2.1.1';
+	public const VERSION = '2.1.2';
 
 	public const TEXT_DOMAIN = 'csomagpiac-woocommerce';
 

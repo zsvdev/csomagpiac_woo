@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Csomagpiac for WooCommerce 2.1.1\n"
+"Project-Id-Version: Csomagpiac for WooCommerce 2.1.2\n"
 "Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1466,3 +1466,29 @@ msgstr "Házhozszállítás a Csomagpiacon keresztül."
 #: includes/Shipping/AbstractCspMethod.php:342
 msgid "This carrier is not enabled in your Csomagpiac account, so the method is hidden at checkout."
 msgstr "Ez a szállító nincs engedélyezve a Csomagpiac fiókodban, ezért a mód nem jelenik meg a pénztárban."
+
+#: includes/Orders/StatusSync.php
+msgid "There are no open shipments to sync."
+msgstr "Nincs szinkronizálandó nyitott küldemény."
+
+#: includes/Admin/SettingsTab.php
+msgid "Scheduled"
+msgstr "Ütemezve"
+
+#: includes/Admin/SettingsTab.php
+msgid "Running"
+msgstr "Folyamatban"
+
+#: includes/Admin/SettingsTab.php
+msgid "Automatic sync is off"
+msgstr "Az automatikus szinkron ki van kapcsolva"
+
+#. translators: %s: date and time
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Next sync: %s"
+msgstr "Következő szinkron: %s"
+
+#: includes/Admin/SettingsTab.php
+msgid "Sync now"
+msgstr "Szinkronizálás most"

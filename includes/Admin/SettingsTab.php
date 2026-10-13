@@ -9,6 +9,7 @@ namespace Csomagpiac\WooCommerce\Admin;
 
 use Csomagpiac\WooCommerce\Orders\LargePayloadBuilder;
 use Csomagpiac\WooCommerce\Orders\ShipmentStatus;
+use Csomagpiac\WooCommerce\Orders\StatusSync;
 use Csomagpiac\WooCommerce\Plugin;
 use Csomagpiac\WooCommerce\Settings\Settings;
 
@@ -25,6 +26,7 @@ final class SettingsTab extends \WC_Settings_Page {
 		add_action( 'woocommerce_admin_field_csp_connection', array( $this, 'render_connection' ) );
 		add_action( 'woocommerce_admin_field_csp_points_status', array( $this, 'render_points_status' ) );
 		add_action( 'woocommerce_admin_field_csp_status_mapping', array( $this, 'render_status_mapping' ) );
+		add_action( 'woocommerce_admin_field_csp_status_sync_status', array( $this, 'render_status_sync_status' ) );
 		add_action( 'woocommerce_admin_field_csp_pannonxp_status', array( $this, 'render_pannonxp_status' ) );
 	}
 
@@ -406,6 +408,10 @@ final class SettingsTab extends \WC_Settings_Page {
 				'id'    => 'csp_status',
 			),
 			array(
+				'type' => 'csp_status_sync_status',
+				'id'   => 'csp_status_sync_status',
+			),
+			array(
 				'title'   => __( 'Automatic sync', 'csomagpiac-woocommerce' ),
 				'id'      => SettingsPage::field( 'status_sync' ),
 				'type'    => 'select',
@@ -591,6 +597,50 @@ final class SettingsTab extends \WC_Settings_Page {
 						<p><span class="csp-badge csp-badge--neutral"><?php esc_html_e( 'Not enabled in your account', 'csomagpiac-woocommerce' ); ?></span></p>
 						<p class="description"><?php esc_html_e( 'Ask Csomagpiac to enable large parcel (Pannon XP) shipping for your account, then refresh the account data on the General tab.', 'csomagpiac-woocommerce' ); ?></p>
 					<?php endif; ?>
+				</div>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * @param array<string, mixed> $field
+	 */
+	public function render_status_sync_status( array $field ): void {
+		$format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+		$last   = (int) get_option( 'csp_status_sync_last_run', 0 );
+		$next   = function_exists( 'as_next_scheduled_action' ) ? as_next_scheduled_action( StatusSync::HOOK ) : false;
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc"><?php esc_html_e( 'Status', 'csomagpiac-woocommerce' ); ?></th>
+			<td class="forminp">
+				<div class="csp-status-card">
+					<p>
+						<?php if ( is_int( $next ) ) : ?>
+							<span class="csp-badge csp-badge--success"><?php esc_html_e( 'Scheduled', 'csomagpiac-woocommerce' ); ?></span>
+						<?php elseif ( true === $next ) : ?>
+							<span class="csp-badge csp-badge--info"><?php esc_html_e( 'Running', 'csomagpiac-woocommerce' ); ?></span>
+						<?php else : ?>
+							<span class="csp-badge csp-badge--neutral"><?php esc_html_e( 'Automatic sync is off', 'csomagpiac-woocommerce' ); ?></span>
+						<?php endif; ?>
+					</p>
+					<p class="description">
+						<?php
+						echo esc_html(
+							$last
+								/* translators: %s: date and time */
+								? sprintf( __( 'Last sync: %s', 'csomagpiac-woocommerce' ), wp_date( $format, $last ) )
+								: __( 'Not synced yet.', 'csomagpiac-woocommerce' )
+						);
+						?>
+						<?php if ( is_int( $next ) ) : ?>
+							<br><?php echo esc_html( sprintf( /* translators: %s: date and time */ __( 'Next sync: %s', 'csomagpiac-woocommerce' ), wp_date( $format, $next ) ) ); ?>
+						<?php endif; ?>
+					</p>
+					<p>
+						<button type="button" class="button csp-js-action" data-action="csp_sync_statuses" <?php disabled( ! $this->plugin->settings()->has_token() ); ?>><?php esc_html_e( 'Sync now', 'csomagpiac-woocommerce' ); ?></button>
+						<span class="csp-js-result" aria-live="polite"></span>
+					</p>
 				</div>
 			</td>
 		</tr>

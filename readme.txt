@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 11.1
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 
 Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost (Packeta) és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
@@ -44,6 +44,10 @@ A címkék a `wp-content/uploads/csomagpiac-labels` mappába kerülnek véletlen
 `location ~* /wp-content/uploads/(csomagpiac-labels|csp-labels)/ { deny all; }`
 
 == Changelog ==
+
+= 2.1.2 =
+* Javítva: a küldeménystátusz-szinkron a régi (nem HPOS) rendeléstárolón az utolsó 60 nap összes rendelését vette, a küldemény nélkülieket és a már lezárt (kézbesített, visszaküldött) küldeményeket is. Most csak a nyitott küldeményeket ellenőrzi, és nem ír fölösleges hibát a naplóba.
+* Új: „Szinkronizálás most” gomb a Követés és státuszok fülön, az utolsó és a következő szinkron idejével.
 
 = 2.1.1 =
 * Javítva: az MPL szállítási módok „Feladás csomagautomatából” beállításánál minden módnál a csomagautomata korlátai (és elavult, 400 000 Ft-os érték- és utánvéthatár) látszottak. Most minden mód a saját szabályait mutatja: házhoz 40 kg, postán maradó 30 kg (egyes postákon 20 kg), PostaPont 20 kg, csomagautomata 20 kg és 50 × 31 × 35 cm; érték és utánvét legfeljebb 2 000 000 Ft, csomagautomatára 500 000 Ft. Automatából feladva legfeljebb 20 kg és 50 × 31 × 35 cm, egy csomag.

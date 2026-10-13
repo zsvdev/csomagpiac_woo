@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Csomagpiac for WooCommerce 2.1.1\n"
+"Project-Id-Version: Csomagpiac for WooCommerce 2.1.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-05 17:00+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1545,4 +1545,30 @@ msgstr ""
 msgid ""
 "This carrier is not enabled in your Csomagpiac account, so the method is "
 "hidden at checkout."
+msgstr ""
+
+#: includes/Orders/StatusSync.php
+msgid "There are no open shipments to sync."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Scheduled"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Running"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Automatic sync is off"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Next sync: %s"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Sync now"
 msgstr ""
