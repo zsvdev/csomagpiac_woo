@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 11.1
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 
 Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost (Packeta) és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
@@ -44,6 +44,9 @@ A címkék a `wp-content/uploads/csomagpiac-labels` mappába kerülnek véletlen
 `location ~* /wp-content/uploads/(csomagpiac-labels|csp-labels)/ { deny all; }`
 
 == Changelog ==
+
+= 2.1.3 =
+* Javítva: a klasszikus pénztárban a csomagpont sor „Az átvételipont-választó betöltése…” szövegnél maradt, ha a pénztároldal tartalma blokkos pénztárnak látszott (pl. oldalépítő vagy egyedi sablon miatt), és a választó szkriptje nem töltődött be. A szkript most mindig betöltődik, amikor a klasszikus összesítő kirajzolja a csomagpont sort.
 
 = 2.1.2 =
 * Javítva: a küldeménystátusz-szinkron a régi (nem HPOS) rendeléstárolón az utolsó 60 nap összes rendelését vette, a küldemény nélkülieket és a már lezárt (kézbesített, visszaküldött) küldeményeket is. Most csak a nyitott küldeményeket ellenőrzi, és nem ír fölösleges hibát a naplóba.

@@ -18,6 +18,8 @@ final class ClassicCheckout {
 
 	public const SELECT_ACTION = 'csp_select_point';
 
+	private bool $enqueued = false;
+
 	public function __construct(
 		private readonly Plugin $plugin,
 		private readonly SelectedPoint $selected,
@@ -43,6 +45,22 @@ final class ClassicCheckout {
 			return;
 		}
 
+		$this->enqueue_assets();
+	}
+
+	/**
+	 * A szkript és a stílus betöltése (oldalanként egyszer).
+	 *
+	 * A render_row() is meghívja: ha a klasszikus összesítő kirenderelődik, a szkript kell akkor is,
+	 * ha a has_block() tévesen blokkos pénztárt jelez (pl. oldalépítő vagy egyedi sablon esetén).
+	 */
+	private function enqueue_assets(): void {
+		if ( $this->enqueued ) {
+			return;
+		}
+
+		$this->enqueued = true;
+
 		$this->plugin->register_build_script( self::SCRIPT, 'classic-checkout' );
 		PickerAssets::attach( self::SCRIPT );
 
@@ -64,6 +82,11 @@ final class ClassicCheckout {
 	 * A kiválasztott pont sora a rendelés-összesítőben.
 	 */
 	public function render_row(): void {
+		// A sor később AJAX-szal is megjelenhet (szállítási mód váltásakor), ezért a pont nélküli első betöltéskor is kell a szkript.
+		if ( ! wp_doing_ajax() ) {
+			$this->enqueue_assets();
+		}
+
 		$carrier = $this->selected->chosen_point_carrier();
 
 		if ( ! $carrier ) {
