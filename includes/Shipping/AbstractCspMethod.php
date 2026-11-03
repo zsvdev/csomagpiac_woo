@@ -31,13 +31,23 @@ abstract class AbstractCspMethod extends \WC_Shipping_Method {
 		$this->method_description = $this->describe();
 		$this->supports           = array( 'shipping-zones', 'instance-settings', 'instance-settings-modal' );
 
+		$this->init();
+
+		add_action( 'woocommerce_update_options_shipping_' . $this->id, array( $this, 'process_admin_options' ) );
+	}
+
+	/**
+	 * Betölti az aktuális példány beállításait.
+	 *
+	 * Más bővítmények (pl. Foxpost) a WooCommerce szokása szerint init()-et hívnak a szállítási módon az instance_id
+	 * átállítása után; e metódus nélkül ez fatális hibát okozott a pénztárban.
+	 */
+	public function init(): void {
 		$this->init_form_fields();
 		$this->init_instance_settings();
 
 		$this->title      = (string) $this->get_option( 'title', $this->carrier->default_title );
 		$this->tax_status = Plugin::instance()->settings()->is_taxable() ? 'taxable' : 'none';
-
-		add_action( 'woocommerce_update_options_shipping_' . $this->id, array( $this, 'process_admin_options' ) );
 	}
 
 	public function carrier(): Carrier {
