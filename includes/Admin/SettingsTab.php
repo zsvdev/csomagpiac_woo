@@ -177,6 +177,14 @@ final class SettingsTab extends \WC_Settings_Page {
 				),
 			),
 			array(
+				'title'    => __( 'MPL value insurance', 'csomagpiac-woocommerce' ),
+				'desc'     => __( 'Insure every MPL shipment for the value of the ordered products (up to the carrier limit)', 'csomagpiac-woocommerce' ),
+				'desc_tip' => __( 'MPL declared value (insurance) is charged as a percentage of the insured value. Up to 1,000,000 Ft, to a parcel locker 500,000 Ft, dropped off at a parcel locker 400,000 Ft. The value can be changed or removed on each order before the label is created. The other carriers (DPD, Foxpost/Packeta) do not support it.', 'csomagpiac-woocommerce' ),
+				'id'       => SettingsPage::field( 'mpl_insurance' ),
+				'type'     => 'checkbox',
+				'default'  => 'no',
+			),
+			array(
 				'type' => 'sectionend',
 				'id'   => 'csp_shipping',
 			),
@@ -360,6 +368,14 @@ final class SettingsTab extends \WC_Settings_Page {
 				'id'      => SettingsPage::field( 'pxp_sms_notification' ),
 				'type'    => 'checkbox',
 				'default' => 'no',
+			),
+			array(
+				'title'    => __( 'Value insurance', 'csomagpiac-woocommerce' ),
+				'desc'     => __( 'Insure every shipment for the value of the ordered products (up to the carrier limit)', 'csomagpiac-woocommerce' ),
+				'desc_tip' => __( 'Pannon XP charges a percentage of the insured value. The value can be changed or removed on each order before the label is created.', 'csomagpiac-woocommerce' ),
+				'id'       => SettingsPage::field( 'pxp_insurance' ),
+				'type'     => 'checkbox',
+				'default'  => 'no',
 			),
 			array(
 				'type' => 'sectionend',

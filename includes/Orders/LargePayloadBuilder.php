@@ -32,12 +32,21 @@ final class LargePayloadBuilder {
 	/**
 	 * A dobozonkénti súlykorlát kg-ban (a fiók largeshipment/handlers adataiból).
 	 *
+	 * Az API 1.4 óta a maxItemWeightKg a raklap határa (600 kg), a dobozé a maxBoxWeightKg;
+	 * a régebbi API-k csak a maxItemWeightKg-t adják, akkor az a dobozkorlát.
+	 *
 	 * @param array<string, mixed>|null $handler
 	 */
 	public static function max_box_weight_kg( ?array $handler ): float {
-		$limit = $handler['limits']['maxItemWeightKg'] ?? null;
+		foreach ( array( 'maxBoxWeightKg', 'maxItemWeightKg' ) as $key ) {
+			$limit = $handler['limits'][ $key ] ?? null;
 
-		return is_numeric( $limit ) && (float) $limit > 0 ? (float) $limit : self::FALLBACK_MAX_BOX_KG;
+			if ( is_numeric( $limit ) && (float) $limit > 0 ) {
+				return (float) $limit;
+			}
+		}
+
+		return self::FALLBACK_MAX_BOX_KG;
 	}
 
 	/**
@@ -119,6 +128,12 @@ final class LargePayloadBuilder {
 
 		if ( $cod > 0 ) {
 			$payload['cashOnDelivery'] = $cod;
+		}
+
+		$insured_value = ( new Insurance( $this->settings, $this->data ) )->large_value( $order, $handler );
+
+		if ( $insured_value > 0 ) {
+			$payload['insuredValue'] = $insured_value;
 		}
 
 		if ( '' === $payload['recipientAddress2'] ) {

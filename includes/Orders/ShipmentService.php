@@ -54,6 +54,10 @@ final class ShipmentService {
 		return $this->data;
 	}
 
+	public function insurance(): Insurance {
+		return new Insurance( $this->settings, $this->data );
+	}
+
 	/**
 	 * A PannonXP dobozok: a mentett lista, vagy az alapértelmezett.
 	 *

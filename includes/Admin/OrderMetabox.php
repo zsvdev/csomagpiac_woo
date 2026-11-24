@@ -11,6 +11,7 @@ use Csomagpiac\WooCommerce\Carriers\Carrier;
 use Csomagpiac\WooCommerce\Checkout\OrderDisplay;
 use Csomagpiac\WooCommerce\Checkout\PickerAssets;
 use Csomagpiac\WooCommerce\Labels\LabelStorage;
+use Csomagpiac\WooCommerce\Orders\Insurance;
 use Csomagpiac\WooCommerce\Orders\LargePayloadBuilder;
 use Csomagpiac\WooCommerce\Orders\OrderShipment;
 use Csomagpiac\WooCommerce\Orders\ShipmentStatus;
@@ -226,6 +227,10 @@ final class OrderMetabox {
 			} else {
 				$this->render_packages( $order, $carrier );
 			}
+
+			if ( Insurance::supports( $carrier ) ) {
+				$this->render_insured_value( $order, $carrier );
+			}
 			?>
 		</div>
 
@@ -306,6 +311,34 @@ final class OrderMetabox {
 				?>
 			</span>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Pannon XP és MPL: a biztosított áruérték (üresen a beállítás szerinti alapérték, 0 = nincs biztosítás).
+	 */
+	private function render_insured_value( \WC_Order $order, Carrier $carrier ): void {
+		$insurance = $this->plugin->shipments()->insurance();
+		$handler   = $carrier->is_large() ? $this->plugin->account()->large_handler( LargePayloadBuilder::HANDLER ) : null;
+		$max       = $insurance->limit( $order, $carrier, $handler );
+		$default   = $insurance->default_value( $order, $carrier, $handler );
+		$id        = 'csp-insured-value-' . $order->get_id();
+		?>
+		<p class="csp-field">
+			<label class="csp-label" for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Insured value (Ft)', 'csomagpiac-woocommerce' ); ?></label>
+			<input type="number" min="0" max="<?php echo esc_attr( (string) $max ); ?>" step="1" name="csp[insured_value]" id="<?php echo esc_attr( $id ); ?>" class="csp-input" value="<?php echo esc_attr( (string) $order->get_meta( OrderShipment::META_INSURED_VALUE ) ); ?>" placeholder="<?php echo esc_attr( $default > 0 ? (string) $default : __( 'None', 'csomagpiac-woocommerce' ) ); ?>">
+			<span class="csp-hint">
+				<?php
+				echo esc_html(
+					sprintf(
+						/* translators: %s: maximum insured value */
+						__( 'Leave empty to use the default from the settings, enter 0 for no insurance. Max. %s Ft.', 'csomagpiac-woocommerce' ),
+						number_format_i18n( $max )
+					)
+				);
+				?>
+			</span>
+		</p>
 		<?php
 	}
 
@@ -425,6 +458,14 @@ final class OrderMetabox {
 			}
 		}
 
+		if ( Insurance::supports( $carrier ) ) {
+			$error = $this->save_insured_value( $order, $carrier, $fields );
+
+			if ( null !== $error ) {
+				return $error;
+			}
+		}
+
 		if ( $carrier->is_large() ) {
 			$boxes = array_values( array_filter( array_map( array( OrderShipment::class, 'normalize_box' ), (array) ( $fields['boxes'] ?? array() ) ) ) );
 
@@ -442,6 +483,38 @@ final class OrderMetabox {
 		}
 
 		$order->save();
+
+		return null;
+	}
+
+	/**
+	 * Pannon XP és MPL: a biztosított áruérték mentése (üresen törlődik, így a beállítás szerinti alapérték él).
+	 * A korlát a már frissített automatából feladás jelzőtől is függ.
+	 *
+	 * @param array<string, mixed> $fields
+	 * @return string|null hibaüzenet
+	 */
+	private function save_insured_value( \WC_Order $order, Carrier $carrier, array $fields ): ?string {
+		if ( ! array_key_exists( 'insured_value', $fields ) ) {
+			return null;
+		}
+
+		$input = trim( sanitize_text_field( (string) $fields['insured_value'] ) );
+
+		if ( '' === $input ) {
+			$order->delete_meta_data( OrderShipment::META_INSURED_VALUE );
+
+			return null;
+		}
+
+		try {
+			$handler = $carrier->is_large() ? $this->plugin->account()->large_handler( LargePayloadBuilder::HANDLER ) : null;
+			$value   = Insurance::resolve( $input, 0, false, $this->plugin->shipments()->insurance()->limit( $order, $carrier, $handler ) );
+		} catch ( \InvalidArgumentException $e ) {
+			return $e->getMessage();
+		}
+
+		$order->update_meta_data( OrderShipment::META_INSURED_VALUE, (string) $value );
 
 		return null;
 	}

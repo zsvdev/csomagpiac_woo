@@ -56,6 +56,7 @@ class ComposerStaticInitb4599c66118716f774b57beb7711bb48
         'Csomagpiac\\WooCommerce\\Labels\\LabelStorage' => __DIR__ . '/../..' . '/includes/Labels/LabelStorage.php',
         'Csomagpiac\\WooCommerce\\Logging\\LogStore' => __DIR__ . '/../..' . '/includes/Logging/LogStore.php',
         'Csomagpiac\\WooCommerce\\Logging\\Logger' => __DIR__ . '/../..' . '/includes/Logging/Logger.php',
+        'Csomagpiac\\WooCommerce\\Orders\\Insurance' => __DIR__ . '/../..' . '/includes/Orders/Insurance.php',
         'Csomagpiac\\WooCommerce\\Orders\\LargePayloadBuilder' => __DIR__ . '/../..' . '/includes/Orders/LargePayloadBuilder.php',
         'Csomagpiac\\WooCommerce\\Orders\\OrderData' => __DIR__ . '/../..' . '/includes/Orders/OrderData.php',
         'Csomagpiac\\WooCommerce\\Orders\\OrderShipment' => __DIR__ . '/../..' . '/includes/Orders/OrderShipment.php',

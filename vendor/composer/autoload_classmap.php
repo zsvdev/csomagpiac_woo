@@ -33,6 +33,7 @@ return array(
     'Csomagpiac\\WooCommerce\\Labels\\LabelStorage' => $baseDir . '/includes/Labels/LabelStorage.php',
     'Csomagpiac\\WooCommerce\\Logging\\LogStore' => $baseDir . '/includes/Logging/LogStore.php',
     'Csomagpiac\\WooCommerce\\Logging\\Logger' => $baseDir . '/includes/Logging/Logger.php',
+    'Csomagpiac\\WooCommerce\\Orders\\Insurance' => $baseDir . '/includes/Orders/Insurance.php',
     'Csomagpiac\\WooCommerce\\Orders\\LargePayloadBuilder' => $baseDir . '/includes/Orders/LargePayloadBuilder.php',
     'Csomagpiac\\WooCommerce\\Orders\\OrderData' => $baseDir . '/includes/Orders/OrderData.php',
     'Csomagpiac\\WooCommerce\\Orders\\OrderShipment' => $baseDir . '/includes/Orders/OrderShipment.php',

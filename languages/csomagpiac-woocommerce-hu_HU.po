@@ -1492,3 +1492,43 @@ msgstr "Következő szinkron: %s"
 #: includes/Admin/SettingsTab.php
 msgid "Sync now"
 msgstr "Szinkronizálás most"
+
+#: includes/Admin/SettingsTab.php
+msgid "Value insurance"
+msgstr "Értékbiztosítás"
+
+#: includes/Admin/SettingsTab.php
+msgid "Insure every shipment for the value of the ordered products (up to the carrier limit)"
+msgstr "Minden küldemény biztosítása a rendelt termékek értékére (a szállítói korlátig)"
+
+#: includes/Admin/SettingsTab.php
+msgid "Pannon XP charges a percentage of the insured value. The value can be changed or removed on each order before the label is created."
+msgstr "A Pannon XP a biztosított áruérték százalékában számol díjat. Az érték a címke elkészítése előtt rendelésenként módosítható vagy törölhető."
+
+#. translators: %s: maximum insured value
+#: includes/Orders/Insurance.php
+#, php-format
+msgid "The insured value can be at most %s Ft."
+msgstr "A biztosított áruérték legfeljebb %s Ft lehet."
+
+#: includes/Admin/OrderMetabox.php
+msgid "Insured value (Ft)"
+msgstr "Biztosított áruérték (Ft)"
+
+#. translators: %s: maximum insured value
+#: includes/Admin/OrderMetabox.php
+#, php-format
+msgid "Leave empty to use the default from the settings, enter 0 for no insurance. Max. %s Ft."
+msgstr "Üresen a beállítás szerinti érték érvényes, 0 = nincs biztosítás. Legfeljebb %s Ft."
+
+#: includes/Admin/SettingsTab.php
+msgid "MPL value insurance"
+msgstr "MPL értékbiztosítás"
+
+#: includes/Admin/SettingsTab.php
+msgid "Insure every MPL shipment for the value of the ordered products (up to the carrier limit)"
+msgstr "Minden MPL küldemény biztosítása a rendelt termékek értékére (a szállítói korlátig)"
+
+#: includes/Admin/SettingsTab.php
+msgid "MPL declared value (insurance) is charged as a percentage of the insured value. Up to 1,000,000 Ft, to a parcel locker 500,000 Ft, dropped off at a parcel locker 400,000 Ft. The value can be changed or removed on each order before the label is created. The other carriers (DPD, Foxpost/Packeta) do not support it."
+msgstr "Az MPL értéknyilvánítás (biztosítás) díja a biztosított érték százaléka. Legfeljebb 1 000 000 Ft, csomagautomatába 500 000 Ft, csomagautomatából feladva 400 000 Ft. Az érték a címke elkészítése előtt rendelésenként módosítható vagy törölhető. A többi szállító (DPD, Foxpost/Packeta) nem támogatja."

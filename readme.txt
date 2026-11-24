@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 11.1
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: GPLv2 or later
 
 Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost (Packeta) és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
@@ -16,7 +16,7 @@ Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost (Packeta) és
 * Házhozszállítás (DPD, MPL) és Pannon XP nagycsomag (dobozonként max. 39 kg).
 * Csomagpontra szállítás (DPD csomagpont, Foxpost/Packeta, MPL PostaPont, MPL csomagautomata, postán maradó) térképes, kereshető választóval a klasszikus és a blokkos pénztárban, mobilon is.
 * Zónánkénti árak: alapár, súly és kosárérték szerinti sávok, ingyenes szállítás értékhatár vagy kupon alapján, maximális kosársúly, utánvét díj.
-* Rendelésenként: címke készítése vagy csak adatküldés, több csomag, Pannon XP dobozok szerkesztése, felvételi cím, utánvét felülírása, automatából feladás.
+* Rendelésenként: címke készítése vagy csak adatküldés, több csomag, Pannon XP dobozok szerkesztése, értékbiztosítás (Pannon XP, MPL), felvételi cím, utánvét felülírása, automatából feladás.
 * Tömeges címkekészítés, adatküldés és nyomtatás (4 címke egy A4-es lapon) folyamatjelzővel.
 * Automatikus státuszszinkron, rendelésstátusz a küldemény állapota szerint, követési hivatkozás az e-mailekben.
 * HPOS (nagy teljesítményű rendeléstárolás) és blokkos pénztár támogatás.
@@ -44,6 +44,10 @@ A címkék a `wp-content/uploads/csomagpiac-labels` mappába kerülnek véletlen
 `location ~* /wp-content/uploads/(csomagpiac-labels|csp-labels)/ { deny all; }`
 
 == Changelog ==
+
+= 2.1.5 =
+* Új: értékbiztosítás a Pannon XP és az MPL küldeményekhez. Szállítónként bekapcsolható (Pannon XP fül, illetve Általános → „MPL értékbiztosítás”), hogy minden küldemény a rendelt termékek értékére (kedvezménnyel, áfával, szállítási díj nélkül) legyen biztosítva, a szállítói korlátig: Pannon XP 500 000 Ft, MPL 1 000 000 Ft, MPL csomagautomatába 500 000 Ft, csomagautomatából feladva 400 000 Ft. A rendelés oldalán a „Biztosított áruérték (Ft)” mezőben az érték rendelésenként felülírható, 0-val a biztosítás kikapcsolható. A díj a biztosított érték százaléka. A többi szállító (DPD, Foxpost/Packeta) nem támogatja, náluk a mező nem jelenik meg.
+* Javítva: a Pannon XP dobozonkénti súlyhatára 39 kg helyett 600 kg-nak (a raklap határának) látszott, ezért a bővítmény nem bontotta több dobozra a 39 kg-nál nehezebb rendeléseket, és a Csomagpiac az ilyen küldeményt elutasította. A dobozkorlát most a fiók maxBoxWeightKg adatából jön (39 kg); a rendelés oldalán a dobozsúly mező is ehhez igazodik.
 
 = 2.1.4 =
 * Javítva: a Foxpost bővítmény mellett a pénztár „Hiba történt a rendelés feldolgozása során” üzenettel leállt, ha Csomagpiac szállítási mód (pl. MPL) volt kiválasztva, mert a Foxpost a szállítási mód init() metódusát hívta, ami hiányzott. A szállítási módok most rendelkeznek init() metódussal.

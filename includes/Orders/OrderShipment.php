@@ -37,6 +37,11 @@ final class OrderShipment {
 
 	public const META_COD_OVERRIDE = '_csp_parcel_cod_override';
 
+	/**
+	 * Pannon XP: a rendelésnél kézzel megadott biztosított áruérték (Ft); 0 = nincs biztosítás.
+	 */
+	public const META_INSURED_VALUE = '_csp_insured_value';
+
 	public const META_MULTI_PACKAGE = '_csp_multi_package_enabled';
 
 	public const MAX_PACKAGES = 5;

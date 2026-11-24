@@ -56,6 +56,8 @@ final class Settings {
 			'pxp_box_height'                 => '30',
 			'pxp_min_weight'                 => '1',
 			'pxp_sms_notification'           => 'no',
+			'pxp_insurance'                  => 'no',
+			'mpl_insurance'                  => 'no',
 			'delete_data_on_uninstall'       => 'no',
 			'debug_log'                      => 'no',
 		);

@@ -1572,3 +1572,43 @@ msgstr ""
 #: includes/Admin/SettingsTab.php
 msgid "Sync now"
 msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Value insurance"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Insure every shipment for the value of the ordered products (up to the carrier limit)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Pannon XP charges a percentage of the insured value. The value can be changed or removed on each order before the label is created."
+msgstr ""
+
+#. translators: %s: maximum insured value
+#: includes/Orders/Insurance.php
+#, php-format
+msgid "The insured value can be at most %s Ft."
+msgstr ""
+
+#: includes/Admin/OrderMetabox.php
+msgid "Insured value (Ft)"
+msgstr ""
+
+#. translators: %s: maximum insured value
+#: includes/Admin/OrderMetabox.php
+#, php-format
+msgid "Leave empty to use the default from the settings, enter 0 for no insurance. Max. %s Ft."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "MPL value insurance"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Insure every MPL shipment for the value of the ordered products (up to the carrier limit)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "MPL declared value (insurance) is charged as a percentage of the insured value. Up to 1,000,000 Ft, to a parcel locker 500,000 Ft, dropped off at a parcel locker 400,000 Ft. The value can be changed or removed on each order before the label is created. The other carriers (DPD, Foxpost/Packeta) do not support it."
+msgstr ""

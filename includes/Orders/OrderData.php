@@ -116,6 +116,21 @@ final class OrderData {
 	}
 
 	/**
+	 * A rendelt termékek értéke (egész forint, kedvezménnyel és áfával, szállítási díj nélkül).
+	 */
+	public function goods_value( \WC_Order $order ): int {
+		$value = 0.0;
+
+		foreach ( $order->get_items() as $item ) {
+			if ( $item instanceof \WC_Order_Item_Product ) {
+				$value += (float) $item->get_total() + (float) $item->get_total_tax();
+			}
+		}
+
+		return (int) round( $value );
+	}
+
+	/**
 	 * A vásárlói megjegyzés (ha a beállítás nem tiltja).
 	 */
 	public function note( \WC_Order $order, int $max_length ): string {

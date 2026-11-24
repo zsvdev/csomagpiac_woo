@@ -26,7 +26,7 @@ final class ParcelPayloadBuilder {
 
 	/**
 	 * @return array<string, mixed>
-	 * @throws \InvalidArgumentException Hiányzó kötelező adatnál.
+	 * @throws \InvalidArgumentException Hiányzó kötelező adatnál vagy túl nagy biztosított értéknél.
 	 */
 	public function build( \WC_Order $order, Carrier $carrier, bool $data_only ): array {
 		$recipient = $this->data->recipient( $order );
@@ -94,6 +94,12 @@ final class ParcelPayloadBuilder {
 
 		if ( 0 === $payload['cashOnDelivery'] ) {
 			unset( $payload['cashOnDelivery'] );
+		}
+
+		$insured_value = ( new Insurance( $this->settings, $this->data ) )->value( $order, $carrier, null );
+
+		if ( $insured_value > 0 ) {
+			$payload['insuredValue'] = $insured_value;
 		}
 
 		if ( $data_only ) {
