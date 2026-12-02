@@ -493,11 +493,13 @@ export function openPointPicker( options ) {
  * A REST URL egy szállítási módhoz.
  *
  * @param {string} methodId
+ * @param {string} country  Külföldi (Packeta) módnál a szállítási cím országa: csak annak a pontjai jönnek.
  */
-export function pointsUrl( methodId ) {
+export function pointsUrl( methodId, country = '' ) {
 	const base = config().restUrl || '';
+	const url = base + ( base.includes( '?' ) ? '&' : '?' ) + 'method=' + encodeURIComponent( methodId );
 
-	return base + ( base.includes( '?' ) ? '&' : '?' ) + 'method=' + encodeURIComponent( methodId );
+	return country ? url + '&country=' + encodeURIComponent( String( country ).toUpperCase() ) : url;
 }
 
 /**

@@ -57,8 +57,9 @@ final class BlocksIntegration implements IntegrationInterface {
 
 		foreach ( $this->carriers->point_carriers() as $carrier ) {
 			$methods[ $carrier->method_id ] = array(
-				'label' => $carrier->label,
-				'types' => $carrier->point_types,
+				'label'     => $carrier->label,
+				'types'     => $carrier->point_types,
+				'byCountry' => $carrier->is_foreign(),
 			);
 		}
 

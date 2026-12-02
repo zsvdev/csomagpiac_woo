@@ -1532,3 +1532,97 @@ msgstr "Minden MPL küldemény biztosítása a rendelt termékek értékére (a 
 #: includes/Admin/SettingsTab.php
 msgid "MPL declared value (insurance) is charged as a percentage of the insured value. Up to 1,000,000 Ft, to a parcel locker 500,000 Ft, dropped off at a parcel locker 400,000 Ft. The value can be changed or removed on each order before the label is created. The other carriers (DPD, Foxpost/Packeta) do not support it."
 msgstr "Az MPL értéknyilvánítás (biztosítás) díja a biztosított érték százaléka. Legfeljebb 1 000 000 Ft, csomagautomatába 500 000 Ft, csomagautomatából feladva 400 000 Ft. Az érték a címke elkészítése előtt rendelésenként módosítható vagy törölhető. A többi szállító (DPD, Foxpost/Packeta) nem támogatja."
+
+#: includes/Carriers/CarrierRegistry.php
+msgid "Packeta pickup point"
+msgstr "Packeta átvevőhely"
+
+#: includes/Carriers/CarrierRegistry.php
+msgid "Partner pickup point"
+msgstr "Partner átvevőpont"
+
+#: includes/Carriers/CarrierRegistry.php
+msgid "Packeta home delivery (abroad)"
+msgstr "Packeta házhozszállítás (külföld)"
+
+#: includes/Carriers/CarrierRegistry.php
+msgid "Packeta home delivery"
+msgstr "Packeta házhozszállítás"
+
+#: includes/Carriers/CarrierRegistry.php
+msgid "Packeta pickup point (abroad)"
+msgstr "Packeta csomagpont (külföld)"
+
+#. translators: %s: list of countries
+#: includes/Shipping/Methods/AbstractPacketaMethod.php
+#, php-format
+msgid "Available for addresses in: %s. Only one package (max. 15 kg) per shipment; the recipient's email address and phone number are required."
+msgstr "Ezekbe az országokba választható: %s. Küldeményenként egy csomag (max. 15 kg); a címzett e-mail címe és telefonszáma kötelező."
+
+#: includes/Orders/ParcelPayloadBuilder.php
+msgid "Packeta only delivers abroad; this order has a Hungarian shipping address."
+msgstr "A Packeta csak külföldre szállít, ennek a rendelésnek magyarországi a szállítási címe."
+
+#: includes/Orders/ParcelPayloadBuilder.php
+msgid "Packeta requires both the recipient's email address and phone number."
+msgstr "Packetánál a címzett e-mail címe és telefonszáma is kötelező."
+
+#: includes/Orders/ParcelPayloadBuilder.php
+msgid "Cash on delivery is not available with Packeta to this country / delivery method. The order needs a prepaid payment method or a different shipping method."
+msgstr "Packetával ebbe az országba / ezzel a kézbesítési móddal nem kérhető utánvét. A rendeléshez előre fizetett fizetési mód vagy másik szállítási mód kell."
+
+#: includes/Admin/SettingsTab.php
+msgid "Packeta"
+msgstr "Packeta"
+
+#: includes/Admin/SettingsTab.php
+msgid "not set"
+msgstr "nincs megadva"
+
+#: includes/Admin/SettingsTab.php
+msgid "Packeta (abroad)"
+msgstr "Packeta (külföld)"
+
+#: includes/Admin/SettingsTab.php
+msgid "The package size is sent to Csomagpiac with Packeta shipments: the dimensions of the largest product in the order, or the default size below if the products have no dimensions. It can be changed on each order before the label is created. InPost parcel lockers (Poland) require the size: if it is not known, enter it on the order before creating the label."
+msgstr "Packeta küldeményeknél a csomag mérete is átmegy a Csomagpiacnak: a rendelés legnagyobb termékének méretei, vagy ha a termékeknek nincs mérete, az alábbi alapértelmezett méret. A rendelés oldalán a címke elkészítése előtt rendelésenként módosítható. Az InPost csomagautomatáknál (Lengyelország) a méret kötelező: ha nem ismert, a címke elkészítése előtt add meg a rendelésnél."
+
+#: includes/Admin/SettingsTab.php
+msgid "Default package length (cm)"
+msgstr "Alapértelmezett csomaghossz (cm)"
+
+#: includes/Admin/SettingsTab.php
+msgid "Used when the products have no dimensions. Leave all three empty to send no size."
+msgstr "Akkor használjuk, ha a termékeknek nincs mérete. Ha mindhárom üres, nem megy méret."
+
+#: includes/Admin/SettingsTab.php
+msgid "Default package width (cm)"
+msgstr "Alapértelmezett csomagszélesség (cm)"
+
+#: includes/Admin/SettingsTab.php
+msgid "Default package height (cm)"
+msgstr "Alapértelmezett csomagmagasság (cm)"
+
+#: includes/Orders/ParcelPayloadBuilder.php
+msgid "This pickup point (InPost parcel locker) requires the package size. Enter the length, width and height of the package, or set the Packeta default package size in the Csomagpiac settings."
+msgstr "Ennél a csomagpontnál (InPost csomagautomata) kötelező a csomag mérete. Add meg a csomag hosszát, szélességét és magasságát, vagy állítsd be a Packeta alapértelmezett csomagméretet a Csomagpiac beállításokban."
+
+#: includes/Admin/OrderMetabox.php
+msgid "Package size (L × W × H cm)"
+msgstr "Csomagméret (H × Sz × M cm)"
+
+#: includes/Admin/OrderMetabox.php
+msgid "Required for InPost parcel lockers."
+msgstr "InPost csomagautomatánál kötelező."
+
+#: includes/Admin/OrderMetabox.php
+msgid "The products have no dimensions and no default size is set: leave empty to send no size."
+msgstr "A termékeknek nincs mérete, és alapértelmezett méret sincs beállítva: üresen hagyva nem megy méret."
+
+#: includes/Admin/OrderMetabox.php
+msgid "Leave empty to use the size from the product dimensions or the default size."
+msgstr "Üresen hagyva a termékek méreteiből vagy az alapértelmezett méretből számolt méret megy."
+
+#: includes/Admin/OrderMetabox.php
+msgid "Enter all three package dimensions (length, width, height) as whole centimetres between 1 and 1000, or leave all three empty."
+msgstr "Add meg mindhárom csomagméretet (hossz, szélesség, magasság) 1 és 1000 közötti egész centiméterben, vagy hagyd mindhármat üresen."

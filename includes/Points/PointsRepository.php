@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class PointsRepository {
 
-	public const DB_VERSION = '1';
+	public const DB_VERSION = '2';
 
 	private const DB_VERSION_OPTION = 'csp_points_db_version';
 
@@ -47,7 +47,8 @@ final class PointsRepository {
 				synced_at datetime NOT NULL,
 				PRIMARY KEY  (id),
 				UNIQUE KEY type_ident (type_id,loc_ident),
-				KEY loc_ident (loc_ident)
+				KEY loc_ident (loc_ident),
+				KEY type_country (type_id,country)
 			) {$collate};"
 		);
 
@@ -96,9 +97,10 @@ final class PointsRepository {
 	 * [id, lat, lng, typeId, name, zip, city, address, openHours].
 	 *
 	 * @param array<int, int> $types
+	 * @param string|null     $country csak ennek az országnak a pontjai (kétbetűs kód)
 	 * @return array<int, array<int, mixed>>
 	 */
-	public function compact_for_types( array $types ): array {
+	public function compact_for_types( array $types, ?string $country = null ): array {
 		global $wpdb;
 
 		if ( ! $types || ! $this->is_installed() ) {
@@ -106,10 +108,18 @@ final class PointsRepository {
 		}
 
 		$placeholders = implode( ',', array_fill( 0, count( $types ), '%d' ) );
-		$rows         = $wpdb->get_results(
+		$args         = array_map( 'intval', $types );
+		$where        = "type_id IN ({$placeholders})";
+
+		if ( null !== $country ) {
+			$where .= ' AND country = %s';
+			$args[] = strtoupper( $country );
+		}
+
+		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT loc_ident, lat, lng, type_id, name, zip, city, address, open_hours FROM {$this->table()} WHERE type_id IN ({$placeholders}) ORDER BY city, name", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				array_map( 'intval', $types )
+				"SELECT loc_ident, lat, lng, type_id, name, zip, city, address, open_hours FROM {$this->table()} WHERE {$where} ORDER BY city, name", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$args
 			),
 			ARRAY_N
 		);
@@ -199,11 +209,21 @@ final class PointsRepository {
 
 	/**
 	 * A legutóbbi szinkronban nem szereplő (megszűnt) pontok törlése.
+	 *
+	 * @param array<int, int> $keep_types ezeknek a típusoknak a pontjai megmaradnak (pl. sikertelen részletes letöltésnél)
 	 */
-	public function delete_older_than( string $synced_at ): int {
+	public function delete_older_than( string $synced_at, array $keep_types = array() ): int {
 		global $wpdb;
 
-		return (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$this->table()} WHERE synced_at < %s", $synced_at ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$sql  = "DELETE FROM {$this->table()} WHERE synced_at < %s";
+		$args = array( $synced_at );
+
+		if ( $keep_types ) {
+			$sql .= ' AND type_id NOT IN (' . implode( ',', array_fill( 0, count( $keep_types ), '%d' ) ) . ')';
+			$args = array_merge( $args, array_map( 'intval', $keep_types ) );
+		}
+
+		return (int) $wpdb->query( $wpdb->prepare( $sql, $args ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/**

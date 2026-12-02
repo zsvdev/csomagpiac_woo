@@ -102,6 +102,9 @@ final class CarrierRegistry {
 			10 => __( 'Foxpost parcel locker', 'csomagpiac-woocommerce' ),
 			11 => __( 'Packeta Z-BOX', 'csomagpiac-woocommerce' ),
 			12 => __( 'Packeta Z-Point', 'csomagpiac-woocommerce' ),
+			13 => __( 'Packeta pickup point', 'csomagpiac-woocommerce' ),
+			14 => __( 'Packeta Z-BOX', 'csomagpiac-woocommerce' ),
+			15 => __( 'Partner pickup point', 'csomagpiac-woocommerce' ),
 		);
 	}
 
@@ -199,6 +202,30 @@ final class CarrierRegistry {
 				automata: 'mpl',
 				legacy_suffix: '_posta_pdpoints_mpl',
 				parcel_rules: __( 'MPL poste restante: up to 30 kg (20 kg at some post offices) and 120 × 60 × 60 cm per parcel, value and cash on delivery up to 2,000,000 Ft, multiple packages allowed.', 'csomagpiac-woocommerce' ),
+			),
+
+			// Packeta: csak külföldi címre (magyarországi feladással).
+			new Carrier(
+				method_id: 'csp_packeta_home_shipping',
+				handler: Packeta::HANDLER,
+				kind: Carrier::KIND_HOME,
+				label: __( 'Packeta home delivery (abroad)', 'csomagpiac-woocommerce' ),
+				default_title: __( 'Packeta home delivery', 'csomagpiac-woocommerce' ),
+				service: 'garantalt_futar',
+				service_value: Packeta::HANDLER,
+				single_package: true,
+				foreign: true,
+			),
+			new Carrier(
+				method_id: 'csp_packeta_pdpoint_shipping',
+				handler: Packeta::HANDLER,
+				kind: Carrier::KIND_POINT,
+				label: __( 'Packeta pickup point (abroad)', 'csomagpiac-woocommerce' ),
+				default_title: __( 'Packeta pickup point', 'csomagpiac-woocommerce' ),
+				service: Packeta::SERVICE_POINT,
+				point_types: array( Packeta::TYPE_POINT, Packeta::TYPE_BOX, Packeta::TYPE_PARTNER ),
+				single_package: true,
+				foreign: true,
 			),
 
 			// Kivezetett módok (2.1.0): nem választhatók, de a velük leadott régi rendelések

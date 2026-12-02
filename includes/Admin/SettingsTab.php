@@ -38,6 +38,7 @@ final class SettingsTab extends \WC_Settings_Page {
 			''         => __( 'General', 'csomagpiac-woocommerce' ),
 			'points'   => __( 'Pickup points & map', 'csomagpiac-woocommerce' ),
 			'pannonxp' => __( 'Pannon XP', 'csomagpiac-woocommerce' ),
+			'packeta'  => __( 'Packeta', 'csomagpiac-woocommerce' ),
 			'tracking' => __( 'Tracking & statuses', 'csomagpiac-woocommerce' ),
 			'log'      => __( 'Log', 'csomagpiac-woocommerce' ),
 		);
@@ -380,6 +381,38 @@ final class SettingsTab extends \WC_Settings_Page {
 			array(
 				'type' => 'sectionend',
 				'id'   => 'csp_pannonxp',
+			),
+		);
+	}
+
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
+	protected function get_settings_for_packeta_section() {
+		$size_field = static fn ( string $key, string $title, string $desc = '' ): array => array(
+			'title'             => $title,
+			'desc'              => $desc,
+			'desc_tip'          => '' !== $desc,
+			'id'                => SettingsPage::field( $key ),
+			'type'              => 'number',
+			'default'           => '',
+			'placeholder'       => __( 'not set', 'csomagpiac-woocommerce' ),
+			'custom_attributes' => array( 'min' => '1', 'max' => '1000', 'step' => '1' ),
+		);
+
+		return array(
+			array(
+				'title' => __( 'Packeta (abroad)', 'csomagpiac-woocommerce' ),
+				'type'  => 'title',
+				'desc'  => __( 'The package size is sent to Csomagpiac with Packeta shipments: the dimensions of the largest product in the order, or the default size below if the products have no dimensions. It can be changed on each order before the label is created. InPost parcel lockers (Poland) require the size: if it is not known, enter it on the order before creating the label.', 'csomagpiac-woocommerce' ),
+				'id'    => 'csp_packeta',
+			),
+			$size_field( 'packeta_size_length', __( 'Default package length (cm)', 'csomagpiac-woocommerce' ), __( 'Used when the products have no dimensions. Leave all three empty to send no size.', 'csomagpiac-woocommerce' ) ),
+			$size_field( 'packeta_size_width', __( 'Default package width (cm)', 'csomagpiac-woocommerce' ) ),
+			$size_field( 'packeta_size_height', __( 'Default package height (cm)', 'csomagpiac-woocommerce' ) ),
+			array(
+				'type' => 'sectionend',
+				'id'   => 'csp_packeta',
 			),
 		);
 	}

@@ -19,7 +19,7 @@ final class Carrier {
 
 	/**
 	 * @param string          $method_id         WooCommerce shipping method ID (visszafelé kompatibilis).
-	 * @param string          $handler           Csomagpiac szállítókód (dpd, mpl, foxpost, pannonxp; kivezetett: csomagpiac, sameday).
+	 * @param string          $handler           Csomagpiac szállítókód (dpd, mpl, foxpost, packeta, pannonxp; kivezetett: csomagpiac, sameday).
 	 * @param string          $kind              home | point | large
 	 * @param string          $label             A szállító neve (admin és pénztár).
 	 * @param string          $default_title     A pénztárban megjelenő alapértelmezett név.
@@ -34,6 +34,8 @@ final class Carrier {
 	 *                                           leadott régi rendelések küldeményei továbbra is kezelhetők.
 	 * @param string|null     $parcel_rules      A kézbesítési mód csomagkorlátai (súly, méret, érték, utánvét, csomagszám),
 	 *                                           az automata-feladás beállítás leírásában jelenik meg.
+	 * @param bool            $foreign           Csak külföldi címre szállít (Packeta): a csomagpontok a célország szerint
+	 *                                           szűrve jelennek meg, magyar címre a mód nem választható.
 	 */
 	public function __construct(
 		public readonly string $method_id,
@@ -50,7 +52,12 @@ final class Carrier {
 		public readonly ?string $requires_service = null,
 		public readonly bool $retired = false,
 		public readonly ?string $parcel_rules = null,
+		public readonly bool $foreign = false,
 	) {}
+
+	public function is_foreign(): bool {
+		return $this->foreign;
+	}
 
 	public function is_retired(): bool {
 		return $this->retired;

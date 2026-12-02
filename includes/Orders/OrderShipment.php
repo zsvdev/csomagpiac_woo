@@ -42,6 +42,11 @@ final class OrderShipment {
 	 */
 	public const META_INSURED_VALUE = '_csp_insured_value';
 
+	/**
+	 * Packeta: a rendelésnél kézzel megadott csomagméret (JSON: length, width, height cm-ben).
+	 */
+	public const META_PACKAGE_SIZE = '_csp_package_size';
+
 	public const META_MULTI_PACKAGE = '_csp_multi_package_enabled';
 
 	public const MAX_PACKAGES = 5;
@@ -176,6 +181,44 @@ final class OrderShipment {
 		);
 
 		return $normalized['weight'] > 0 ? $normalized : null;
+	}
+
+	/**
+	 * Packeta: a rendelésnél kézzel megadott csomagméret (null: nincs megadva).
+	 *
+	 * @return array{length: int, width: int, height: int}|null
+	 */
+	public function package_size(): ?array {
+		$stored = $this->order->get_meta( self::META_PACKAGE_SIZE );
+		$size   = is_string( $stored ) ? json_decode( $stored, true ) : $stored;
+
+		return self::normalize_size( $size );
+	}
+
+	/**
+	 * Hossz × szélesség × magasság cm-ben, felfelé kerekítve; csak ha mindhárom pozitív.
+	 *
+	 * @param mixed $size
+	 * @return array{length: int, width: int, height: int}|null
+	 */
+	public static function normalize_size( mixed $size ): ?array {
+		if ( ! is_array( $size ) ) {
+			return null;
+		}
+
+		$normalized = array();
+
+		foreach ( array( 'length', 'width', 'height' ) as $key ) {
+			$value = (float) str_replace( ',', '.', (string) ( $size[ $key ] ?? 0 ) );
+
+			if ( $value <= 0 ) {
+				return null;
+			}
+
+			$normalized[ $key ] = (int) ceil( $value );
+		}
+
+		return $normalized;
 	}
 
 	/**

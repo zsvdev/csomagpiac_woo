@@ -26,7 +26,7 @@ final class DomainTest extends TestCase {
 
 		$registry = new CarrierRegistry();
 		$carriers = $registry->all();
-		$offered  = array( 'csp_dpd_gar_shipping', 'csp_mpl_gar_shipping', 'csp_dpd_pdpoint_shipping', 'csp_foxpost_pdpoint_shipping', 'csp_mpl_pdpoint_shipping', 'csp_mpl_pdpoint_automata_shipping', 'csp_mpl_pdpoint_posta_shipping', 'csp_pannonxp_shipping' );
+		$offered  = array( 'csp_dpd_gar_shipping', 'csp_mpl_gar_shipping', 'csp_dpd_pdpoint_shipping', 'csp_foxpost_pdpoint_shipping', 'csp_mpl_pdpoint_shipping', 'csp_mpl_pdpoint_automata_shipping', 'csp_mpl_pdpoint_posta_shipping', 'csp_pannonxp_shipping', 'csp_packeta_home_shipping', 'csp_packeta_pdpoint_shipping' );
 		$retired  = array( 'csp_shipping', 'csp_sameday_gar_shipping', 'csp_sameday_pdpoint_shipping' );
 
 		foreach ( $offered as $id ) {

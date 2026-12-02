@@ -79,6 +79,12 @@ final class Migrator {
 			$this->rename_dpd_point_titles();
 		}
 
+		// 2.2.0: a fiókadatokba bekerülnek a Packeta opciók, ezért a következő lekérés frissíti őket (a pontszinkron
+		// lent ütemeződik, és már a Packeta pontokat is letölti).
+		if ( '' !== $installed && version_compare( $installed, '2.2.0', '<' ) ) {
+			Plugin::instance()->account()->expire();
+		}
+
 		update_option( self::VERSION_OPTION, Plugin::VERSION );
 		delete_transient( 'csp_migrating' );
 

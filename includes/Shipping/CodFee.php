@@ -7,6 +7,7 @@
 
 namespace Csomagpiac\WooCommerce\Shipping;
 
+use Csomagpiac\WooCommerce\Carriers\Packeta;
 use Csomagpiac\WooCommerce\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -17,6 +18,46 @@ final class CodFee {
 
 	public function register(): void {
 		add_action( 'woocommerce_cart_calculate_fees', array( $this, 'add_fee' ) );
+		add_filter( 'woocommerce_available_payment_gateways', array( $this, 'hide_unsupported_cod' ) );
+	}
+
+	/**
+	 * Packetánál nem minden országba / kézbesítési módhoz kérhető utánvét: ott az utánvétes fizetési módok rejtve
+	 * maradnak, különben a címke kérésekor a Csomagpiac elutasítaná a küldeményt.
+	 *
+	 * @param array<string, \WC_Payment_Gateway> $gateways
+	 * @return array<string, \WC_Payment_Gateway>
+	 */
+	public function hide_unsupported_cod( $gateways ) {
+		if ( ! is_array( $gateways ) || ( is_admin() && ! wp_doing_ajax() ) || ! WC()->cart || ! WC()->customer || null === Packeta::options() ) {
+			return $gateways;
+		}
+
+		$method = self::chosen_method();
+
+		if ( ! $method || Packeta::HANDLER !== $method->carrier()->handler ) {
+			return $gateways;
+		}
+
+		$carrier = $method->carrier();
+		$country = (string) WC()->customer->get_shipping_country();
+
+		if ( $carrier->is_point() ) {
+			$point   = \Csomagpiac\WooCommerce\Plugin::instance()->selected_point()->get( $carrier );
+			$allowed = $point
+				? Packeta::cod_allowed( $country, array( Packeta::point_mode( (string) $point['id'] ) ) )
+				: Packeta::cod_allowed( $country, array( Packeta::MODE_POINT ) ) || Packeta::cod_allowed( $country, array( Packeta::MODE_PARTNER_POINT ) );
+		} else {
+			$allowed = Packeta::cod_allowed( $country, array( Packeta::MODE_HOME ) );
+		}
+
+		if ( ! $allowed ) {
+			foreach ( $this->settings->cod_gateways() as $gateway_id ) {
+				unset( $gateways[ $gateway_id ] );
+			}
+		}
+
+		return $gateways;
 	}
 
 	public function add_fee( \WC_Cart $cart ): void {

@@ -8,6 +8,7 @@
 namespace Csomagpiac\WooCommerce\Admin;
 
 use Csomagpiac\WooCommerce\Carriers\Carrier;
+use Csomagpiac\WooCommerce\Carriers\Packeta;
 use Csomagpiac\WooCommerce\Checkout\OrderDisplay;
 use Csomagpiac\WooCommerce\Checkout\PickerAssets;
 use Csomagpiac\WooCommerce\Labels\LabelStorage;
@@ -22,6 +23,11 @@ defined( 'ABSPATH' ) || exit;
 final class OrderMetabox {
 
 	public const SCRIPT = 'csomagpiac-admin-orders';
+
+	/**
+	 * Packeta: a csomagméret felső korlátja oldalanként (a Csomagpiac API is legfeljebb 1000 cm-t fogad).
+	 */
+	private const MAX_PACKAGE_DIMENSION_CM = 1000;
 
 	public function __construct( private readonly Plugin $plugin ) {}
 
@@ -168,6 +174,7 @@ final class OrderMetabox {
 		<div class="csp-panel__section csp-panel__point"
 			data-method="<?php echo esc_attr( $carrier->method_id ); ?>"
 			data-carrier="<?php echo esc_attr( $carrier->label ); ?>"
+			data-country="<?php echo esc_attr( $carrier->is_foreign() ? (string) ( $order->get_shipping_country() ?: $order->get_billing_country() ) : '' ); ?>"
 			data-point-id="<?php echo esc_attr( (string) $order->get_meta( '_csp_shipping_pdpoint_id' ) ); ?>"
 			data-postcode="<?php echo esc_attr( (string) ( $order->get_shipping_postcode() ?: $order->get_billing_postcode() ) ); ?>">
 			<span class="csp-label"><?php esc_html_e( 'Pickup point', 'csomagpiac-woocommerce' ); ?></span>
@@ -228,6 +235,10 @@ final class OrderMetabox {
 				$this->render_packages( $order, $carrier );
 			}
 
+			if ( Packeta::HANDLER === $carrier->handler ) {
+				$this->render_package_size( $order );
+			}
+
 			if ( Insurance::supports( $carrier ) ) {
 				$this->render_insured_value( $order, $carrier );
 			}
@@ -265,6 +276,44 @@ final class OrderMetabox {
 			<?php else : ?>
 				<span class="csp-hint"><?php esc_html_e( 'This shipping method allows a single package.', 'csomagpiac-woocommerce' ); ?></span>
 			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Packeta: a csomag mérete (üresen a termékek / beállítások szerinti méret megy).
+	 */
+	private function render_package_size( \WC_Order $order ): void {
+		$size      = OrderShipment::of( $order )->package_size();
+		$automatic = $this->plugin->shipments()->parcel_payload()->packeta_automatic_size( $order );
+		$point_id  = (string) $order->get_meta( '_csp_shipping_pdpoint_id' );
+		$labels    = array(
+			'length' => __( 'Length (cm)', 'csomagpiac-woocommerce' ),
+			'width'  => __( 'Width (cm)', 'csomagpiac-woocommerce' ),
+			'height' => __( 'Height (cm)', 'csomagpiac-woocommerce' ),
+		);
+		?>
+		<div class="csp-field csp-size">
+			<span class="csp-label"><?php esc_html_e( 'Package size (L × W × H cm)', 'csomagpiac-woocommerce' ); ?></span>
+			<span class="csp-size__inputs">
+				<?php foreach ( $labels as $key => $label ) : ?>
+					<input type="number" min="1" max="1000" step="1" class="csp-input" name="csp[package_size][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( null === $size ? '' : (string) $size[ $key ] ); ?>" placeholder="<?php echo esc_attr( null === $automatic ? '–' : (string) $automatic[ $key ] ); ?>" aria-label="<?php echo esc_attr( $label ); ?>">
+				<?php endforeach; ?>
+			</span>
+			<span class="csp-hint">
+				<?php
+				if ( '' !== $point_id && Packeta::requires_size( $point_id ) ) {
+					esc_html_e( 'Required for InPost parcel lockers.', 'csomagpiac-woocommerce' );
+					echo ' ';
+				}
+
+				if ( null === $automatic ) {
+					esc_html_e( 'The products have no dimensions and no default size is set: leave empty to send no size.', 'csomagpiac-woocommerce' );
+				} else {
+					esc_html_e( 'Leave empty to use the size from the product dimensions or the default size.', 'csomagpiac-woocommerce' );
+				}
+				?>
+			</span>
 		</div>
 		<?php
 	}
@@ -482,6 +531,14 @@ final class OrderMetabox {
 			$this->save_packages( $order, (array) ( $fields['packages'] ?? array() ), $carrier->single_package );
 		}
 
+		if ( Packeta::HANDLER === $carrier->handler && isset( $fields['package_size'] ) ) {
+			$error = $this->save_package_size( $order, (array) $fields['package_size'] );
+
+			if ( null !== $error ) {
+				return $error;
+			}
+		}
+
 		$order->save();
 
 		return null;
@@ -515,6 +572,36 @@ final class OrderMetabox {
 		}
 
 		$order->update_meta_data( OrderShipment::META_INSURED_VALUE, (string) $value );
+
+		return null;
+	}
+
+	/**
+	 * Packeta: a csomagméret mentése (mindhárom üresen törlődik, így a termékek / beállítások szerinti méret megy).
+	 *
+	 * @param array<string, mixed> $input
+	 * @return string|null hibaüzenet
+	 */
+	private function save_package_size( \WC_Order $order, array $input ): ?string {
+		$values = array();
+
+		foreach ( array( 'length', 'width', 'height' ) as $key ) {
+			$values[ $key ] = trim( sanitize_text_field( (string) ( $input[ $key ] ?? '' ) ) );
+		}
+
+		if ( array( '', '', '' ) === array_values( $values ) ) {
+			$order->delete_meta_data( OrderShipment::META_PACKAGE_SIZE );
+
+			return null;
+		}
+
+		$size = OrderShipment::normalize_size( $values );
+
+		if ( null === $size || max( $size ) > self::MAX_PACKAGE_DIMENSION_CM ) {
+			return __( 'Enter all three package dimensions (length, width, height) as whole centimetres between 1 and 1000, or leave all three empty.', 'csomagpiac-woocommerce' );
+		}
+
+		$order->update_meta_data( OrderShipment::META_PACKAGE_SIZE, wp_json_encode( $size ) );
 
 		return null;
 	}

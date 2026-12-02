@@ -29,6 +29,8 @@ final class ShippingMethods {
 		'csp_mpl_pdpoint_shipping'          => Methods\MplPointMethod::class,
 		'csp_mpl_pdpoint_automata_shipping' => Methods\MplLockerMethod::class,
 		'csp_mpl_pdpoint_posta_shipping'    => Methods\MplPostOfficeMethod::class,
+		'csp_packeta_home_shipping'         => Methods\PacketaHomeMethod::class,
+		'csp_packeta_pdpoint_shipping'      => Methods\PacketaPointMethod::class,
 	);
 
 	public function __construct( private readonly CarrierRegistry $carriers ) {}

@@ -97,6 +97,57 @@ final class ParcelApi {
 	}
 
 	/**
+	 * A Packeta kézbesítési opciói (API 1.6). Ha a fiókban nincs engedélyezve a Packeta, az API 403-at ad.
+	 *
+	 * @return array<int, array{code: string, country: string, mode: string, label: string, service: string|null, codAllowed: bool, transitTime: string|null}>
+	 * @throws ApiException Ha a lekérés nem sikerül (403: nincs engedélyezve).
+	 */
+	public function packeta_options(): array {
+		$response = $this->client->get( 'packeta/options' );
+		$options  = array();
+
+		foreach ( (array) ( $response['data'] ?? array() ) as $option ) {
+			if ( ! is_array( $option ) || empty( $option['code'] ) || empty( $option['country'] ) || empty( $option['mode'] ) ) {
+				continue;
+			}
+
+			$options[] = array(
+				'code'        => (string) $option['code'],
+				'country'     => strtoupper( (string) $option['country'] ),
+				'mode'        => (string) $option['mode'],
+				'label'       => (string) ( $option['label'] ?? '' ),
+				'service'     => isset( $option['service'] ) ? (string) $option['service'] : null,
+				'codAllowed'  => ! empty( $option['codAllowed'] ),
+				'transitTime' => isset( $option['transitTime'] ) ? (string) $option['transitTime'] : null,
+			);
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Packeta átvevőpontok egy oldala egy országban (API 1.6).
+	 *
+	 * @return array{data: array<int, array<string, mixed>>, total_pages: int}
+	 */
+	public function packeta_points( string $country, int $page, int $per_page = 500 ): array {
+		$response = $this->client->get(
+			'packeta/points',
+			array(
+				'country'      => strtoupper( $country ),
+				'page'         => $page,
+				'countPerPage' => $per_page,
+			),
+			60
+		);
+
+		return array(
+			'data'        => array_values( array_filter( (array) ( $response['data'] ?? array() ), 'is_array' ) ),
+			'total_pages' => max( 0, (int) ( $response['pagination']['lastPage'] ?? 0 ) ),
+		);
+	}
+
+	/**
 	 * Küldemény rögzítése (datasync=1 esetén címke nélkül).
 	 *
 	 * @param array<string, mixed> $payload

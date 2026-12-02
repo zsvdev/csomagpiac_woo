@@ -9,6 +9,7 @@ namespace Csomagpiac\WooCommerce\Checkout;
 
 use Csomagpiac\WooCommerce\Carriers\Carrier;
 use Csomagpiac\WooCommerce\Carriers\CarrierRegistry;
+use Csomagpiac\WooCommerce\Carriers\Packeta;
 use Csomagpiac\WooCommerce\Points\PointsRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -41,8 +42,35 @@ final class SelectedPoint {
 	 */
 	public function get( Carrier $carrier ): ?array {
 		$ident = $this->session()[ $carrier->method_id ] ?? '';
+		$point = '' === $ident ? null : $this->points->find( $ident, $carrier->point_types );
 
-		return '' === $ident ? null : $this->points->find( $ident, $carrier->point_types );
+		return $point && $this->in_destination_country( $carrier, $point ) ? $point : null;
+	}
+
+	/**
+	 * Külföldi (Packeta) módnál a pont a szállítási cím országában van-e (országváltás után a régi pont érvénytelen).
+	 *
+	 * @param array<string, mixed> $point
+	 */
+	private function in_destination_country( Carrier $carrier, array $point ): bool {
+		if ( ! $carrier->is_foreign() ) {
+			return true;
+		}
+
+		$country = WC()->customer ? strtoupper( (string) WC()->customer->get_shipping_country() ) : '';
+
+		return '' === $country || $country === strtoupper( (string) $point['country'] );
+	}
+
+	/**
+	 * A külföldi módok térképe a szállítási cím országának pontjait mutatja.
+	 */
+	public static function destination_country( Carrier $carrier ): string {
+		if ( ! $carrier->is_foreign() || ! WC()->customer ) {
+			return '';
+		}
+
+		return strtoupper( (string) WC()->customer->get_shipping_country() );
 	}
 
 	/**
@@ -70,7 +98,7 @@ final class SelectedPoint {
 	public function select( Carrier $carrier, string $ident ): ?array {
 		$point = $this->points->find( sanitize_text_field( $ident ), $carrier->point_types );
 
-		if ( ! $point || ! WC()->session ) {
+		if ( ! $point || ! WC()->session || ! $this->in_destination_country( $carrier, $point ) ) {
 			\Csomagpiac\WooCommerce\Plugin::instance()->logger()->warning(
 				sprintf( 'Checkout: pickup point "%s" is not available for %s (outdated map data or invalid request).', sanitize_text_field( $ident ), $carrier->method_id )
 			);
@@ -167,6 +195,11 @@ final class SelectedPoint {
 	 * @param array<string, mixed> $point
 	 */
 	public static function type_name( array $point ): string {
+		// A Packeta partner átvevőpontjainál a szinkron a partner nevét tárolja (pl. "Hermes átvevőhely").
+		if ( Packeta::TYPE_PARTNER === (int) $point['type_id'] && '' !== (string) $point['type_name'] ) {
+			return (string) $point['type_name'];
+		}
+
 		return CarrierRegistry::point_type_labels()[ (int) $point['type_id'] ] ?? (string) $point['type_name'];
 	}
 

@@ -59,7 +59,7 @@ const mount = ( field ) => {
 
 	const open = () =>
 		openPointPicker( {
-			url: pointsUrl( methodId ),
+			url: pointsUrl( methodId, field.dataset.country || '' ),
 			carrier: field.dataset.carrier,
 			selectedId: point ? point.id : null,
 			postcode: postcode(),

@@ -510,3 +510,15 @@ $info: #2271b1;
 tr[hidden] {
 	display: none;
 }
+
+// Packeta csomagméret: három keskeny mező egy sorban.
+.csp-size__inputs {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 4px;
+
+	.csp-input {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+}

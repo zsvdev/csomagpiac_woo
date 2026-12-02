@@ -1,19 +1,20 @@
 === Csomagpiac for WooCommerce ===
 Contributors: zsvdev
-Tags: shipping, woocommerce, csomagpont, foxpost, mpl
+Tags: shipping, woocommerce, csomagpont, foxpost, packeta
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 11.1
-Stable tag: 2.1.5
+Stable tag: 2.2.0
 License: GPLv2 or later
 
-Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost (Packeta) és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
+Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost, Packeta (külföldre) és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
 
 == Description ==
 
 * Házhozszállítás (DPD, MPL) és Pannon XP nagycsomag (dobozonként max. 39 kg).
+* Packeta külföldre: házhozszállítás 22 európai országba, Packeta átvevőhely / Z-BOX (Szlovákia, Csehország, Románia) és partner átvevőpont (pl. Hermes, Econt, MRW, PostNord), a térképen a szállítási cím országának pontjaival.
 * Csomagpontra szállítás (DPD csomagpont, Foxpost/Packeta, MPL PostaPont, MPL csomagautomata, postán maradó) térképes, kereshető választóval a klasszikus és a blokkos pénztárban, mobilon is.
 * Zónánkénti árak: alapár, súly és kosárérték szerinti sávok, ingyenes szállítás értékhatár vagy kupon alapján, maximális kosársúly, utánvét díj.
 * Rendelésenként: címke készítése vagy csak adatküldés, több csomag, Pannon XP dobozok szerkesztése, értékbiztosítás (Pannon XP, MPL), felvételi cím, utánvét felülírása, automatából feladás.
@@ -44,6 +45,12 @@ A címkék a `wp-content/uploads/csomagpiac-labels` mappába kerülnek véletlen
 `location ~* /wp-content/uploads/(csomagpiac-labels|csp-labels)/ { deny all; }`
 
 == Changelog ==
+
+= 2.2.0 =
+* Új: Packeta szállítás külföldre (Csomagpiac API 1.6), két új szállítási móddal. „Packeta házhozszállítás (külföld)”: 22 európai országba, a célország alapértelmezett házhoz-partnerével. „Packeta csomagpont (külföld)”: Packeta átvevőhely / Z-BOX Szlovákiában, Csehországban és Romániában, illetve partner átvevőpont (pl. Hermes, Econt, Szlovén Posta, MRW, PostNord). A módok csak akkor jelennek meg a pénztárban, ha a Packeta engedélyezve van a Csomagpiac fiókban, a szállítási cím olyan külföldi ország, ahová a Packeta az adott módon szállít, és a kosár legfeljebb 15 kg.
+* A csomagpontválasztó térképe Packetánál a szállítási cím országának pontjait mutatja. A Packeta pontok a napi pontszinkronnal töltődnek le.
+* Packetánál a csomag mérete is átmegy a Csomagpiacnak (API 1.9, packageSizes). A méret a rendelés legnagyobb termékének méreteiből jön; ha a termékeknek nincs mérete, a Packeta fülön megadható alapértelmezett méretből. A rendelés oldalán a „Csomagméret” mezőkben rendelésenként felülírható. Ha egyik sem ismert, méret nélkül megy. Az InPost csomagautomatáknál (Lengyelország) a méret kötelező: ha nem ismert, a címke a méret megadása után készíthető el.
+* Packetánál küldeményenként egy csomag adható fel, a címzett e-mail címe és telefonszáma kötelező, az utánvét 5 Ft-ra kerekítve megy. Ahová a Packeta nem visz utánvétet (pl. Írország, Franciaország, Hollandia, Hermes átvevőhely), ott az utánvétes fizetési módok a pénztárban rejtve maradnak.
 
 = 2.1.5 =
 * Új: értékbiztosítás a Pannon XP és az MPL küldeményekhez. Szállítónként bekapcsolható (Pannon XP fül, illetve Általános → „MPL értékbiztosítás”), hogy minden küldemény a rendelt termékek értékére (kedvezménnyel, áfával, szállítási díj nélkül) legyen biztosítva, a szállítói korlátig: Pannon XP 500 000 Ft, MPL 1 000 000 Ft, MPL csomagautomatába 500 000 Ft, csomagautomatából feladva 400 000 Ft. A rendelés oldalán a „Biztosított áruérték (Ft)” mezőben az érték rendelésenként felülírható, 0-val a biztosítás kikapcsolható. A díj a biztosított érték százaléka. A többi szállító (DPD, Foxpost/Packeta) nem támogatja, náluk a mező nem jelenik meg.

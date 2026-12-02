@@ -88,11 +88,20 @@ final class AccountCache {
 			$large_handlers = array();
 		}
 
+		// Packeta (API 1.6): 403, ha nincs engedélyezve, 404 régebbi backenden; átmeneti hibánál az előző állapot marad.
+		try {
+			$packeta_options = $this->parcel_api->packeta_options();
+		} catch ( ApiException $e ) {
+			$previous        = get_option( self::SNAPSHOT_OPTION );
+			$packeta_options = in_array( $e->status(), array( 401, 403, 404 ), true ) || ! is_array( $previous ) ? array() : (array) ( $previous['packeta_options'] ?? array() );
+		}
+
 		$snapshot = array(
 			'handlers'         => $handlers,
 			'services'         => $services,
 			'sender_locations' => $locations,
 			'large_handlers'   => $large_handlers,
+			'packeta_options'  => $packeta_options,
 			'refreshed_at'     => time(),
 		);
 
@@ -124,6 +133,14 @@ final class AccountCache {
 		if ( function_exists( 'as_has_scheduled_action' ) && ! as_has_scheduled_action( self::REFRESH_HOOK ) ) {
 			as_enqueue_async_action( self::REFRESH_HOOK, array(), 'csomagpiac' );
 		}
+	}
+
+	/**
+	 * Az utolsó ismert állapot megtartásával a következő lekérés frissít.
+	 */
+	public function expire(): void {
+		delete_transient( self::FRESH_TRANSIENT );
+		delete_transient( self::FAILURE_TRANSIENT );
 	}
 
 	public function forget(): void {
@@ -158,6 +175,13 @@ final class AccountCache {
 			return array() !== $snapshot['handlers'];
 		}
 
+		// A Packeta külföldi csomagkezelő, a handlers listában nem szerepel: az opciói jelzik, hogy engedélyezett-e.
+		if ( 'packeta' === $handler ) {
+			$options = $this->packeta_options();
+
+			return null === $options ? null : array() !== $options;
+		}
+
 		return in_array( $handler, $snapshot['handlers'], true );
 	}
 
@@ -172,6 +196,22 @@ final class AccountCache {
 	 */
 	public function sender_locations(): array {
 		return $this->snapshot()['sender_locations'] ?? array();
+	}
+
+	/**
+	 * A Packeta kézbesítési opciói (üres, ha a fiókban nincs engedélyezve); null, ha még nem ismert
+	 * (nincs sikeres lekérés, vagy a 2.2.0 előtti fiókadat még nem frissült).
+	 *
+	 * @return array<int, array{code: string, country: string, mode: string, label: string, service: string|null, codAllowed: bool, transitTime: string|null}>|null
+	 */
+	public function packeta_options(): ?array {
+		$snapshot = $this->snapshot( false );
+
+		if ( null === $snapshot || ! isset( $snapshot['packeta_options'] ) || ! is_array( $snapshot['packeta_options'] ) ) {
+			return null;
+		}
+
+		return array_values( array_filter( $snapshot['packeta_options'], 'is_array' ) );
 	}
 
 	/**

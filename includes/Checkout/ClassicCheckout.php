@@ -102,6 +102,7 @@ final class ClassicCheckout {
 				<div class="csp-point-field"
 					data-method="<?php echo esc_attr( $carrier->method_id ); ?>"
 					data-carrier="<?php echo esc_attr( $carrier->label ); ?>"
+					data-country="<?php echo esc_attr( SelectedPoint::destination_country( $carrier ) ); ?>"
 					data-point="<?php echo esc_attr( $point ? (string) wp_json_encode( SelectedPoint::public_point( $point ) ) : '' ); ?>">
 					<div class="csp-point-field__fallback">
 						<?php if ( $point ) : ?>

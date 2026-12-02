@@ -10,6 +10,7 @@ namespace Csomagpiac\WooCommerce\Points;
 use Csomagpiac\WooCommerce\Api\ApiException;
 use Csomagpiac\WooCommerce\Api\Client;
 use Csomagpiac\WooCommerce\Api\ParcelApi;
+use Csomagpiac\WooCommerce\Carriers\Packeta;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -117,8 +118,13 @@ final class PointsSync {
 			throw $e;
 		}
 
-		// Csak teljes letöltés után töröljük a megszűnt pontokat.
-		$removed = $completed && $count > 0 ? $this->repository->delete_older_than( $started ) : 0;
+		$packeta = $this->sync_packeta( $started );
+		$count  += $packeta['count'];
+
+		// Csak teljes letöltés után töröljük a megszűnt pontokat; ha a Packeta letöltése nem sikerült, a meglévő
+		// Packeta pontok megmaradnak.
+		$keep_types = $packeta['complete'] ? array() : array( Packeta::TYPE_POINT, Packeta::TYPE_BOX, Packeta::TYPE_PARTNER );
+		$removed    = $completed && $count > 0 ? $this->repository->delete_older_than( $started, $keep_types ) : 0;
 
 		\Csomagpiac\WooCommerce\Plugin::instance()->logger()->info( sprintf( 'Pickup point sync: %d points downloaded in %d pages, %d removed.', $count, $page - 1, $removed ) );
 
@@ -143,6 +149,61 @@ final class PointsSync {
 		do_action( 'csomagpiac_points_synced', $state );
 
 		return $state;
+	}
+
+	/**
+	 * A Packeta átvevőpontok letöltése (API 1.6) azokba az országokba, ahová a fiók pontra szállíthat.
+	 *
+	 * @return array{count: int, complete: bool} complete: minden ország letöltése sikerült (vagy nincs Packeta)
+	 */
+	private function sync_packeta( string $started ): array {
+		$account = \Csomagpiac\WooCommerce\Plugin::instance()->account();
+		$account->snapshot(); // Ütemezett futásban szükség esetén frissít.
+		$options = $account->packeta_options();
+
+		if ( null === $options ) {
+			return array(
+				'count'    => 0,
+				'complete' => false,
+			);
+		}
+
+		$by_code = array_column( $options, null, 'code' );
+		$count   = 0;
+
+		foreach ( Packeta::countries( array( Packeta::MODE_POINT, Packeta::MODE_PARTNER_POINT ) ) as $country ) {
+			$page = 1;
+
+			try {
+				do {
+					$result = $this->api->packeta_points( $country, $page );
+					$points = array_values( array_filter( array_map( static fn ( array $point ) => Packeta::point_from_api( $point, $by_code ), $result['data'] ) ) );
+					$count += $this->repository->upsert( $points, $started );
+
+					$done = array() === $result['data'] || $page >= $result['total_pages'];
+					++$page;
+				} while ( ! $done && $page <= self::MAX_PAGES );
+			} catch ( ApiException $e ) {
+				\Csomagpiac\WooCommerce\Plugin::instance()->logger()->warning( sprintf( 'Packeta pickup point sync failed for %s on page %d: %s (existing Packeta points are kept)', $country, $page, $e->getMessage() ) );
+
+				return array(
+					'count'    => $count,
+					'complete' => false,
+				);
+			}
+
+			if ( ! $done ) {
+				return array(
+					'count'    => $count,
+					'complete' => false,
+				);
+			}
+		}
+
+		return array(
+			'count'    => $count,
+			'complete' => true,
+		);
 	}
 
 	/**

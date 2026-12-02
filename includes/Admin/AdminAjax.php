@@ -39,6 +39,10 @@ final class AdminAjax {
 
 		$carriers = array_merge( $snapshot['handlers'], array_column( $snapshot['large_handlers'], 'handler' ) );
 
+		if ( array() !== ( $snapshot['packeta_options'] ?? array() ) ) {
+			$carriers[] = 'packeta';
+		}
+
 		wp_send_json_success(
 			array(
 				'message' => sprintf(

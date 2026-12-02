@@ -199,7 +199,7 @@ function changePoint( panel, section ) {
 	const orderId = Number( panel.dataset.orderId );
 
 	openPointPicker( {
-		url: pointsUrl( section.dataset.method ),
+		url: pointsUrl( section.dataset.method, section.dataset.country || '' ),
 		carrier: section.dataset.carrier,
 		selectedId: section.dataset.pointId || null,
 		postcode: section.dataset.postcode || '',

@@ -54,7 +54,7 @@ const PointCard = ( { point, onChange } ) => {
 };
 
 const PickupPointSelector = () => {
-	const { methodId, point, postcode, validationError } = useSelect( ( selectStore ) => {
+	const { methodId, point, postcode, country, validationError } = useSelect( ( selectStore ) => {
 		const cart = selectStore( CART_STORE );
 		const rates = cart.getShippingRates() || [];
 		const selectedRate = ( rates[ 0 ]?.shipping_rates || [] ).find( ( rate ) => rate.selected );
@@ -66,6 +66,7 @@ const PickupPointSelector = () => {
 			methodId: id,
 			point: ( id && selectedPoints[ id ] ) || null,
 			postcode: cartData?.shippingAddress?.postcode || cartData?.billingAddress?.postcode || '',
+			country: cartData?.shippingAddress?.country || cartData?.billingAddress?.country || '',
 			validationError: selectStore( VALIDATION_STORE ).getValidationError( VALIDATION_KEY ),
 		};
 	}, [] );
@@ -90,7 +91,7 @@ const PickupPointSelector = () => {
 
 	const open = () =>
 		openPointPicker( {
-			url: pointsUrl( methodId ),
+			url: pointsUrl( methodId, method.byCountry ? country : '' ),
 			carrier: method.label,
 			selectedId: point?.id || null,
 			postcode,

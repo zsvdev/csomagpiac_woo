@@ -27,8 +27,14 @@ final class PointsRestController {
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 	}
 
-	public static function url( string $method_id ): string {
-		return add_query_arg( 'method', $method_id, rest_url( self::NAMESPACE . '/points' ) );
+	public static function url( string $method_id, string $country = '' ): string {
+		$args = array( 'method' => $method_id );
+
+		if ( '' !== $country ) {
+			$args['country'] = $country;
+		}
+
+		return add_query_arg( $args, rest_url( self::NAMESPACE . '/points' ) );
 	}
 
 	public function register_routes(): void {
@@ -40,10 +46,15 @@ final class PointsRestController {
 				'callback'            => array( $this, 'points' ),
 				'permission_callback' => '__return_true',
 				'args'                => array(
-					'method' => array(
+					'method'  => array(
 						'type'     => 'string',
 						'required' => true,
 						'enum'     => array_keys( $this->carriers->point_carriers() ),
+					),
+					// Külföldi (Packeta) módnál kötelező: csak a célország pontjai jönnek.
+					'country' => array(
+						'type'    => 'string',
+						'pattern' => '^[A-Za-z]{2}$',
 					),
 				),
 			)
@@ -52,8 +63,9 @@ final class PointsRestController {
 
 	public function points( \WP_REST_Request $request ): \WP_REST_Response {
 		$carrier = $this->carriers->get( (string) $request->get_param( 'method' ) );
+		$country = $carrier?->is_foreign() ? strtoupper( (string) $request->get_param( 'country' ) ) : null;
 		$state   = $this->sync->state();
-		$etag    = '"' . md5( $state['version'] . '|' . ( $carrier?->method_id ?? '' ) . '|' . implode( ',', $carrier?->point_types ?? array() ) ) . '"';
+		$etag    = '"' . md5( $state['version'] . '|' . ( $carrier?->method_id ?? '' ) . '|' . implode( ',', $carrier?->point_types ?? array() ) . '|' . $country ) . '"';
 
 		$headers = array(
 			'Cache-Control' => 'public, max-age=3600',
@@ -76,7 +88,8 @@ final class PointsRestController {
 				'version'  => $state['version'],
 				'syncedAt' => $state['synced_at'],
 				'types'    => $types,
-				'points'   => $carrier ? $this->repository->compact_for_types( $carrier->point_types ) : array(),
+				// Külföldi módnál ország nélkül (vagy Magyarországra) nincs pont: a teljes lista több tízezer pont lenne.
+				'points'   => $carrier && ( null === $country || ( '' !== $country && 'HU' !== $country ) ) ? $this->repository->compact_for_types( $carrier->point_types, $country ) : array(),
 			),
 			200,
 			$headers
