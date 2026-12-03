@@ -522,3 +522,10 @@ tr[hidden] {
 		min-width: 0;
 	}
 }
+
+// Csomagpont állapotkártya: a hazai és a külföldi (Packeta) pontok külön listában.
+.csp-point-counts__title {
+	margin: 10px 0 0;
+	font-size: 12px;
+	font-weight: 600;
+}

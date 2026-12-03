@@ -2,6 +2,11 @@
 /**
  * Csomagpontok szinkronizálása a Csomagpiac API-ból (naponta, Action Schedulerrel).
  *
+ * Két részből áll:
+ * - a hazai szállítók pontjai (locations/list) típusonként, egy futásban;
+ * - a Packeta átvevőpontok (packeta/points) országonként, a háttérben, rövid (kb. 20 mp-es) lépésekben, hogy egy
+ *   lépés se fusson bele a webes kérések időkorlátjába (a teljes lista több tízezer pont, 150+ oldal).
+ *
  * @package Csomagpiac\WooCommerce
  */
 
@@ -10,7 +15,9 @@ namespace Csomagpiac\WooCommerce\Points;
 use Csomagpiac\WooCommerce\Api\ApiException;
 use Csomagpiac\WooCommerce\Api\Client;
 use Csomagpiac\WooCommerce\Api\ParcelApi;
+use Csomagpiac\WooCommerce\Carriers\CarrierRegistry;
 use Csomagpiac\WooCommerce\Carriers\Packeta;
+use Csomagpiac\WooCommerce\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,21 +25,62 @@ final class PointsSync {
 
 	public const HOOK = 'csomagpiac_sync_points';
 
+	public const PACKETA_HOOK = 'csomagpiac_sync_packeta_points';
+
 	public const STATE_OPTION = 'csp_points_state';
+
+	/**
+	 * A futó / utolsó Packeta pontletöltés állapota (lánc azonosító, ország, oldal, darabszám, állapot).
+	 */
+	public const PACKETA_STATE_OPTION = 'csp_packeta_points_sync';
+
+	public const PACKETA_RUNNING = 'running';
+
+	public const PACKETA_DONE = 'done';
+
+	public const PACKETA_FAILED = 'failed';
 
 	private const MAX_PAGES = 500;
 
 	private const LOCK = 'csp_points_sync_lock';
 
+	/**
+	 * Egy Packeta háttérlépés időkerete másodpercben (a webes kérések gyakori 30 mp-es korlátja alatt).
+	 */
+	private const CHUNK_SECONDS = 20;
+
 	public function __construct(
 		private readonly Client $client,
 		private readonly ParcelApi $api,
 		private readonly PointsRepository $repository,
+		private readonly CarrierRegistry $carriers,
 	) {}
 
 	public function register(): void {
 		add_action( self::HOOK, array( $this, 'run_scheduled' ) );
+		add_action( self::PACKETA_HOOK, array( $this, 'run_packeta_chunk' ) );
 		add_action( 'admin_init', array( $this, 'ensure_schedule' ) );
+		// A Settings gyorsítótárának ürítése (10) után.
+		add_action( 'update_option_' . \Csomagpiac\WooCommerce\Settings\Settings::OPTION, array( $this, 'on_settings_updated' ), 20, 2 );
+	}
+
+	/**
+	 * Ha megváltozott a Packeta országok választása, a pontlistát azonnal újratöltjük a háttérben (az újonnan
+	 * kiválasztott országok pontjai letöltődnek, a kivettekéi a lánc végén törlődnek).
+	 *
+	 * @param mixed $old_value
+	 * @param mixed $new_value
+	 */
+	public function on_settings_updated( $old_value, $new_value ): void {
+		$old = is_array( $old_value ) ? (array) ( $old_value['packeta_point_countries'] ?? array() ) : array();
+		$new = is_array( $new_value ) ? (array) ( $new_value['packeta_point_countries'] ?? array() ) : array();
+
+		sort( $old );
+		sort( $new );
+
+		if ( $old !== $new && $this->client->has_token() ) {
+			$this->start_packeta_sync();
+		}
 	}
 
 	/**
@@ -61,7 +109,15 @@ final class PointsSync {
 	public function unschedule(): void {
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
 			as_unschedule_all_actions( self::HOOK );
+			as_unschedule_all_actions( self::PACKETA_HOOK );
 		}
+	}
+
+	/**
+	 * Fut-e éppen a hazai pontok letöltése (vagy egy megszakadt futás zárja még nem járt le).
+	 */
+	public function is_locked(): bool {
+		return (bool) get_transient( self::LOCK );
 	}
 
 	public function run_scheduled(): void {
@@ -71,12 +127,12 @@ final class PointsSync {
 			// Az állapotban és a naplóban rögzítve; a következő ütemezett futás újrapróbálja.
 		} catch ( \Throwable $e ) {
 			delete_transient( self::LOCK );
-			\Csomagpiac\WooCommerce\Plugin::instance()->logger()->exception( $e, 'Pickup point sync' );
+			Plugin::instance()->logger()->exception( $e, 'Pickup point sync' );
 		}
 	}
 
 	/**
-	 * A teljes pontlista letöltése és a helyi tábla frissítése.
+	 * A hazai pontok letöltése és a helyi tábla frissítése, majd a Packeta pontok letöltésének indítása a háttérben.
 	 *
 	 * @return array{count: int, synced_at: int, error: string|null, version: string}
 	 * @throws ApiException Ha a letöltés nem sikerül (a meglévő pontok ilyenkor megmaradnak).
@@ -94,17 +150,24 @@ final class PointsSync {
 
 		$started   = current_time( 'mysql', true );
 		$count     = 0;
-		$page      = 1;
-		$completed = false;
+		$requests  = 0;
+		$completed = true;
 
 		try {
-			do {
-				$result = $this->api->locations( $page );
-				$count += $this->repository->upsert( $result['data'], $started );
+			foreach ( $this->domestic_point_types() as $type_id ) {
+				$page = 1;
 
-				$completed = array() === $result['data'] || $page >= $result['total_pages'];
-				++$page;
-			} while ( ! $completed && $page <= self::MAX_PAGES );
+				do {
+					$result = $this->api->locations( $page, 500, $type_id );
+					$count += $this->repository->upsert( $result['data'], $started );
+					++$requests;
+
+					$done = array() === $result['data'] || $page >= $result['total_pages'];
+					++$page;
+				} while ( ! $done && $page <= self::MAX_PAGES );
+
+				$completed = $completed && $done;
+			}
 		} catch ( ApiException $e ) {
 			$this->save_state(
 				array(
@@ -113,23 +176,18 @@ final class PointsSync {
 				)
 			);
 			delete_transient( self::LOCK );
-			\Csomagpiac\WooCommerce\Plugin::instance()->logger()->error( sprintf( 'Pickup point sync failed on page %d: %s (existing points are kept)', $page, $e->getMessage() ) );
+			Plugin::instance()->logger()->error( sprintf( 'Pickup point sync failed (type %d, page %d): %s (existing points are kept)', $type_id ?? 0, $page ?? 0, $e->getMessage() ) );
 
 			throw $e;
 		}
 
-		$packeta = $this->sync_packeta( $started );
-		$count  += $packeta['count'];
+		// A Packeta pontjait a háttérlánc frissíti és takarítja, ezért itt megmaradnak.
+		$removed = $completed && $count > 0 ? $this->repository->delete_older_than( $started, self::packeta_types() ) : 0;
 
-		// Csak teljes letöltés után töröljük a megszűnt pontokat; ha a Packeta letöltése nem sikerült, a meglévő
-		// Packeta pontok megmaradnak.
-		$keep_types = $packeta['complete'] ? array() : array( Packeta::TYPE_POINT, Packeta::TYPE_BOX, Packeta::TYPE_PARTNER );
-		$removed    = $completed && $count > 0 ? $this->repository->delete_older_than( $started, $keep_types ) : 0;
-
-		\Csomagpiac\WooCommerce\Plugin::instance()->logger()->info( sprintf( 'Pickup point sync: %d points downloaded in %d pages, %d removed.', $count, $page - 1, $removed ) );
+		Plugin::instance()->logger()->info( sprintf( 'Pickup point sync: %d points downloaded in %d requests, %d removed.', $count, $requests, $removed ) );
 
 		if ( ! $completed ) {
-			\Csomagpiac\WooCommerce\Plugin::instance()->logger()->warning( sprintf( 'Pickup point sync stopped at the page limit (%d pages); removed points were not deleted.', self::MAX_PAGES ) );
+			Plugin::instance()->logger()->warning( sprintf( 'Pickup point sync stopped at the page limit (%d pages); removed points were not deleted.', self::MAX_PAGES ) );
 		}
 
 		$state = $this->save_state(
@@ -143,8 +201,10 @@ final class PointsSync {
 
 		delete_transient( self::LOCK );
 
+		$this->start_packeta_sync();
+
 		/**
-		 * A csomagpont szinkron lefutott.
+		 * A csomagpont szinkron lefutott (a Packeta pontok letöltése után újra lefut).
 		 */
 		do_action( 'csomagpiac_points_synced', $state );
 
@@ -152,58 +212,167 @@ final class PointsSync {
 	}
 
 	/**
-	 * A Packeta átvevőpontok letöltése (API 1.6) azokba az országokba, ahová a fiók pontra szállíthat.
+	 * A hazai szállítók ponttípusai (a bővítmény szállítási módjai szerint, a kivezetettekkel együtt, mert a régi
+	 * rendeléseknél még kellhetnek). A Packeta pontjai a locations/list válaszában is szerepelnek, ha a fiókban
+	 * engedélyezett, de azokat a packeta/points adja teljes adattal.
 	 *
-	 * @return array{count: int, complete: bool} complete: minden ország letöltése sikerült (vagy nincs Packeta)
+	 * @return array<int, int>
 	 */
-	private function sync_packeta( string $started ): array {
-		$account = \Csomagpiac\WooCommerce\Plugin::instance()->account();
-		$account->snapshot(); // Ütemezett futásban szükség esetén frissít.
-		$options = $account->packeta_options();
+	public function domestic_point_types(): array {
+		$types = array();
 
-		if ( null === $options ) {
-			return array(
-				'count'    => 0,
-				'complete' => false,
-			);
+		foreach ( $this->carriers->all() as $carrier ) {
+			if ( $carrier->is_point() && ! $carrier->is_foreign() ) {
+				$types = array_merge( $types, $carrier->point_types );
+			}
 		}
 
-		$by_code = array_column( $options, null, 'code' );
-		$count   = 0;
+		$types = array_values( array_diff( array_unique( array_map( 'intval', $types ) ), self::packeta_types() ) );
+		sort( $types );
 
-		foreach ( Packeta::countries( array( Packeta::MODE_POINT, Packeta::MODE_PARTNER_POINT ) ) as $country ) {
-			$page = 1;
+		return $types;
+	}
 
-			try {
-				do {
-					$result = $this->api->packeta_points( $country, $page );
-					$points = array_values( array_filter( array_map( static fn ( array $point ) => Packeta::point_from_api( $point, $by_code ), $result['data'] ) ) );
-					$count += $this->repository->upsert( $points, $started );
+	/**
+	 * @return array<int, int>
+	 */
+	public static function packeta_types(): array {
+		return array( Packeta::TYPE_POINT, Packeta::TYPE_BOX, Packeta::TYPE_PARTNER );
+	}
 
-					$done = array() === $result['data'] || $page >= $result['total_pages'];
-					++$page;
-				} while ( ! $done && $page <= self::MAX_PAGES );
-			} catch ( ApiException $e ) {
-				\Csomagpiac\WooCommerce\Plugin::instance()->logger()->warning( sprintf( 'Packeta pickup point sync failed for %s on page %d: %s (existing Packeta points are kept)', $country, $page, $e->getMessage() ) );
+	/**
+	 * Új Packeta letöltési lánc indítása (a futó lánc ezzel leáll, mert a lépései a lánc azonosítóját ellenőrzik).
+	 */
+	public function start_packeta_sync(): void {
+		$account = Plugin::instance()->account();
+		$account->snapshot(); // Ütemezett futásban szükség esetén frissít.
 
-				return array(
-					'count'    => $count,
-					'complete' => false,
-				);
+		// Ismeretlen állapotban (nincs fiókadat) a meglévő Packeta pontok maradnak.
+		if ( null === $account->packeta_options() ) {
+			return;
+		}
+
+		$chain = array(
+			'id'         => current_time( 'mysql', true ),
+			'countries'  => Packeta::point_countries(),
+			'index'      => 0,
+			'page'       => 1,
+			'count'      => 0,
+			'status'     => self::PACKETA_RUNNING,
+			'error'      => null,
+			'started_at' => time(),
+		);
+
+		$this->save_packeta_state( $chain );
+
+		if ( function_exists( 'as_enqueue_async_action' ) ) {
+			as_enqueue_async_action( self::PACKETA_HOOK, array( 'chain' => $chain['id'] ), 'csomagpiac' );
+		} else {
+			$this->run_packeta_chunk( $chain['id'] );
+		}
+	}
+
+	/**
+	 * A Packeta lánc egy lépése: legfeljebb CHUNK_SECONDS ideig tölt le oldalakat, utána a folytatást ütemezi.
+	 */
+	public function run_packeta_chunk( mixed $chain_id = '' ): void {
+		$chain = $this->packeta_state();
+
+		if ( null === $chain || $chain['id'] !== (string) $chain_id || self::PACKETA_RUNNING !== $chain['status'] ) {
+			return;
+		}
+
+		if ( ! $this->repository->is_installed() ) {
+			$this->repository->install();
+		}
+
+		$by_code  = array_column( Packeta::options() ?? array(), null, 'code' );
+		$deadline = microtime( true ) + self::CHUNK_SECONDS;
+
+		try {
+			while ( $chain['index'] < count( $chain['countries'] ) ) {
+				$country = (string) $chain['countries'][ $chain['index'] ];
+				$result  = $this->api->packeta_points( $country, $chain['page'] );
+				$points  = array_values( array_filter( array_map( static fn ( array $point ) => Packeta::point_from_api( $point, $by_code ), $result['data'] ) ) );
+
+				$chain['count'] += $this->repository->upsert( $points, $chain['id'] );
+
+				if ( array() === $result['data'] || $chain['page'] >= $result['total_pages'] || $chain['page'] >= self::MAX_PAGES ) {
+					++$chain['index'];
+					$chain['page'] = 1;
+				} else {
+					++$chain['page'];
+				}
+
+				// Action Scheduler nélkül (nem fordulhat elő WooCommerce mellett) egyben fut végig.
+				if ( function_exists( 'as_enqueue_async_action' ) && microtime( true ) >= $deadline && $chain['index'] < count( $chain['countries'] ) ) {
+					$this->save_packeta_state( $chain );
+					as_enqueue_async_action( self::PACKETA_HOOK, array( 'chain' => $chain['id'] ), 'csomagpiac' );
+
+					return;
+				}
 			}
+		} catch ( \Throwable $e ) {
+			$country = (string) ( $chain['countries'][ $chain['index'] ] ?? '' );
 
-			if ( ! $done ) {
-				return array(
-					'count'    => $count,
-					'complete' => false,
-				);
-			}
+			Plugin::instance()->logger()->warning( sprintf( 'Packeta pickup point sync failed for %s on page %d: %s (existing Packeta points are kept)', $country, $chain['page'], $e->getMessage() ) );
+
+			$chain['status'] = self::PACKETA_FAILED;
+			$chain['error']  = $e->getMessage();
+			$this->save_packeta_state( $chain );
+
+			return;
+		}
+
+		// Teljes letöltés után a megszűnt (vagy már nem elérhető országbeli) Packeta pontok törlése.
+		$removed = $this->repository->delete_types_older_than( $chain['id'], self::packeta_types() );
+
+		$chain['status']      = self::PACKETA_DONE;
+		$chain['finished_at'] = time();
+		$this->save_packeta_state( $chain );
+
+		Plugin::instance()->logger()->info( sprintf( 'Packeta pickup point sync: %d points downloaded for %d countries, %d removed.', $chain['count'], count( $chain['countries'] ), $removed ) );
+
+		$state = $this->save_state(
+			array(
+				'count'   => array_sum( $this->repository->counts() ),
+				'version' => substr( md5( $chain['id'] . 'packeta' . $chain['count'] ), 0, 12 ),
+			)
+		);
+
+		do_action( 'csomagpiac_points_synced', $state );
+	}
+
+	/**
+	 * A Packeta lánc állapota; null, ha még nem futott.
+	 *
+	 * @return array{id: string, countries: array<int, string>, index: int, page: int, count: int, status: string, error: string|null, started_at: int, finished_at?: int}|null
+	 */
+	public function packeta_state(): ?array {
+		$state = get_option( self::PACKETA_STATE_OPTION );
+
+		if ( ! is_array( $state ) || ! isset( $state['id'] ) ) {
+			return null;
 		}
 
 		return array(
-			'count'    => $count,
-			'complete' => true,
+			'id'          => (string) $state['id'],
+			'countries'   => array_values( array_map( 'strval', (array) ( $state['countries'] ?? array() ) ) ),
+			'index'       => (int) ( $state['index'] ?? 0 ),
+			'page'        => max( 1, (int) ( $state['page'] ?? 1 ) ),
+			'count'       => (int) ( $state['count'] ?? 0 ),
+			'status'      => (string) ( $state['status'] ?? '' ),
+			'error'       => isset( $state['error'] ) && is_string( $state['error'] ) ? $state['error'] : null,
+			'started_at'  => (int) ( $state['started_at'] ?? 0 ),
+			'finished_at' => (int) ( $state['finished_at'] ?? 0 ),
 		);
+	}
+
+	/**
+	 * @param array<string, mixed> $state
+	 */
+	private function save_packeta_state( array $state ): void {
+		update_option( self::PACKETA_STATE_OPTION, $state, false );
 	}
 
 	/**

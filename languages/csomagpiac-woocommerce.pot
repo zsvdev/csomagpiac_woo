@@ -1706,3 +1706,82 @@ msgstr ""
 #: includes/Admin/OrderMetabox.php
 msgid "Enter all three package dimensions (length, width, height) as whole centimetres between 1 and 1000, or leave all three empty."
 msgstr ""
+
+#. translators: 1: Packeta weight limit in kg, 2: cart weight in kg
+#: includes/Shipping/PacketaWeightNotice.php
+msgid "Packeta shipping is only available up to %1$s kg; the cart weighs %2$s kg."
+msgstr ""
+
+#: includes/Checkout/BlocksCheckout.php
+msgid "Why Packeta shipping is not available for the cart (weight limit), if so."
+msgstr ""
+
+#: includes/Admin/AdminAjax.php
+msgid "The Packeta pickup points are downloaded in the background; this takes a few minutes."
+msgstr ""
+
+#. translators: 1: number of countries done, 2: number of countries
+#: includes/Admin/SettingsTab.php
+msgid "Packeta pickup points: downloading in the background (%1$s of %2$s countries done)."
+msgstr ""
+
+#. translators: %s: error
+#: includes/Admin/SettingsTab.php
+msgid "Packeta pickup points: the last download failed (%s); the existing points are kept and the next sync tries again."
+msgstr ""
+
+#. translators: 1: number of countries, 2: date and time
+#: includes/Admin/SettingsTab.php
+msgid "Packeta pickup points: %1$s countries, last downloaded %2$s."
+msgstr ""
+
+#: includes/Admin/AdminAjax.php
+msgid "A pickup point sync is already running. Try again in a few minutes."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Pickup point countries"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "The \"Packeta pickup point (abroad)\" method is offered, and its pickup points are downloaded, only for these countries. Leave empty for every available country. Fewer countries make the daily pickup point sync faster. Home delivery is not affected."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "All available countries"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Hungary"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Packeta abroad (by country)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Home delivery to %1$s countries, pickup points in %2$s countries. One package per shipment, up to %3$s kg."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Add the \"Csomagpiac – Packeta home delivery (abroad)\" and \"Csomagpiac – Packeta pickup point (abroad)\" methods to a shipping zone in %s."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Ask Csomagpiac to enable Packeta shipping abroad for your account, then refresh the account data on the General tab."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Cash on delivery not available"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Cash on delivery is not enabled for Packeta shipments in your Csomagpiac account. When a Packeta shipping method is chosen, the cash on delivery payment method is hidden at checkout, and orders paid by cash on delivery cannot be sent with Packeta."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Cash on delivery is not available with these delivery options: %s. For them, the cash on delivery payment method is hidden at checkout."
+msgstr ""

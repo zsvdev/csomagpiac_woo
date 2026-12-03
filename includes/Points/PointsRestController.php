@@ -10,6 +10,7 @@
 namespace Csomagpiac\WooCommerce\Points;
 
 use Csomagpiac\WooCommerce\Carriers\CarrierRegistry;
+use Csomagpiac\WooCommerce\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -34,7 +35,15 @@ final class PointsRestController {
 			$args['country'] = $country;
 		}
 
-		return add_query_arg( $args, rest_url( self::NAMESPACE . '/points' ) );
+		return add_query_arg( $args, self::base_url() );
+	}
+
+	/**
+	 * A végpont URL-je a pontlista verziójával: a válasz egy óráig gyorsítótárazható, de egy új szinkron után
+	 * az URL is változik, így a böngésző nem a régi (pl. még üres) listát mutatja.
+	 */
+	public static function base_url(): string {
+		return add_query_arg( 'v', rawurlencode( Plugin::instance()->points_sync()->state()['version'] ), rest_url( self::NAMESPACE . '/points' ) );
 	}
 
 	public function register_routes(): void {

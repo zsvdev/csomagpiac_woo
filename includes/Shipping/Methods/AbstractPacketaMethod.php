@@ -22,6 +22,15 @@ abstract class AbstractPacketaMethod extends AbstractCspMethod {
 	abstract protected function modes(): array;
 
 	/**
+	 * Az országok, ahová a mód kínálható (külföldi országok, a fiók Packeta opciói szerint).
+	 *
+	 * @return array<int, string>
+	 */
+	protected function countries(): array {
+		return Packeta::countries( $this->modes() );
+	}
+
+	/**
 	 * Csak olyan külföldi országba, ahová a Packeta ezzel a móddal szállít, és legfeljebb 15 kg-os kosárral
 	 * (küldeményenként egy csomag).
 	 *
@@ -30,11 +39,32 @@ abstract class AbstractPacketaMethod extends AbstractCspMethod {
 	protected function fits_carrier_limits( array $package ): bool {
 		$country = strtoupper( (string) ( $package['destination']['country'] ?? '' ) );
 
-		if ( ! Packeta::supports( $country, $this->modes() ) ) {
+		if ( ! in_array( $country, $this->countries(), true ) ) {
 			return false;
 		}
 
-		return wc_get_weight( self::package_weight( $package ), 'kg' ) <= Packeta::MAX_WEIGHT_KG;
+		return self::package_weight_kg( $package ) <= Packeta::MAX_WEIGHT_KG;
+	}
+
+	/**
+	 * Csak a súlykorlát miatt nem választható-e a mód: a fiókban engedélyezett, a Packeta szállít a címzett
+	 * országába, de a kosár nehezebb 15 kg-nál. Ilyenkor a pénztár jelzi, miért hiányzik a mód.
+	 *
+	 * @param array<string, mixed> $package
+	 */
+	public function exceeds_weight_limit( array $package ): bool {
+		$country = strtoupper( (string) ( $package['destination']['country'] ?? '' ) );
+
+		return $this->is_enabled_for_account()
+			&& in_array( $country, $this->countries(), true )
+			&& self::package_weight_kg( $package ) > Packeta::MAX_WEIGHT_KG;
+	}
+
+	/**
+	 * @param array<string, mixed> $package
+	 */
+	public static function package_weight_kg( array $package ): float {
+		return (float) wc_get_weight( self::package_weight( $package ), 'kg' );
 	}
 
 	/**
@@ -45,7 +75,7 @@ abstract class AbstractPacketaMethod extends AbstractCspMethod {
 	public function __construct( $instance_id = 0 ) {
 		parent::__construct( $instance_id );
 
-		$countries = Packeta::countries( $this->modes() );
+		$countries = $this->countries();
 
 		if ( array() === $countries ) {
 			return;

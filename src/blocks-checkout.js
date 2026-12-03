@@ -115,11 +115,39 @@ const PickupPointSelector = () => {
 	);
 };
 
+const PACKETA_NOTICE_ID = 'csomagpiac-packeta-weight';
+const PACKETA_NOTICE_CONTEXT = 'wc/checkout';
+
+// Ha a Packeta csak a 15 kg-os korlát miatt hiányzik a szállítási módok közül, a pénztár tetején jelezzük.
+// Szállítási mód nélkül a csomagok slotja nem is jelenik meg, ezért ez a komponens a slot mellett fut.
+const PacketaWeightNotice = () => {
+	const message = useSelect(
+		( selectStore ) => selectStore( CART_STORE ).getCartData()?.extensions?.csomagpiac?.packeta_notice || '',
+		[]
+	);
+	const { createInfoNotice, removeNotice } = useDispatch( 'core/notices' );
+
+	useEffect( () => {
+		if ( message ) {
+			createInfoNotice( message, { id: PACKETA_NOTICE_ID, context: PACKETA_NOTICE_CONTEXT, isDismissible: false } );
+		} else {
+			removeNotice( PACKETA_NOTICE_ID, PACKETA_NOTICE_CONTEXT );
+		}
+	}, [ message, createInfoNotice, removeNotice ] );
+
+	useEffect( () => () => removeNotice( PACKETA_NOTICE_ID, PACKETA_NOTICE_CONTEXT ), [ removeNotice ] );
+
+	return null;
+};
+
 registerPlugin( 'csomagpiac-pickup-point', {
 	render: () => (
-		<ExperimentalOrderShippingPackages>
-			<PickupPointSelector />
-		</ExperimentalOrderShippingPackages>
+		<>
+			<PacketaWeightNotice />
+			<ExperimentalOrderShippingPackages>
+				<PickupPointSelector />
+			</ExperimentalOrderShippingPackages>
+		</>
 	),
 	scope: 'woocommerce-checkout',
 } );

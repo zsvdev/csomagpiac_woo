@@ -11,6 +11,7 @@ use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
 use Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema;
 use Csomagpiac\WooCommerce\Carriers\CarrierRegistry;
 use Csomagpiac\WooCommerce\Plugin;
+use Csomagpiac\WooCommerce\Shipping\PacketaWeightNotice;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -51,11 +52,20 @@ final class BlocksCheckout {
 			array(
 				'endpoint'        => CartSchema::IDENTIFIER,
 				'namespace'       => self::NAMESPACE,
-				'data_callback'   => fn () => array( 'selected_points' => $this->selected->all() ),
+				'data_callback'   => fn () => array(
+					'selected_points' => $this->selected->all(),
+					'packeta_notice'  => PacketaWeightNotice::message(),
+				),
 				'schema_callback' => static fn () => array(
 					'selected_points' => array(
 						'description' => __( 'Selected pickup points by shipping method.', 'csomagpiac-woocommerce' ),
 						'type'        => 'object',
+						'context'     => array( 'view', 'edit' ),
+						'readonly'    => true,
+					),
+					'packeta_notice'  => array(
+						'description' => __( 'Why Packeta shipping is not available for the cart (weight limit), if so.', 'csomagpiac-woocommerce' ),
+						'type'        => array( 'string', 'null' ),
 						'context'     => array( 'view', 'edit' ),
 						'readonly'    => true,
 					),

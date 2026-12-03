@@ -647,3 +647,17 @@ html.csp-picker-open {
 	color: #b42318;
 	font-size: 0.9em;
 }
+
+// Klasszikus kosár / pénztár: a Packeta 15 kg-os korlátjának jelzése a szállítás alatt.
+.csp-packeta-weight-notice td,
+.woocommerce table.shop_table .csp-packeta-weight-notice td {
+	padding-top: 0;
+	text-transform: none;
+}
+
+.csp-packeta-weight-notice .csp-notice-text {
+	margin: 0;
+	font-size: 0.875em;
+	line-height: 1.4;
+	opacity: 0.85;
+}

@@ -114,6 +114,28 @@ final class Packeta {
 	}
 
 	/**
+	 * A csomagpontos kézbesítés országai: az elérhetők közül a beállításokban kiválasztottak (üres választás:
+	 * mind). Csak ezek pontjai töltődnek le, és csak ide kínáljuk a Packeta csomagpont szállítási módot.
+	 *
+	 * @return array<int, string>
+	 */
+	public static function point_countries(): array {
+		return self::filter_countries(
+			self::countries( array( self::MODE_POINT, self::MODE_PARTNER_POINT ) ),
+			Plugin::instance()->settings()->packeta_point_countries()
+		);
+	}
+
+	/**
+	 * @param array<int, string> $available
+	 * @param array<int, string> $selected  üres: mind
+	 * @return array<int, string>
+	 */
+	public static function filter_countries( array $available, array $selected ): array {
+		return $selected ? array_values( array_intersect( $available, $selected ) ) : $available;
+	}
+
+	/**
 	 * Kérhető-e utánvét az országba a megadott módok mindegyikénél (ismeretlen opciónál nem).
 	 *
 	 * @param array<int, string> $modes
@@ -132,6 +154,27 @@ final class Packeta {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Azoknak a kézbesítési opcióknak a nevei, amelyeknél nem kérhető utánvét (a beállítások információs dobozához).
+	 *
+	 * @param array<int, array<string, mixed>> $options a fiók Packeta opciói
+	 * @return array<int, string>
+	 */
+	public static function cod_blocked_labels( array $options ): array {
+		$labels = array();
+
+		foreach ( $options as $option ) {
+			if ( empty( $option['codAllowed'] ) ) {
+				$labels[] = '' !== (string) ( $option['label'] ?? '' ) ? (string) $option['label'] : (string) ( $option['code'] ?? '' );
+			}
+		}
+
+		$labels = array_values( array_unique( array_filter( $labels ) ) );
+		sort( $labels );
+
+		return $labels;
 	}
 
 	/**

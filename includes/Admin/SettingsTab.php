@@ -7,10 +7,13 @@
 
 namespace Csomagpiac\WooCommerce\Admin;
 
+use Csomagpiac\WooCommerce\Api\AccountCache;
+use Csomagpiac\WooCommerce\Carriers\Packeta;
 use Csomagpiac\WooCommerce\Orders\LargePayloadBuilder;
 use Csomagpiac\WooCommerce\Orders\ShipmentStatus;
 use Csomagpiac\WooCommerce\Orders\StatusSync;
 use Csomagpiac\WooCommerce\Plugin;
+use Csomagpiac\WooCommerce\Points\PointsSync;
 use Csomagpiac\WooCommerce\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -28,6 +31,7 @@ final class SettingsTab extends \WC_Settings_Page {
 		add_action( 'woocommerce_admin_field_csp_status_mapping', array( $this, 'render_status_mapping' ) );
 		add_action( 'woocommerce_admin_field_csp_status_sync_status', array( $this, 'render_status_sync_status' ) );
 		add_action( 'woocommerce_admin_field_csp_pannonxp_status', array( $this, 'render_pannonxp_status' ) );
+		add_action( 'woocommerce_admin_field_csp_packeta_status', array( $this, 'render_packeta_status' ) );
 	}
 
 	/**
@@ -386,8 +390,37 @@ final class SettingsTab extends \WC_Settings_Page {
 	}
 
 	/**
-	 * @return array<int, array<string, mixed>>
+	 * A Packeta csomagpontos országok a fiók opciói szerint, a pontfajtákkal (pl. "Lengyelország – InPost
+	 * csomagautomata (Paczkomaty)"). A már kiválasztott, de most nem elérhető országok is megmaradnak a listában.
+	 *
+	 * @return array<string, string>
 	 */
+	private function packeta_point_country_options(): array {
+		$names = WC()->countries ? WC()->countries->get_countries() : array();
+		$kinds = array();
+
+		foreach ( Packeta::options() ?? array() as $option ) {
+			if ( in_array( $option['mode'], array( Packeta::MODE_POINT, Packeta::MODE_PARTNER_POINT ), true ) ) {
+				$kinds[ $option['country'] ][] = Packeta::partner_type_name( $option['label'] );
+			}
+		}
+
+		foreach ( $this->plugin->settings()->packeta_point_countries() as $code ) {
+			$kinds[ $code ] ??= array();
+		}
+
+		$options = array();
+
+		foreach ( $kinds as $code => $labels ) {
+			$name             = $names[ $code ] ?? $code;
+			$options[ $code ] = $labels ? $name . ' – ' . implode( ', ', array_unique( $labels ) ) : $name;
+		}
+
+		asort( $options );
+
+		return $options;
+	}
+
 	protected function get_settings_for_packeta_section() {
 		$size_field = static fn ( string $key, string $title, string $desc = '' ): array => array(
 			'title'             => $title,
@@ -406,6 +439,21 @@ final class SettingsTab extends \WC_Settings_Page {
 				'type'  => 'title',
 				'desc'  => __( 'The package size is sent to Csomagpiac with Packeta shipments: the dimensions of the largest product in the order, or the default size below if the products have no dimensions. It can be changed on each order before the label is created. InPost parcel lockers (Poland) require the size: if it is not known, enter it on the order before creating the label.', 'csomagpiac-woocommerce' ),
 				'id'    => 'csp_packeta',
+			),
+			array(
+				'type' => 'csp_packeta_status',
+				'id'   => 'csp_packeta_status',
+			),
+			array(
+				'title'             => __( 'Pickup point countries', 'csomagpiac-woocommerce' ),
+				'desc'              => __( 'The "Packeta pickup point (abroad)" method is offered, and its pickup points are downloaded, only for these countries. Leave empty for every available country. Fewer countries make the daily pickup point sync faster. Home delivery is not affected.', 'csomagpiac-woocommerce' ),
+				'id'                => SettingsPage::field( 'packeta_point_countries' ),
+				'type'              => 'multiselect',
+				'class'             => 'wc-enhanced-select',
+				'css'               => 'min-width:420px',
+				'default'           => array(),
+				'options'           => $this->packeta_point_country_options(),
+				'custom_attributes' => array( 'data-placeholder' => __( 'All available countries', 'csomagpiac-woocommerce' ) ),
 			),
 			$size_field( 'packeta_size_length', __( 'Default package length (cm)', 'csomagpiac-woocommerce' ), __( 'Used when the products have no dimensions. Leave all three empty to send no size.', 'csomagpiac-woocommerce' ) ),
 			$size_field( 'packeta_size_width', __( 'Default package width (cm)', 'csomagpiac-woocommerce' ) ),
@@ -525,7 +573,7 @@ final class SettingsTab extends \WC_Settings_Page {
 						</p>
 						<p>
 							<strong><?php esc_html_e( 'Enabled carriers:', 'csomagpiac-woocommerce' ); ?></strong>
-							<?php echo esc_html( implode( ', ', array_map( 'strtoupper', array_merge( $snapshot['handlers'], array_column( $snapshot['large_handlers'], 'handler' ) ) ) ) ?: '—' ); ?>
+							<?php echo esc_html( implode( ', ', array_map( 'strtoupper', AccountCache::carrier_codes( $snapshot ) ) ) ?: '—' ); ?>
 						</p>
 						<p class="description">
 							<?php
@@ -557,6 +605,44 @@ final class SettingsTab extends \WC_Settings_Page {
 	/**
 	 * @param array<string, mixed> $field
 	 */
+	/**
+	 * A Packeta pontok háttérben futó letöltésének állapota.
+	 */
+	private function render_packeta_sync_status(): void {
+		$packeta = $this->plugin->points_sync()->packeta_state();
+
+		if ( null === $packeta ) {
+			return;
+		}
+
+		$countries = count( $packeta['countries'] );
+
+		if ( PointsSync::PACKETA_RUNNING === $packeta['status'] ) {
+			$text = sprintf(
+				/* translators: 1: number of countries done, 2: number of countries */
+				__( 'Packeta pickup points: downloading in the background (%1$s of %2$s countries done).', 'csomagpiac-woocommerce' ),
+				number_format_i18n( $packeta['index'] ),
+				number_format_i18n( $countries )
+			);
+			echo '<br>' . esc_html( $text );
+		} elseif ( PointsSync::PACKETA_FAILED === $packeta['status'] ) {
+			$text = sprintf(
+				/* translators: %s: error */
+				__( 'Packeta pickup points: the last download failed (%s); the existing points are kept and the next sync tries again.', 'csomagpiac-woocommerce' ),
+				(string) $packeta['error']
+			);
+			echo '<br><span class="csp-text-danger">' . esc_html( $text ) . '</span>';
+		} elseif ( PointsSync::PACKETA_DONE === $packeta['status'] && $packeta['finished_at'] ) {
+			$text = sprintf(
+				/* translators: 1: number of countries, 2: date and time */
+				__( 'Packeta pickup points: %1$s countries, last downloaded %2$s.', 'csomagpiac-woocommerce' ),
+				number_format_i18n( $countries ),
+				wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $packeta['finished_at'] )
+			);
+			echo '<br>' . esc_html( $text );
+		}
+	}
+
 	public function render_points_status( array $field ): void {
 		$state  = $this->plugin->points_sync()->state();
 		$counts = $this->plugin->points()->counts();
@@ -575,10 +661,27 @@ final class SettingsTab extends \WC_Settings_Page {
 							<span class="csp-badge csp-badge--neutral"><?php esc_html_e( 'No pickup points yet', 'csomagpiac-woocommerce' ); ?></span>
 						<?php endif; ?>
 					</p>
-					<?php if ( $counts ) : ?>
+					<?php
+					$packeta_types = PointsSync::packeta_types();
+					$domestic      = array_diff_key( $counts, array_flip( $packeta_types ) );
+					$abroad        = $this->plugin->points()->country_counts( $packeta_types );
+					$country_names = WC()->countries ? WC()->countries->get_countries() : array();
+					?>
+					<?php if ( $domestic ) : ?>
+						<?php if ( $abroad ) : ?>
+							<p class="csp-point-counts__title"><?php esc_html_e( 'Hungary', 'csomagpiac-woocommerce' ); ?></p>
+						<?php endif; ?>
 						<ul class="csp-point-counts">
-							<?php foreach ( $counts as $type_id => $count ) : ?>
+							<?php foreach ( $domestic as $type_id => $count ) : ?>
 								<li><?php echo esc_html( ( $labels[ $type_id ] ?? '#' . $type_id ) . ': ' . number_format_i18n( $count ) ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+					<?php if ( $abroad ) : ?>
+						<p class="csp-point-counts__title"><?php esc_html_e( 'Packeta abroad (by country)', 'csomagpiac-woocommerce' ); ?></p>
+						<ul class="csp-point-counts">
+							<?php foreach ( $abroad as $code => $count ) : ?>
+								<li><?php echo esc_html( ( $country_names[ $code ] ?? $code ) . ': ' . number_format_i18n( $count ) ); ?></li>
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>
@@ -594,6 +697,7 @@ final class SettingsTab extends \WC_Settings_Page {
 						<?php if ( $state['error'] ) : ?>
 							<br><span class="csp-text-danger"><?php echo esc_html( sprintf( /* translators: %s: error */ __( 'Last error: %s', 'csomagpiac-woocommerce' ), $state['error'] ) ); ?></span>
 						<?php endif; ?>
+						<?php $this->render_packeta_sync_status(); ?>
 					</p>
 					<p>
 						<button type="button" class="button csp-js-action" data-action="csp_sync_points" <?php disabled( ! $this->plugin->settings()->has_token() ); ?>><?php esc_html_e( 'Sync pickup points now', 'csomagpiac-woocommerce' ); ?></button>
@@ -645,6 +749,75 @@ final class SettingsTab extends \WC_Settings_Page {
 					<?php else : ?>
 						<p><span class="csp-badge csp-badge--neutral"><?php esc_html_e( 'Not enabled in your account', 'csomagpiac-woocommerce' ); ?></span></p>
 						<p class="description"><?php esc_html_e( 'Ask Csomagpiac to enable large parcel (Pannon XP) shipping for your account, then refresh the account data on the General tab.', 'csomagpiac-woocommerce' ); ?></p>
+					<?php endif; ?>
+				</div>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * A Packeta elérhetősége a fiókban (a packeta/options alapján; a Packeta a külföldi csomagkezelők között
+	 * engedélyezett, ezért a handlers listában nem szerepel).
+	 *
+	 * @param array<string, mixed> $field
+	 */
+	public function render_packeta_status( array $field ): void {
+		$options     = Packeta::options();
+		$cod_blocked = $options ? Packeta::cod_blocked_labels( $options ) : array();
+		$no_cod      = $options && count( $cod_blocked ) >= count( array_unique( array_column( $options, 'label' ) ) );
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc"><?php esc_html_e( 'Availability', 'csomagpiac-woocommerce' ); ?></th>
+			<td class="forminp">
+				<div class="csp-status-card">
+					<?php if ( $options ) : ?>
+						<p>
+							<span class="csp-badge csp-badge--success"><?php esc_html_e( 'Enabled in your account', 'csomagpiac-woocommerce' ); ?></span>
+							<?php if ( $no_cod ) : ?>
+								<span class="csp-badge csp-badge--pending"><?php esc_html_e( 'Cash on delivery not available', 'csomagpiac-woocommerce' ); ?></span>
+							<?php endif; ?>
+						</p>
+						<?php if ( $no_cod ) : ?>
+							<p class="description"><?php esc_html_e( 'Cash on delivery is not enabled for Packeta shipments in your Csomagpiac account. When a Packeta shipping method is chosen, the cash on delivery payment method is hidden at checkout, and orders paid by cash on delivery cannot be sent with Packeta.', 'csomagpiac-woocommerce' ); ?></p>
+						<?php elseif ( $cod_blocked ) : ?>
+							<p class="description">
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: %s: list of delivery options */
+										__( 'Cash on delivery is not available with these delivery options: %s. For them, the cash on delivery payment method is hidden at checkout.', 'csomagpiac-woocommerce' ),
+										implode( '; ', $cod_blocked )
+									)
+								);
+								?>
+							</p>
+						<?php endif; ?>
+						<p class="description">
+							<?php
+							echo esc_html(
+								sprintf(
+									/* translators: 1: number of countries with home delivery, 2: number of countries with pickup points, 3: max weight */
+									__( 'Home delivery to %1$s countries, pickup points in %2$s countries. One package per shipment, up to %3$s kg.', 'csomagpiac-woocommerce' ),
+									number_format_i18n( count( Packeta::countries( array( Packeta::MODE_HOME ) ) ) ),
+									number_format_i18n( count( Packeta::countries( array( Packeta::MODE_POINT, Packeta::MODE_PARTNER_POINT ) ) ) ),
+									number_format_i18n( Packeta::MAX_WEIGHT_KG )
+								)
+							);
+							?>
+						</p>
+						<p class="description">
+							<?php
+							printf(
+								/* translators: %s: link to shipping zones */
+								esc_html__( 'Add the "Csomagpiac – Packeta home delivery (abroad)" and "Csomagpiac – Packeta pickup point (abroad)" methods to a shipping zone in %s.', 'csomagpiac-woocommerce' ),
+								'<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=shipping' ) ) . '">' . esc_html__( 'WooCommerce → Settings → Shipping', 'csomagpiac-woocommerce' ) . '</a>'
+							);
+							?>
+						</p>
+					<?php else : ?>
+						<p><span class="csp-badge csp-badge--neutral"><?php esc_html_e( 'Not enabled in your account', 'csomagpiac-woocommerce' ); ?></span></p>
+						<p class="description"><?php esc_html_e( 'Ask Csomagpiac to enable Packeta shipping abroad for your account, then refresh the account data on the General tab.', 'csomagpiac-woocommerce' ); ?></p>
 					<?php endif; ?>
 				</div>
 			</td>

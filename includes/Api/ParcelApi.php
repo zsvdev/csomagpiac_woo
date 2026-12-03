@@ -80,15 +80,18 @@ final class ParcelApi {
 	 *
 	 * @return array{data: array<int, array<string, mixed>>, total_pages: int}
 	 */
-	public function locations( int $page, int $per_page = 500 ): array {
-		$response = $this->client->get(
-			'locations/list',
-			array(
-				'page'         => $page,
-				'countPerPage' => $per_page,
-			),
-			60
+	public function locations( int $page, int $per_page = 500, ?int $type_id = null ): array {
+		$query = array(
+			'page'         => $page,
+			'countPerPage' => $per_page,
 		);
+
+		// Típusonkénti lekérés: a Packeta pontjai (ha a fiókban engedélyezett) így nem jönnek le kétszer.
+		if ( null !== $type_id && $type_id > 0 ) {
+			$query['typeId'] = $type_id;
+		}
+
+		$response = $this->client->get( 'locations/list', $query, 60 );
 
 		return array(
 			'data'        => array_values( array_filter( (array) ( $response['data'] ?? array() ), 'is_array' ) ),

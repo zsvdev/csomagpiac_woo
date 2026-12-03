@@ -9,6 +9,7 @@ namespace Csomagpiac\WooCommerce\Admin;
 
 use Automattic\WooCommerce\Utilities\LoggingUtil;
 use Automattic\WooCommerce\Utilities\OrderUtil;
+use Csomagpiac\WooCommerce\Api\AccountCache;
 use Csomagpiac\WooCommerce\Logging\Logger;
 use Csomagpiac\WooCommerce\Plugin;
 
@@ -146,7 +147,7 @@ final class LogPage {
 			'Versions:       plugin ' . Plugin::VERSION . ' | WordPress ' . $wp_version . ' | WooCommerce ' . ( defined( 'WC_VERSION' ) ? WC_VERSION : '?' ) . ' | PHP ' . PHP_VERSION,
 			'Setup:          HPOS ' . $hpos . ' | checkout ' . $checkout . ' | locale ' . get_locale() . ' | currency ' . get_woocommerce_currency(),
 			'API:            ' . $this->plugin->client()->base_url() . ( $settings->is_dev_mode() ? ' (test mode)' : '' ) . ' | token ' . ( $settings->has_token() ? 'set' : 'NOT SET' ),
-			'Carriers:       ' . ( $snapshot ? implode( ', ', array_merge( $snapshot['handlers'], array_column( $snapshot['large_handlers'], 'handler' ) ) ) . ' (refreshed ' . gmdate( 'Y-m-d H:i', (int) $snapshot['refreshed_at'] ) . ' UTC)' : 'unknown' ),
+			'Carriers:       ' . ( $snapshot ? implode( ', ', AccountCache::carrier_codes( $snapshot ) ) . ' (refreshed ' . gmdate( 'Y-m-d H:i', (int) $snapshot['refreshed_at'] ) . ' UTC)' : 'unknown' ),
 			'Pickup points:  ' . $points['count'] . ( $points['synced_at'] ? ' (synced ' . gmdate( 'Y-m-d H:i', $points['synced_at'] ) . ' UTC)' : '' ) . ( $points['error'] ? ' | last error: ' . $points['error'] : '' ),
 			'Status sync:    ' . $settings->string( 'status_sync' ) . ( $last ? ' (last run ' . gmdate( 'Y-m-d H:i', $last ) . ' UTC)' : '' ),
 			'Label format:   ' . $settings->label_format() . ' | bulk ' . $settings->bulk_layout(),

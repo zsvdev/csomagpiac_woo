@@ -60,6 +60,7 @@ final class Settings {
 			'packeta_size_length'            => '',
 			'packeta_size_width'             => '',
 			'packeta_size_height'            => '',
+			'packeta_point_countries'        => array(),
 			'mpl_insurance'                  => 'no',
 			'delete_data_on_uninstall'       => 'no',
 			'debug_log'                      => 'no',
@@ -168,6 +169,17 @@ final class Settings {
 	/**
 	 * @return array<int, string>
 	 */
+	/**
+	 * A Packeta csomagpontos kézbesítés kiválasztott országai (üres: minden elérhető ország).
+	 *
+	 * @return array<int, string>
+	 */
+	public function packeta_point_countries(): array {
+		$countries = array_map( static fn ( $code ) => strtoupper( trim( (string) $code ) ), $this->get_array( 'packeta_point_countries' ) );
+
+		return array_values( array_unique( array_filter( $countries, static fn ( string $code ) => 1 === preg_match( '/^[A-Z]{2}$/', $code ) ) ) );
+	}
+
 	public function cod_gateways(): array {
 		$gateways = array_values( array_filter( array_map( 'strval', $this->get_array( 'cod_gateways' ) ) ) );
 

@@ -34,7 +34,7 @@ foreach ( $csomagpiac_options as $csomagpiac_option ) {
 
 // Ütemezett feladatok.
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
-	foreach ( array( 'csomagpiac_sync_points', 'csomagpiac_sync_statuses', 'csomagpiac_refresh_account', 'csomagpiac_migrate_labels' ) as $csomagpiac_hook ) {
+	foreach ( array( 'csomagpiac_sync_points', 'csomagpiac_sync_packeta_points', 'csomagpiac_sync_statuses', 'csomagpiac_refresh_account', 'csomagpiac_migrate_labels' ) as $csomagpiac_hook ) {
 		as_unschedule_all_actions( $csomagpiac_hook );
 	}
 }

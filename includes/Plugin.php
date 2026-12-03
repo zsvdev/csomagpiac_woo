@@ -34,6 +34,7 @@ use Csomagpiac\WooCommerce\Points\PointsRestController;
 use Csomagpiac\WooCommerce\Points\PointsSync;
 use Csomagpiac\WooCommerce\Settings\Settings;
 use Csomagpiac\WooCommerce\Shipping\CodFee;
+use Csomagpiac\WooCommerce\Shipping\PacketaWeightNotice;
 use Csomagpiac\WooCommerce\Shipping\ShippingMethods;
 
 defined( 'ABSPATH' ) || exit;
@@ -88,6 +89,7 @@ final class Plugin {
 		$this->account()->register();
 		$this->shipping_methods()->register();
 		$this->cod_fee()->register();
+		$this->packeta_weight_notice()->register();
 		$this->points_sync()->register();
 		$this->points_rest()->register();
 		$this->classic_checkout()->register();
@@ -246,7 +248,7 @@ final class Plugin {
 	}
 
 	public function points_sync(): PointsSync {
-		return $this->service( PointsSync::class, fn () => new PointsSync( $this->client(), $this->parcel_api(), $this->points() ) );
+		return $this->service( PointsSync::class, fn () => new PointsSync( $this->client(), $this->parcel_api(), $this->points(), $this->carriers() ) );
 	}
 
 	public function points_rest(): PointsRestController {
@@ -263,6 +265,10 @@ final class Plugin {
 
 	public function cod_fee(): CodFee {
 		return $this->service( CodFee::class, fn () => new CodFee( $this->settings() ) );
+	}
+
+	public function packeta_weight_notice(): PacketaWeightNotice {
+		return $this->service( PacketaWeightNotice::class, fn () => new PacketaWeightNotice() );
 	}
 
 	public function classic_checkout(): ClassicCheckout {

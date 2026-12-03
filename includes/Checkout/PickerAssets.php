@@ -29,7 +29,7 @@ final class PickerAssets {
 		$settings = $plugin->settings();
 
 		return array(
-			'restUrl'     => rest_url( PointsRestController::NAMESPACE . '/points' ),
+			'restUrl'     => PointsRestController::base_url(),
 			'publicPath'  => $plugin->url( 'build/' ),
 			'tileUrl'     => $settings->tile_url(),
 			'attribution' => wp_kses( $settings->tile_attribution(), array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) ) ),

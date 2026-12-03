@@ -227,6 +227,47 @@ final class PointsRepository {
 	}
 
 	/**
+	 * A megadott típusú pontok száma országonként (pl. a Packeta pontoké).
+	 *
+	 * @param array<int, int> $types
+	 * @return array<string, int> országkód => darab
+	 */
+	public function country_counts( array $types ): array {
+		global $wpdb;
+
+		if ( ! $types || ! $this->is_installed() ) {
+			return array();
+		}
+
+		$sql    = "SELECT country, COUNT(*) AS c FROM {$this->table()} WHERE type_id IN (" . implode( ',', array_fill( 0, count( $types ), '%d' ) ) . ') GROUP BY country ORDER BY country';
+		$counts = array();
+
+		foreach ( (array) $wpdb->get_results( $wpdb->prepare( $sql, array_map( 'intval', $types ) ), ARRAY_A ) as $row ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$counts[ (string) $row['country'] ] = (int) $row['c'];
+		}
+
+		return $counts;
+	}
+
+	/**
+	 * A megadott típusú pontok közül a korábbi szinkronból maradtak törlése.
+	 *
+	 * @param array<int, int> $types
+	 */
+	public function delete_types_older_than( string $synced_at, array $types ): int {
+		global $wpdb;
+
+		if ( ! $types ) {
+			return 0;
+		}
+
+		$sql  = "DELETE FROM {$this->table()} WHERE synced_at < %s AND type_id IN (" . implode( ',', array_fill( 0, count( $types ), '%d' ) ) . ')';
+		$args = array_merge( array( $synced_at ), array_map( 'intval', $types ) );
+
+		return (int) $wpdb->query( $wpdb->prepare( $sql, $args ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+	}
+
+	/**
 	 * Az API elem átalakítása táblasorrá.
 	 *
 	 * @param array<string, mixed> $point

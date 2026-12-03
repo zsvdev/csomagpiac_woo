@@ -1626,3 +1626,82 @@ msgstr "Üresen hagyva a termékek méreteiből vagy az alapértelmezett méretb
 #: includes/Admin/OrderMetabox.php
 msgid "Enter all three package dimensions (length, width, height) as whole centimetres between 1 and 1000, or leave all three empty."
 msgstr "Add meg mindhárom csomagméretet (hossz, szélesség, magasság) 1 és 1000 közötti egész centiméterben, vagy hagyd mindhármat üresen."
+
+#. translators: 1: Packeta weight limit in kg, 2: cart weight in kg
+#: includes/Shipping/PacketaWeightNotice.php
+msgid "Packeta shipping is only available up to %1$s kg; the cart weighs %2$s kg."
+msgstr "A Packeta szállítás legfeljebb %1$s kg-ig választható, a kosár súlya %2$s kg."
+
+#: includes/Checkout/BlocksCheckout.php
+msgid "Why Packeta shipping is not available for the cart (weight limit), if so."
+msgstr "Miért nem választható a Packeta szállítás a kosárhoz (súlykorlát), ha nem."
+
+#: includes/Admin/AdminAjax.php
+msgid "The Packeta pickup points are downloaded in the background; this takes a few minutes."
+msgstr "A Packeta csomagpontok a háttérben töltődnek le, ez néhány percig tart."
+
+#. translators: 1: number of countries done, 2: number of countries
+#: includes/Admin/SettingsTab.php
+msgid "Packeta pickup points: downloading in the background (%1$s of %2$s countries done)."
+msgstr "Packeta csomagpontok: letöltés a háttérben (%2$s országból %1$s kész)."
+
+#. translators: %s: error
+#: includes/Admin/SettingsTab.php
+msgid "Packeta pickup points: the last download failed (%s); the existing points are kept and the next sync tries again."
+msgstr "Packeta csomagpontok: a legutóbbi letöltés nem sikerült (%s). A meglévő pontok megmaradnak, a következő szinkron újrapróbálja."
+
+#. translators: 1: number of countries, 2: date and time
+#: includes/Admin/SettingsTab.php
+msgid "Packeta pickup points: %1$s countries, last downloaded %2$s."
+msgstr "Packeta csomagpontok: %1$s ország, utoljára letöltve: %2$s"
+
+#: includes/Admin/AdminAjax.php
+msgid "A pickup point sync is already running. Try again in a few minutes."
+msgstr "Már fut egy csomagpont-szinkronizálás. Próbáld újra néhány perc múlva."
+
+#: includes/Admin/SettingsTab.php
+msgid "Pickup point countries"
+msgstr "Csomagpontos országok"
+
+#: includes/Admin/SettingsTab.php
+msgid "The \"Packeta pickup point (abroad)\" method is offered, and its pickup points are downloaded, only for these countries. Leave empty for every available country. Fewer countries make the daily pickup point sync faster. Home delivery is not affected."
+msgstr "A „Packeta csomagpont (külföld)” szállítási mód csak ezekbe az országokba választható, és csak ezek csomagpontjai töltődnek le. Üresen hagyva minden elérhető ország. Kevesebb országgal gyorsabb a napi csomagpont-szinkron. A házhozszállítást nem érinti."
+
+#: includes/Admin/SettingsTab.php
+msgid "All available countries"
+msgstr "Minden elérhető ország"
+
+#: includes/Admin/SettingsTab.php
+msgid "Hungary"
+msgstr "Magyarország"
+
+#: includes/Admin/SettingsTab.php
+msgid "Packeta abroad (by country)"
+msgstr "Packeta külföld (országonként)"
+
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Home delivery to %1$s countries, pickup points in %2$s countries. One package per shipment, up to %3$s kg."
+msgstr "Házhozszállítás %1$s országba, csomagpontok %2$s országban. Küldeményenként egy csomag, legfeljebb %3$s kg."
+
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Add the \"Csomagpiac – Packeta home delivery (abroad)\" and \"Csomagpiac – Packeta pickup point (abroad)\" methods to a shipping zone in %s."
+msgstr "Add hozzá a „Csomagpiac – Packeta házhozszállítás (külföld)” és a „Csomagpiac – Packeta csomagpont (külföld)” módot egy szállítási zónához itt: %s."
+
+#: includes/Admin/SettingsTab.php
+msgid "Ask Csomagpiac to enable Packeta shipping abroad for your account, then refresh the account data on the General tab."
+msgstr "Kérd a Csomagpiactól a külföldi Packeta szállítás engedélyezését, majd frissítsd a fiókadatokat az Általános fülön."
+
+#: includes/Admin/SettingsTab.php
+msgid "Cash on delivery not available"
+msgstr "Utánvét nem engedélyezett"
+
+#: includes/Admin/SettingsTab.php
+msgid "Cash on delivery is not enabled for Packeta shipments in your Csomagpiac account. When a Packeta shipping method is chosen, the cash on delivery payment method is hidden at checkout, and orders paid by cash on delivery cannot be sent with Packeta."
+msgstr "A Csomagpiac-fiókodban a Packeta küldeményekhez nem engedélyezett az utánvét. Packeta szállítási mód választásakor a pénztárban nem jelenik meg az utánvétes fizetési mód, és utánvétes rendelés nem adható fel Packetával."
+
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Cash on delivery is not available with these delivery options: %s. For them, the cash on delivery payment method is hidden at checkout."
+msgstr "Ezeknél a kézbesítési módoknál nem kérhető utánvét: %s. Ezekhez a pénztárban nem jelenik meg az utánvétes fizetési mód."

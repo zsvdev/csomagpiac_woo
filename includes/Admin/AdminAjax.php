@@ -7,9 +7,11 @@
 
 namespace Csomagpiac\WooCommerce\Admin;
 
+use Csomagpiac\WooCommerce\Api\AccountCache;
 use Csomagpiac\WooCommerce\Api\ApiException;
 use Csomagpiac\WooCommerce\Orders\OrderShipment;
 use Csomagpiac\WooCommerce\Plugin;
+use Csomagpiac\WooCommerce\Points\PointsSync;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,11 +39,7 @@ final class AdminAjax {
 			wp_send_json_error( array( 'message' => $e->getMessage() ) );
 		}
 
-		$carriers = array_merge( $snapshot['handlers'], array_column( $snapshot['large_handlers'], 'handler' ) );
-
-		if ( array() !== ( $snapshot['packeta_options'] ?? array() ) ) {
-			$carriers[] = 'packeta';
-		}
+		$carriers = AccountCache::carrier_codes( $snapshot );
 
 		wp_send_json_success(
 			array(
@@ -62,16 +60,27 @@ final class AdminAjax {
 			@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		}
 
+		if ( $this->plugin->points_sync()->is_locked() ) {
+			wp_send_json_error( array( 'message' => __( 'A pickup point sync is already running. Try again in a few minutes.', 'csomagpiac-woocommerce' ) ) );
+		}
+
 		try {
 			$state = $this->plugin->points_sync()->run();
 		} catch ( \Throwable $e ) {
 			wp_send_json_error( array( 'message' => $e->getMessage() ) );
 		}
 
+		/* translators: %s: number of pickup points */
+		$message = sprintf( __( '%s pickup points synced.', 'csomagpiac-woocommerce' ), number_format_i18n( $state['count'] ) );
+		$packeta = $this->plugin->points_sync()->packeta_state();
+
+		if ( null !== $packeta && PointsSync::PACKETA_RUNNING === $packeta['status'] ) {
+			$message .= ' ' . __( 'The Packeta pickup points are downloaded in the background; this takes a few minutes.', 'csomagpiac-woocommerce' );
+		}
+
 		wp_send_json_success(
 			array(
-				/* translators: %s: number of pickup points */
-				'message' => sprintf( __( '%s pickup points synced.', 'csomagpiac-woocommerce' ), number_format_i18n( $state['count'] ) ),
+				'message' => $message,
 				'reload'  => true,
 			)
 		);

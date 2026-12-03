@@ -8,10 +8,14 @@
 namespace Csomagpiac\WooCommerce\Tests\Unit;
 
 use Brain\Monkey\Filters;
+use Brain\Monkey\Functions;
+use Csomagpiac\WooCommerce\Api\AccountCache;
 use Csomagpiac\WooCommerce\Carriers\CarrierRegistry;
 use Csomagpiac\WooCommerce\Carriers\Packeta;
 use Csomagpiac\WooCommerce\Orders\OrderShipment;
 use Csomagpiac\WooCommerce\Points\PointsRepository;
+use Csomagpiac\WooCommerce\Points\PointsSync;
+use Csomagpiac\WooCommerce\Shipping\PacketaWeightNotice;
 
 final class PacketaTest extends TestCase {
 
@@ -101,6 +105,64 @@ final class PacketaTest extends TestCase {
 		$this->assertSame( 'InPost csomagautomata (Paczkomaty)', $inpost['typeName'] );
 
 		$this->assertNull( Packeta::point_from_api( array( 'pointId' => '' ), $options ) );
+	}
+
+	public function test_weight_notice_names_the_limit_and_the_cart_weight(): void {
+		Functions\when( 'wc_format_localized_decimal' )->alias( static fn ( $value ) => str_replace( '.', ',', (string) $value ) );
+
+		$this->assertSame(
+			'Packeta shipping is only available up to 15 kg; the cart weighs 23,4 kg.',
+			PacketaWeightNotice::text( 23.37 )
+		);
+	}
+
+	public function test_domestic_point_sync_skips_the_packeta_point_types(): void {
+		Filters\expectApplied( 'csomagpiac_carriers' )->andReturnFirstArg();
+
+		$sync = ( new \ReflectionClass( PointsSync::class ) )->newInstanceWithoutConstructor();
+		\Closure::bind( fn () => $this->carriers = new CarrierRegistry(), $sync, PointsSync::class )();
+
+		$types = $sync->domestic_point_types();
+
+		$this->assertNotEmpty( $types );
+		$this->assertSame( array(), array_intersect( $types, PointsSync::packeta_types() ) );
+		$this->assertSame( array( 1, 2, 3, 4, 5, 6, 7, 10, 11, 12 ), $types );
+	}
+
+	public function test_point_countries_are_limited_to_the_selection(): void {
+		$available = array( 'BG', 'CZ', 'PL', 'RO', 'SK' );
+
+		$this->assertSame( $available, Packeta::filter_countries( $available, array() ) );
+		$this->assertSame( array( 'CZ', 'RO' ), Packeta::filter_countries( $available, array( 'RO', 'CZ', 'IT' ) ) );
+		$this->assertSame( array(), Packeta::filter_countries( $available, array( 'IT' ) ) );
+	}
+
+	public function test_carrier_list_shows_packeta_when_it_has_options(): void {
+		$snapshot = array(
+			'handlers'        => array( 'dpd', 'mpl' ),
+			'large_handlers'  => array( array( 'handler' => 'pannonxp' ) ),
+			'packeta_options' => array( array( 'code' => 'ro_pp' ) ),
+		);
+
+		$this->assertSame( array( 'dpd', 'mpl', 'pannonxp', 'packeta' ), AccountCache::carrier_codes( $snapshot ) );
+
+		$snapshot['packeta_options'] = array();
+		$this->assertSame( array( 'dpd', 'mpl', 'pannonxp' ), AccountCache::carrier_codes( $snapshot ) );
+
+		// Régi (Packeta előtti) snapshot.
+		$this->assertSame( array( 'dpd' ), AccountCache::carrier_codes( array( 'handlers' => array( 'dpd' ), 'large_handlers' => array() ) ) );
+	}
+
+	public function test_cod_blocked_options_are_listed_by_label(): void {
+		$options = array(
+			array( 'code' => 'sk_pp', 'label' => 'Szlovákia – Packeta átvevőhely', 'codAllowed' => true ),
+			array( 'code' => 'fr_hd', 'label' => 'Franciaország – házhozszállítás', 'codAllowed' => false ),
+			array( 'code' => 'de_hd', 'label' => 'Németország – házhozszállítás', 'codAllowed' => false ),
+			array( 'code' => 'xx_hd', 'label' => '', 'codAllowed' => false ),
+		);
+
+		$this->assertSame( array( 'Franciaország – házhozszállítás', 'Németország – házhozszállítás', 'xx_hd' ), Packeta::cod_blocked_labels( $options ) );
+		$this->assertSame( array(), Packeta::cod_blocked_labels( array( $options[0] ) ) );
 	}
 
 	public function test_only_inpost_points_require_a_size(): void {

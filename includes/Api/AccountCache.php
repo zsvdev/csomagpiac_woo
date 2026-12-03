@@ -185,6 +185,23 @@ final class AccountCache {
 		return in_array( $handler, $snapshot['handlers'], true );
 	}
 
+	/**
+	 * A fiókban engedélyezett szállítók kódjai megjelenítéshez: a csomagos (belföldi) szállítók, a nagycsomag-
+	 * szállítók és a Packeta, ha vannak opciói (a külföldi csomagkezelő nem szerepel a handlers listában).
+	 *
+	 * @param array<string, mixed> $snapshot
+	 * @return array<int, string>
+	 */
+	public static function carrier_codes( array $snapshot ): array {
+		$carriers = array_merge( (array) ( $snapshot['handlers'] ?? array() ), array_column( (array) ( $snapshot['large_handlers'] ?? array() ), 'handler' ) );
+
+		if ( array() !== ( $snapshot['packeta_options'] ?? array() ) ) {
+			$carriers[] = 'packeta';
+		}
+
+		return array_values( array_unique( array_map( 'strval', $carriers ) ) );
+	}
+
 	public function has_service( string $service ): ?bool {
 		$snapshot = $this->snapshot();
 

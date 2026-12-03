@@ -18,4 +18,11 @@ final class PacketaPointMethod extends AbstractPacketaMethod {
 	protected function modes(): array {
 		return array( Packeta::MODE_POINT, Packeta::MODE_PARTNER_POINT );
 	}
+
+	/**
+	 * Csak azokba az országokba, amelyek pontjait letöltjük (a beállításokban kiválasztottak).
+	 */
+	protected function countries(): array {
+		return Packeta::point_countries();
+	}
 }
