@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CSP_WOO_VERSION', '2.1.5' );
+define( 'CSP_WOO_VERSION', '2.2.0' );
 define( 'CSP_WOO_PLUGIN_FILE', __FILE__ );
 
 // Ez a fájl régi PHP-n is értelmezhető marad, így túl régi környezetben értesítést adunk fatális hiba helyett.
