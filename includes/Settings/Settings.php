@@ -64,6 +64,7 @@ final class Settings {
 			'mpl_insurance'                  => 'no',
 			'delete_data_on_uninstall'       => 'no',
 			'debug_log'                      => 'no',
+			'update_check'                   => 'yes',
 		);
 	}
 

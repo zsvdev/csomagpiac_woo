@@ -15,6 +15,7 @@ use Csomagpiac\WooCommerce\Orders\StatusSync;
 use Csomagpiac\WooCommerce\Plugin;
 use Csomagpiac\WooCommerce\Points\PointsSync;
 use Csomagpiac\WooCommerce\Settings\Settings;
+use Csomagpiac\WooCommerce\Updates\GitHubUpdater;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,6 +33,7 @@ final class SettingsTab extends \WC_Settings_Page {
 		add_action( 'woocommerce_admin_field_csp_status_sync_status', array( $this, 'render_status_sync_status' ) );
 		add_action( 'woocommerce_admin_field_csp_pannonxp_status', array( $this, 'render_pannonxp_status' ) );
 		add_action( 'woocommerce_admin_field_csp_packeta_status', array( $this, 'render_packeta_status' ) );
+		add_action( 'woocommerce_admin_field_csp_update_status', array( $this, 'render_update_status' ) );
 	}
 
 	/**
@@ -230,6 +232,27 @@ final class SettingsTab extends \WC_Settings_Page {
 			array(
 				'type' => 'sectionend',
 				'id'   => 'csp_prices',
+			),
+			array(
+				'title' => __( 'Updates', 'csomagpiac-woocommerce' ),
+				'type'  => 'title',
+				'desc'  => __( 'New versions are published on GitHub. When one is available, WordPress offers it on the Plugins and Dashboard → Updates pages like any other plugin update.', 'csomagpiac-woocommerce' ),
+				'id'    => 'csp_updates',
+			),
+			array(
+				'title'   => __( 'Check for updates', 'csomagpiac-woocommerce' ),
+				'desc'    => __( 'Look for new versions of the plugin on GitHub (only the release data is downloaded, nothing is sent about the shop)', 'csomagpiac-woocommerce' ),
+				'id'      => SettingsPage::field( 'update_check' ),
+				'type'    => 'checkbox',
+				'default' => 'yes',
+			),
+			array(
+				'type' => 'csp_update_status',
+				'id'   => 'csp_update_status',
+			),
+			array(
+				'type' => 'sectionend',
+				'id'   => 'csp_updates',
 			),
 			array(
 				'title' => __( 'Uninstall', 'csomagpiac-woocommerce' ),
@@ -828,6 +851,59 @@ final class SettingsTab extends \WC_Settings_Page {
 	/**
 	 * @param array<string, mixed> $field
 	 */
+	/**
+	 * A Frissítések rész állapotsora: telepített verzió, a legutóbbi ellenőrzés és az elérhető új verzió.
+	 *
+	 * @param array<string, mixed> $field
+	 */
+	public function render_update_status( array $field ): void {
+		$updater = $this->plugin->updater();
+		$check   = $updater->last_check();
+		$latest  = (string) ( $check['release']['version'] ?? '' );
+		$format  = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+		$newer   = $updater->is_enabled() && GitHubUpdater::is_newer( $latest, Plugin::VERSION );
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc"><?php esc_html_e( 'Status', 'csomagpiac-woocommerce' ); ?></th>
+			<td class="forminp">
+				<div class="csp-status-card csp-update-status">
+					<p>
+						<?php if ( ! $updater->is_enabled() ) : ?>
+							<span class="csp-badge csp-badge--neutral"><?php esc_html_e( 'Update check is off', 'csomagpiac-woocommerce' ); ?></span>
+						<?php elseif ( $newer ) : ?>
+							<span class="csp-badge csp-badge--info"><?php echo esc_html( sprintf( /* translators: %s: version number */ __( 'New version available: %s', 'csomagpiac-woocommerce' ), $latest ) ); ?></span>
+						<?php elseif ( $check && empty( $check['ok'] ) ) : ?>
+							<span class="csp-badge csp-badge--pending"><?php esc_html_e( 'The last check failed', 'csomagpiac-woocommerce' ); ?></span>
+						<?php elseif ( $check ) : ?>
+							<span class="csp-badge csp-badge--success"><?php esc_html_e( 'Up to date', 'csomagpiac-woocommerce' ); ?></span>
+						<?php else : ?>
+							<span class="csp-badge csp-badge--neutral"><?php esc_html_e( 'Not checked yet', 'csomagpiac-woocommerce' ); ?></span>
+						<?php endif; ?>
+					</p>
+					<p class="description">
+						<?php echo esc_html( sprintf( /* translators: %s: version number */ __( 'Installed version: %s', 'csomagpiac-woocommerce' ), Plugin::VERSION ) ); ?>
+						<?php if ( $check ) : ?>
+							<br><?php echo esc_html( sprintf( /* translators: %s: date and time */ __( 'Last check: %s', 'csomagpiac-woocommerce' ), wp_date( $format, (int) $check['checked_at'] ) ) ); ?>
+							<?php if ( ! empty( $check['error'] ) ) : ?>
+								<br><?php echo esc_html( sprintf( /* translators: %s: error message */ __( 'Error: %s', 'csomagpiac-woocommerce' ), $check['error'] ) ); ?>
+							<?php endif; ?>
+						<?php endif; ?>
+					</p>
+					<p>
+						<?php if ( $newer && current_user_can( 'update_plugins' ) ) : ?>
+							<a class="button button-primary" href="<?php echo esc_url( admin_url( 'plugins.php?plugin_status=upgrade' ) ); ?>"><?php esc_html_e( 'Update on the Plugins page', 'csomagpiac-woocommerce' ); ?></a>
+						<?php endif; ?>
+						<?php if ( $updater->is_enabled() && current_user_can( 'update_plugins' ) ) : ?>
+							<a class="button" href="<?php echo esc_url( admin_url( 'update-core.php?force-check=1' ) ); ?>"><?php esc_html_e( 'Check now', 'csomagpiac-woocommerce' ); ?></a>
+						<?php endif; ?>
+						<a class="button-link" href="<?php echo esc_url( GitHubUpdater::RELEASES_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'All releases', 'csomagpiac-woocommerce' ); ?></a>
+					</p>
+				</div>
+			</td>
+		</tr>
+		<?php
+	}
+
 	public function render_status_sync_status( array $field ): void {
 		$format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 		$last   = (int) get_option( 'csp_status_sync_last_run', 0 );

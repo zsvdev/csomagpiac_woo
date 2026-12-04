@@ -1705,3 +1705,79 @@ msgstr "A Csomagpiac-fiókodban a Packeta küldeményekhez nem engedélyezett az
 #, php-format
 msgid "Cash on delivery is not available with these delivery options: %s. For them, the cash on delivery payment method is hidden at checkout."
 msgstr "Ezeknél a kézbesítési módoknál nem kérhető utánvét: %s. Ezekhez a pénztárban nem jelenik meg az utánvétes fizetési mód."
+
+#: includes/Admin/SettingsTab.php
+msgid "Updates"
+msgstr "Frissítések"
+
+#: includes/Admin/SettingsTab.php
+msgid "New versions are published on GitHub. When one is available, WordPress offers it on the Plugins and Dashboard → Updates pages like any other plugin update."
+msgstr "Az új verziók a GitHubon jelennek meg. Ha van újabb, a WordPress a Bővítmények és a Vezérlőpult → Frissítések oldalon ugyanúgy felkínálja, mint bármely más bővítmény frissítését."
+
+#: includes/Admin/SettingsTab.php
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+#: includes/Admin/SettingsTab.php
+msgid "Look for new versions of the plugin on GitHub (only the release data is downloaded, nothing is sent about the shop)"
+msgstr "Új bővítményverzió keresése a GitHubon (csak a kiadás adatai töltődnek le, a boltról semmi nem kerül elküldésre)"
+
+#: includes/Admin/SettingsTab.php
+msgid "Update check is off"
+msgstr "A frissítések keresése ki van kapcsolva"
+
+#. translators: %s: version number
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "New version available: %s"
+msgstr "Új verzió érhető el: %s"
+
+#: includes/Admin/SettingsTab.php
+msgid "The last check failed"
+msgstr "A legutóbbi ellenőrzés nem sikerült"
+
+#: includes/Admin/SettingsTab.php
+msgid "Up to date"
+msgstr "Naprakész"
+
+#: includes/Admin/SettingsTab.php
+msgid "Not checked yet"
+msgstr "Még nem volt ellenőrzés"
+
+#. translators: %s: version number
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Installed version: %s"
+msgstr "Telepített verzió: %s"
+
+#. translators: %s: date and time
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Last check: %s"
+msgstr "Utolsó ellenőrzés: %s"
+
+#. translators: %s: error message
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Error: %s"
+msgstr "Hiba: %s"
+
+#: includes/Admin/SettingsTab.php
+msgid "Update on the Plugins page"
+msgstr "Frissítés a Bővítmények oldalon"
+
+#: includes/Admin/SettingsTab.php
+msgid "Check now"
+msgstr "Ellenőrzés most"
+
+#: includes/Admin/SettingsTab.php
+msgid "All releases"
+msgstr "Összes kiadás"
+
+#: includes/Updates/GitHubUpdater.php
+msgid "Release page on GitHub"
+msgstr "A kiadás oldala a GitHubon"
+
+#: includes/Updates/GitHubUpdater.php
+msgid "The update package could not be prepared."
+msgstr "A frissítőcsomagot nem sikerült előkészíteni."

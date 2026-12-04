@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 11.1
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 
 Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost, Packeta (külföldre) és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
@@ -45,6 +45,9 @@ A címkék a `wp-content/uploads/csomagpiac-labels` mappába kerülnek véletlen
 `location ~* /wp-content/uploads/(csomagpiac-labels|csp-labels)/ { deny all; }`
 
 == Changelog ==
+
+= 2.3.0 =
+* Új: frissítések a GitHub kiadásokból. A bővítmény a WordPress saját frissítési rendszerét használja: ha a GitHubon (zsvdev/csomagpiac_woo) újabb kiadás jelenik meg, a Bővítmények és a Vezérlőpult → Frissítések oldalon a szokásos „Új verzió érhető el” sor jelenik meg, a bővítmény egy kattintással frissíthető, és a „Részletek” ablak a kiadás leírását mutatja. A Csomagpiac beállítások Általános fülén a „Frissítések” részben kikapcsolható, és látszik a telepített verzió, a legutóbbi ellenőrzés és az elérhető új verzió. A GitHubot legfeljebb 6 óránként kérdezi le (hiba után 1 óra múlva újra); csak a kiadás adatai töltődnek le, a boltról semmi nem kerül elküldésre.
 
 = 2.2.0 =
 * Új: Packeta szállítás külföldre (Csomagpiac API 1.6), két új szállítási móddal. „Packeta házhozszállítás (külföld)”: 22 európai országba, a célország alapértelmezett házhoz-partnerével. „Packeta csomagpont (külföld)”: Packeta átvevőhely / Z-BOX Szlovákiában, Csehországban és Romániában, illetve partner átvevőpont (pl. Hermes, Econt, Szlovén Posta, MRW, PostNord). A módok csak akkor jelennek meg a pénztárban, ha a Packeta engedélyezve van a Csomagpiac fiókban, a szállítási cím olyan külföldi ország, ahová a Packeta az adott módon szállít, és a kosár legfeljebb 15 kg.

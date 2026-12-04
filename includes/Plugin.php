@@ -36,12 +36,13 @@ use Csomagpiac\WooCommerce\Settings\Settings;
 use Csomagpiac\WooCommerce\Shipping\CodFee;
 use Csomagpiac\WooCommerce\Shipping\PacketaWeightNotice;
 use Csomagpiac\WooCommerce\Shipping\ShippingMethods;
+use Csomagpiac\WooCommerce\Updates\GitHubUpdater;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Plugin {
 
-	public const VERSION = '2.2.0';
+	public const VERSION = '2.3.0';
 
 	public const TEXT_DOMAIN = 'csomagpiac-woocommerce';
 
@@ -98,6 +99,9 @@ final class Plugin {
 		$this->status_sync()->register();
 		$this->tracking_email()->register();
 		$this->label_storage()->register();
+
+		// Új verzió a GitHub kiadásokból, a WordPress frissítési rendszerén keresztül (cronból is fut).
+		$this->updater()->register();
 
 		if ( is_admin() ) {
 			$this->settings_page()->register();
@@ -320,6 +324,10 @@ final class Plugin {
 
 	public function admin_ajax(): AdminAjax {
 		return $this->service( AdminAjax::class, fn () => new AdminAjax( $this ) );
+	}
+
+	public function updater(): GitHubUpdater {
+		return $this->service( GitHubUpdater::class, fn () => new GitHubUpdater( $this->file, self::VERSION, $this->settings(), $this->logger() ) );
 	}
 
 	public function shipping_zone_assets(): ShippingZoneAssets {

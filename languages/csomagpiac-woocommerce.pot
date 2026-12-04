@@ -1785,3 +1785,79 @@ msgstr ""
 #, php-format
 msgid "Cash on delivery is not available with these delivery options: %s. For them, the cash on delivery payment method is hidden at checkout."
 msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Updates"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "New versions are published on GitHub. When one is available, WordPress offers it on the Plugins and Dashboard → Updates pages like any other plugin update."
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Check for updates"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Look for new versions of the plugin on GitHub (only the release data is downloaded, nothing is sent about the shop)"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Update check is off"
+msgstr ""
+
+#. translators: %s: version number
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "New version available: %s"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "The last check failed"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Up to date"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Not checked yet"
+msgstr ""
+
+#. translators: %s: version number
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Installed version: %s"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Last check: %s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Admin/SettingsTab.php
+#, php-format
+msgid "Error: %s"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Update on the Plugins page"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "Check now"
+msgstr ""
+
+#: includes/Admin/SettingsTab.php
+msgid "All releases"
+msgstr ""
+
+#: includes/Updates/GitHubUpdater.php
+msgid "Release page on GitHub"
+msgstr ""
+
+#: includes/Updates/GitHubUpdater.php
+msgid "The update package could not be prepared."
+msgstr ""
