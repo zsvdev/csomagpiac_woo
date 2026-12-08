@@ -186,6 +186,7 @@ final class Migrator {
 			'total_rules'          => self::legacy_rules( get_option( 'csp_order_total_based_cost' . $suffix, array() ), 'total' ),
 			'free_shipping_min'    => '',
 			'free_shipping_coupon' => 'no' === ( $legacy['free_shipping_coupon'] ?? 'yes' ) ? 'no' : 'yes',
+			'min_weight'           => '',
 			'max_weight'           => '',
 			'cod_cost'             => (string) ( $legacy['cod_cost'] ?? '0' ),
 		);

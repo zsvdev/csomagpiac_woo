@@ -23,16 +23,14 @@ final class CostCalculator {
 
 	/**
 	 * @param array<string, mixed> $settings  cost, detailed_cost_by, weight_rules, total_rules, free_shipping_coupon,
-	 *                                        free_shipping_min, max_weight
+	 *                                        free_shipping_min, min_weight, max_weight
 	 * @param float                $weight    A csomag súlya a bolt súlyegységében.
 	 * @param float                $total     A kosár értéke bruttóban (kedvezmények után).
 	 * @param bool                 $has_free_shipping_coupon Van-e ingyenes szállítást adó kupon.
 	 * @return float|null A díj, vagy null, ha a mód ennél a kosárnál nem érhető el.
 	 */
 	public static function calculate( array $settings, float $weight, float $total, bool $has_free_shipping_coupon ): ?float {
-		$max_weight = self::number( $settings['max_weight'] ?? '' );
-
-		if ( null !== $max_weight && $max_weight > 0 && $weight > $max_weight ) {
+		if ( ! self::fits_weight_limits( $settings, $weight ) ) {
 			return null;
 		}
 
@@ -66,6 +64,24 @@ final class CostCalculator {
 			self::BY_BIGGER  => $candidates ? max( $candidates ) : $cost,
 			default          => $cost,
 		};
+	}
+
+	/**
+	 * A kosár súlya a mód súlyhatárai közé esik-e (mindkét határ beleértve; üres vagy 0 határ = nincs korlát).
+	 *
+	 * @param array<string, mixed> $settings min_weight, max_weight
+	 * @param float                $weight   A csomag súlya a bolt súlyegységében.
+	 */
+	public static function fits_weight_limits( array $settings, float $weight ): bool {
+		$min_weight = self::number( $settings['min_weight'] ?? '' );
+
+		if ( null !== $min_weight && $min_weight > 0 && $weight < $min_weight ) {
+			return false;
+		}
+
+		$max_weight = self::number( $settings['max_weight'] ?? '' );
+
+		return ! ( null !== $max_weight && $max_weight > 0 && $weight > $max_weight );
 	}
 
 	/**

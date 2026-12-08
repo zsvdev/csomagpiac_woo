@@ -1466,6 +1466,14 @@ msgstr ""
 msgid "Coupons that grant free shipping make this method free"
 msgstr ""
 
+#: includes/Shipping/AbstractCspMethod.php
+msgid "Minimum cart weight"
+msgstr ""
+
+#: includes/Shipping/AbstractCspMethod.php
+msgid "Hide this method when the cart is lighter. Leave empty for no limit."
+msgstr ""
+
 #: includes/Shipping/AbstractCspMethod.php:113
 msgid "Maximum cart weight"
 msgstr ""

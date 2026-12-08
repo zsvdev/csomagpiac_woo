@@ -77,6 +77,28 @@ final class CostCalculatorTest extends TestCase {
 		$this->assertSame( 1500.0, CostCalculator::calculate( $settings, 25, 100, false ) );
 	}
 
+	public function test_method_is_unavailable_below_min_weight(): void {
+		$settings = $this->settings( array( 'min_weight' => '5' ) );
+
+		$this->assertNull( CostCalculator::calculate( $settings, 4.9, 100, false ) );
+		$this->assertNull( CostCalculator::calculate( $settings, 0, 100, true ), 'Ingyenes szállítás kuponnal sem jelenik meg.' );
+		$this->assertSame( 1500.0, CostCalculator::calculate( $settings, 5, 100, false ) );
+	}
+
+	public function test_weight_limits(): void {
+		$range = array(
+			'min_weight' => '2,5',
+			'max_weight' => '10',
+		);
+
+		$this->assertTrue( CostCalculator::fits_weight_limits( array(), 0 ), 'Beállítás nélkül nincs korlát.' );
+		$this->assertTrue( CostCalculator::fits_weight_limits( array( 'min_weight' => '', 'max_weight' => '0' ), 100 ), 'Üres vagy 0 határ = nincs korlát.' );
+		$this->assertFalse( CostCalculator::fits_weight_limits( $range, 2.4 ) );
+		$this->assertTrue( CostCalculator::fits_weight_limits( $range, 2.5 ), 'A minimum beleértve.' );
+		$this->assertTrue( CostCalculator::fits_weight_limits( $range, 10 ), 'A maximum beleértve.' );
+		$this->assertFalse( CostCalculator::fits_weight_limits( $range, 10.1 ) );
+	}
+
 	public function test_invalid_rules_are_ignored_and_decimal_commas_accepted(): void {
 		$rules = CostCalculator::rules(
 			array(

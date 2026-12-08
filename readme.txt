@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 11.1
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 
 Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost, Packeta (külföldre) és Pannon XP – térképes csomagpontválasztóval, címkenyomtatással, követéssel.
@@ -16,7 +16,7 @@ Csomagpiac szállítási módok WooCommerce-hez: DPD, MPL, Foxpost, Packeta (kü
 * Házhozszállítás (DPD, MPL) és Pannon XP nagycsomag (dobozonként max. 39 kg).
 * Packeta külföldre: házhozszállítás 22 európai országba, Packeta átvevőhely / Z-BOX (Szlovákia, Csehország, Románia) és partner átvevőpont (pl. Hermes, Econt, MRW, PostNord), a térképen a szállítási cím országának pontjaival.
 * Csomagpontra szállítás (DPD csomagpont, Foxpost/Packeta, MPL PostaPont, MPL csomagautomata, postán maradó) térképes, kereshető választóval a klasszikus és a blokkos pénztárban, mobilon is.
-* Zónánkénti árak: alapár, súly és kosárérték szerinti sávok, ingyenes szállítás értékhatár vagy kupon alapján, maximális kosársúly, utánvét díj.
+* Zónánkénti árak: alapár, súly és kosárérték szerinti sávok, ingyenes szállítás értékhatár vagy kupon alapján, minimális és maximális kosársúly (a mód csak a megadott súlytartományban jelenik meg), utánvét díj.
 * Rendelésenként: címke készítése vagy csak adatküldés, több csomag, Pannon XP dobozok szerkesztése, értékbiztosítás (Pannon XP, MPL), felvételi cím, utánvét felülírása, automatából feladás.
 * Tömeges címkekészítés, adatküldés és nyomtatás (4 címke egy A4-es lapon) folyamatjelzővel.
 * Automatikus státuszszinkron, rendelésstátusz a küldemény állapota szerint, követési hivatkozás az e-mailekben.
@@ -45,6 +45,9 @@ A címkék a `wp-content/uploads/csomagpiac-labels` mappába kerülnek véletlen
 `location ~* /wp-content/uploads/(csomagpiac-labels|csp-labels)/ { deny all; }`
 
 == Changelog ==
+
+= 2.4.0 =
+* Új: minimális kosársúly a szállítási módoknál. A zónában felvett minden Csomagpiac szállítási módnál a meglévő „Maximális kosársúly” mellett megadható a „Minimális kosársúly” is (a bolt súlyegységében). A mód a pénztárban csak akkor jelenik meg, ha a kosárban lévő szállítandó termékek összsúlya a két határ közé esik (a határok is beleértve); üresen hagyott határnál nincs korlát. Így például a könnyű csomagok csomagpontra, a nehezek házhozszállítással vagy Pannon XP-vel küldhetők.
 
 = 2.3.0 =
 * Új: frissítések a GitHub kiadásokból. A bővítmény a WordPress saját frissítési rendszerét használja: ha a GitHubon (zsvdev/csomagpiac_woo) újabb kiadás jelenik meg, a Bővítmények és a Vezérlőpult → Frissítések oldalon a szokásos „Új verzió érhető el” sor jelenik meg, a bővítmény egy kattintással frissíthető, és a „Részletek” ablak a kiadás leírását mutatja. A Csomagpiac beállítások Általános fülén a „Frissítések” részben kikapcsolható, és látszik a telepített verzió, a legutóbbi ellenőrzés és az elérhető új verzió. A GitHubot legfeljebb 6 óránként kérdezi le (hiba után 1 óra múlva újra); csak a kiadás adatai töltődnek le, a boltról semmi nem kerül elküldésre.

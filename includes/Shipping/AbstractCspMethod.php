@@ -119,6 +119,18 @@ abstract class AbstractCspMethod extends \WC_Shipping_Method {
 				'type'    => 'checkbox',
 				'default' => 'yes',
 			),
+			'min_weight'           => array(
+				'title'       => __( 'Minimum cart weight', 'csomagpiac-woocommerce' ) . " ({$weight_unit})",
+				'type'        => 'number',
+				'placeholder' => __( 'No limit', 'csomagpiac-woocommerce' ),
+				'description' => __( 'Hide this method when the cart is lighter. Leave empty for no limit.', 'csomagpiac-woocommerce' ),
+				'desc_tip'    => true,
+				'custom_attributes' => array(
+					'step' => 'any',
+					'min'  => '0',
+				),
+				'default'     => '',
+			),
 			'max_weight'           => array(
 				'title'       => __( 'Maximum cart weight', 'csomagpiac-woocommerce' ) . " ({$weight_unit})",
 				'type'        => 'number',
@@ -237,7 +249,10 @@ abstract class AbstractCspMethod extends \WC_Shipping_Method {
 	 * @param array<string, mixed> $package
 	 */
 	public function is_available( $package ): bool {
-		$available = parent::is_available( $package ) && $this->is_enabled_for_account() && $this->fits_carrier_limits( $package );
+		$available = parent::is_available( $package )
+			&& $this->is_enabled_for_account()
+			&& CostCalculator::fits_weight_limits( $this->instance_settings, self::package_weight( $package ) )
+			&& $this->fits_carrier_limits( $package );
 
 		return (bool) apply_filters( 'csomagpiac_method_is_available', $available, $this, $package );
 	}

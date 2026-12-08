@@ -1391,6 +1391,14 @@ msgstr "Ingyenes szállítás kupon"
 msgid "Coupons that grant free shipping make this method free"
 msgstr "Az ingyenes szállítást adó kuponok ezt a módot is ingyenessé teszik"
 
+#: includes/Shipping/AbstractCspMethod.php
+msgid "Minimum cart weight"
+msgstr "Minimális kosársúly"
+
+#: includes/Shipping/AbstractCspMethod.php
+msgid "Hide this method when the cart is lighter. Leave empty for no limit."
+msgstr "Könnyebb kosárnál a mód nem jelenik meg. Üresen hagyva nincs korlát."
+
 #: includes/Shipping/AbstractCspMethod.php:113
 msgid "Maximum cart weight"
 msgstr "Maximális kosársúly"
